@@ -1,0 +1,174 @@
+{
+ "decls": [
+  {
+   "article": "L010361.A1",
+   "human": {
+    "end": 90,
+    "file": "laws/L010361/lean/human.lean",
+    "start": 80
+   },
+   "name": "Lawlean.Sym.L010361.A1.N1",
+   "norm_id": "A1.N1",
+   "pure": {
+    "end": 84,
+    "file": "laws/L010361/lean/pure.lean",
+    "start": 79
+   }
+  },
+  {
+   "article": "L010361.A3",
+   "human": {
+    "end": 102,
+    "file": "laws/L010361/lean/human.lean",
+    "start": 92
+   },
+   "name": "Lawlean.Sym.L010361.A3.N1",
+   "norm_id": "A3.N1",
+   "pure": {
+    "end": 91,
+    "file": "laws/L010361/lean/pure.lean",
+    "start": 86
+   }
+  },
+  {
+   "article": "L010361.A6",
+   "fixes": {
+    "auto_declared": 1,
+    "shadow": 1
+   },
+   "human": {
+    "end": 114,
+    "file": "laws/L010361/lean/human.lean",
+    "start": 104
+   },
+   "name": "Lawlean.Sym.L010361.A6.N1",
+   "norm_id": "A6.N1",
+   "pure": {
+    "end": 98,
+    "file": "laws/L010361/lean/pure.lean",
+    "start": 93
+   }
+  },
+  {
+   "article": "L010361.A6",
+   "fixes": {
+    "shadow": 1
+   },
+   "human": {
+    "end": 126,
+    "file": "laws/L010361/lean/human.lean",
+    "start": 116
+   },
+   "name": "Lawlean.Sym.L010361.A6.N2",
+   "norm_id": "A6.N2",
+   "pure": {
+    "end": 105,
+    "file": "laws/L010361/lean/pure.lean",
+    "start": 100
+   }
+  },
+  {
+   "article": "L010361.A6",
+   "fixes": {
+    "auto_declared": 1,
+    "shadow": 1
+   },
+   "human": {
+    "end": 138,
+    "file": "laws/L010361/lean/human.lean",
+    "start": 128
+   },
+   "name": "Lawlean.Sym.L010361.A6.N3",
+   "norm_id": "A6.N3",
+   "pure": {
+    "end": 112,
+    "file": "laws/L010361/lean/pure.lean",
+    "start": 107
+   }
+  },
+  {
+   "article": "L010361.A7",
+   "fixes": {
+    "arity_variant": 1
+   },
+   "human": {
+    "end": 150,
+    "file": "laws/L010361/lean/human.lean",
+    "start": 140
+   },
+   "name": "Lawlean.Sym.L010361.A7.N1",
+   "norm_id": "A7.N1",
+   "pure": {
+    "end": 119,
+    "file": "laws/L010361/lean/pure.lean",
+    "start": 114
+   }
+  },
+  {
+   "article": "L010361.A7_2",
+   "fixes": {
+    "auto_declared": 2
+   },
+   "human": {
+    "end": 164,
+    "file": "laws/L010361/lean/human.lean",
+    "start": 152
+   },
+   "name": "Lawlean.Sym.L010361.A7_2.N1",
+   "norm_id": "A7_2.N1",
+   "pure": {
+    "end": 127,
+    "file": "laws/L010361/lean/pure.lean",
+    "start": 121
+   }
+  },
+  {
+   "article": "L010361.A8",
+   "human": {
+    "end": 176,
+    "file": "laws/L010361/lean/human.lean",
+    "start": 166
+   },
+   "name": "Lawlean.Sym.L010361.A8.N1",
+   "norm_id": "A8.N1",
+   "pure": {
+    "end": 134,
+    "file": "laws/L010361/lean/pure.lean",
+    "start": 129
+   }
+  },
+  {
+   "article": "L010361.A9",
+   "fixes": {
+    "constant_arg": 1
+   },
+   "human": {
+    "end": 188,
+    "file": "laws/L010361/lean/human.lean",
+    "start": 178
+   },
+   "name": "Lawlean.Sym.L010361.A9.N1",
+   "norm_id": "A9.N1",
+   "pure": {
+    "end": 141,
+    "file": "laws/L010361/lean/pure.lean",
+    "start": 136
+   }
+  },
+  {
+   "article": "L010361.A3",
+   "human": {
+    "end": 78,
+    "file": "laws/L010361/lean/human.lean",
+    "start": 76
+   },
+   "name": "Lawlean.Sym.L010361.국방군사회계",
+   "pure": {
+    "end": 77,
+    "file": "laws/L010361/lean/pure.lean",
+    "start": 76
+   }
+  }
+ ],
+ "schema": "lawlean.lean_index/v1"
+}

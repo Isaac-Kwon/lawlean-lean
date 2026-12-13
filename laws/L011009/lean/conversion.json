@@ -1,0 +1,909 @@
+{
+ "entries": [
+  {
+   "ident": "Gaeui",
+   "term": "<<개의>>"
+  },
+  {
+   "ident": "Geojitgirok",
+   "term": "<<거짓기록>>"
+  },
+  {
+   "ident": "Geomsa",
+   "term": "<<검사>>"
+  },
+  {
+   "ident": "Gyeoljeong",
+   "term": "<<결정>>"
+  },
+  {
+   "ident": "Gyeonggwa5nyeon",
+   "term": "<<경과5년>>"
+  },
+  {
+   "ident": "Goui",
+   "term": "<<고의>>"
+  },
+  {
+   "ident": "Gonggae",
+   "term": "<<공개>>"
+  },
+  {
+   "ident": "Gonggo",
+   "term": "<<공고>>"
+  },
+  {
+   "ident": "Gonggosahang",
+   "term": "<<공고사항>>"
+  },
+  {
+   "ident": "Gongmuwon",
+   "term": "<<공무원>>"
+  },
+  {
+   "ident": "Gongbeopgwamok",
+   "term": "<<공법과목>>"
+  },
+  {
+   "ident": "Gwamokjongryu",
+   "term": "<<과목종류>>"
+  },
+  {
+   "ident": "Gwamokhapgyeokchoejeo",
+   "term": "<<과목합격최저>>"
+  },
+  {
+   "ident": "Gwasil",
+   "term": "<<과실>>"
+  },
+  {
+   "ident": "Gwangyegigwan",
+   "term": "<<관계기관>>"
+  },
+  {
+   "ident": "Gwanjangsilsi",
+   "term": "<<관장실시>>"
+  },
+  {
+   "ident": "Gyoyukgwajeong",
+   "term": "<<교육과정>>"
+  },
+  {
+   "ident": "Gyoyukgwajeongisu",
+   "term": "<<교육과정이수>>"
+  },
+  {
+   "ident": "Gukgongriphakgyojang",
+   "term": "<<국공립학교장>>"
+  },
+  {
+   "ident": "Geumgo",
+   "term": "<<금고>>"
+  },
+  {
+   "ident": "Gigan",
+   "term": "<<기간>>"
+  },
+  {
+   "ident": "Gigan2nyeon",
+   "term": "<<기간2년>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Nonsulhyeongmansilsi",
+   "term": "<<논술형만실시>>"
+  },
+  {
+   "ident": "Nonsulhyeongmansilsi1",
+   "term": "<<논술형만실시/1>>"
+  },
+  {
+   "ident": "Nonsulhyeongpilgisiheom",
+   "term": "<<논술형필기시험>>"
+  },
+  {
+   "ident": "Dapan",
+   "term": "<<답안>>"
+  },
+  {
+   "ident": "Daebeopwon",
+   "term": "<<대법원>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Daetongryeongryeongjeongham",
+   "term": "<<대통령령정함>>"
+  },
+  {
+   "ident": "Daepyo",
+   "term": "<<대표>>"
+  },
+  {
+   "ident": "Ttareum",
+   "term": "<<따름>>"
+  },
+  {
+   "ident": "Myeonje",
+   "term": "<<면제>>"
+  },
+  {
+   "ident": "Myeongdan",
+   "term": "<<명단>>"
+  },
+  {
+   "ident": "Mokjeokgyujeong",
+   "term": "<<목적규정>>"
+  },
+  {
+   "ident": "Minsabeopgwamok",
+   "term": "<<민사법과목>>"
+  },
+  {
+   "ident": "Banhwansayu",
+   "term": "<<반환사유>>"
+  },
+  {
+   "ident": "Balgeup",
+   "term": "<<발급>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Beopmubu",
+   "term": "<<법무부>>"
+  },
+  {
+   "ident": "Beopmubujanggwan",
+   "term": "<<법무부장관>>"
+  },
+  {
+   "ident": "Beopmubujanggwanhoebusahang",
+   "term": "<<법무부장관회부사항>>"
+  },
+  {
+   "ident": "Beopmubuchagwan",
+   "term": "<<법무부차관>>"
+  },
+  {
+   "ident": "Beopwon",
+   "term": "<<법원>>"
+  },
+  {
+   "ident": "Beopin",
+   "term": "<<법인>>"
+  },
+  {
+   "ident": "Beopjoyunrisiheom",
+   "term": "<<법조윤리시험>>"
+  },
+  {
+   "ident": "Beopjoyunrisiheomsilsigigwanimjikwon",
+   "term": "<<법조윤리시험실시기관임직원>>"
+  },
+  {
+   "ident": "Beopjoyunrisiheomhapgyeok",
+   "term": "<<법조윤리시험합격>>"
+  },
+  {
+   "ident": "Beopjoyunrihapgyeok",
+   "term": "<<법조윤리합격>>"
+  },
+  {
+   "ident": "Beophakgyosu",
+   "term": "<<법학교수>>"
+  },
+  {
+   "ident": "Beophakjeonmundaehakwon",
+   "term": "<<법학전문대학원>>"
+  },
+  {
+   "ident": "Beophakjeonmundaehakwondoipchwiji",
+   "term": "<<법학전문대학원도입취지>>"
+  },
+  {
+   "ident": "Beophakjeonmundaehakwonjang",
+   "term": "<<법학전문대학원장>>"
+  },
+  {
+   "ident": "Byeonhosa",
+   "term": "<<변호사>>"
+  },
+  {
+   "ident": "Byeonhosabeopyeonggujemyeong",
+   "term": "<<변호사법영구제명>>"
+  },
+  {
+   "ident": "Byeonhosabeopjemyeonghu5nyeon",
+   "term": "<<변호사법제명후5년>>"
+  },
+  {
+   "ident": "Byeonhosasiheom",
+   "term": "<<변호사시험>>"
+  },
+  {
+   "ident": "Byeonhosasiheomgeomjeong",
+   "term": "<<변호사시험검정>>"
+  },
+  {
+   "ident": "Byeongyeokihaenggigan",
+   "term": "<<병역이행기간>>"
+  },
+  {
+   "ident": "Bonin",
+   "term": "<<본인>>"
+  },
+  {
+   "ident": "Boninseongjeok",
+   "term": "<<본인성적>>"
+  },
+  {
+   "ident": "Buwiwonjang",
+   "term": "<<부위원장>>"
+  },
+  {
+   "ident": "Bujeonghaengwi",
+   "term": "<<부정행위>>"
+  },
+  {
+   "ident": "Bulhapgyeok",
+   "term": "<<불합격>>"
+  },
+  {
+   "ident": "Saram",
+   "term": "<<사람>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Seoksahakwichwideuk",
+   "term": "<<석사학위취득>>"
+  },
+  {
+   "ident": "Seongoyuye",
+   "term": "<<선고유예>>"
+  },
+  {
+   "ident": "Seongoyuyejung",
+   "term": "<<선고유예중>>"
+  },
+  {
+   "ident": "Seontaekgwamok",
+   "term": "<<선택과목>>"
+  },
+  {
+   "ident": "Seontaekhyeongpilgisiheom",
+   "term": "<<선택형필기시험>>"
+  },
+  {
+   "ident": "Seolripbeopin",
+   "term": "<<설립법인>>"
+  },
+  {
+   "ident": "Seongnyeon",
+   "term": "<<성년>>"
+  },
+  {
+   "ident": "Seongnyeonhugyeonin",
+   "term": "<<성년후견인>>"
+  },
+  {
+   "ident": "Seongjeoksanip",
+   "term": "<<성적산입>>"
+  },
+  {
+   "ident": "Seongjeokseokcha",
+   "term": "<<성적석차>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Somyeongbangbeop",
+   "term": "<<소명방법>>"
+  },
+  {
+   "ident": "Sosong",
+   "term": "<<소송>>"
+  },
+  {
+   "ident": "Sojip",
+   "term": "<<소집>>"
+  },
+  {
+   "ident": "Sojip1",
+   "term": "<<소집/1>>"
+  },
+  {
+   "ident": "Susa",
+   "term": "<<수사>>"
+  },
+  {
+   "ident": "Susuryonapbu",
+   "term": "<<수수료납부>>"
+  },
+  {
+   "ident": "Susuryonapbu1",
+   "term": "<<수수료납부/1>>"
+  },
+  {
+   "ident": "Susuryobanhwan",
+   "term": "<<수수료반환>>"
+  },
+  {
+   "ident": "Sihaeng",
+   "term": "<<시행>>"
+  },
+  {
+   "ident": "Siheom",
+   "term": "<<시험>>"
+  },
+  {
+   "ident": "Siheom2",
+   "term": "<<시험/2>>"
+  },
+  {
+   "ident": "Siheomgwamok",
+   "term": "<<시험과목>>"
+  },
+  {
+   "ident": "Siheomgwanrieopmu",
+   "term": "<<시험관리업무>>"
+  },
+  {
+   "ident": "Siheomgigan",
+   "term": "<<시험기간>>"
+  },
+  {
+   "ident": "Siheomgigwan",
+   "term": "<<시험기관>>"
+  },
+  {
+   "ident": "Siheommyeonje",
+   "term": "<<시험면제>>"
+  },
+  {
+   "ident": "Siheommunjechuljegijun",
+   "term": "<<시험문제출제기준>>"
+  },
+  {
+   "ident": "Siheombangbeopgaeseon",
+   "term": "<<시험방법개선>>"
+  },
+  {
+   "ident": "Siheomsigan",
+   "term": "<<시험시간>>"
+  },
+  {
+   "ident": "Siheomsilsi",
+   "term": "<<시험실시>>"
+  },
+  {
+   "ident": "Siheomsilsi1",
+   "term": "<<시험실시/1>>"
+  },
+  {
+   "ident": "Siheomyejeongil",
+   "term": "<<시험예정일>>"
+  },
+  {
+   "ident": "Siheomwiwon",
+   "term": "<<시험위원>>"
+  },
+  {
+   "ident": "Siheomwiwonsu",
+   "term": "<<시험위원수>>"
+  },
+  {
+   "ident": "Siheomeungsija",
+   "term": "<<시험응시자>>"
+  },
+  {
+   "ident": "Siheomiljeoncheolhoe",
+   "term": "<<시험일전철회>>"
+  },
+  {
+   "ident": "Siheomjeongbo",
+   "term": "<<시험정보>>"
+  },
+  {
+   "ident": "Siheomjeongji",
+   "term": "<<시험정지>>"
+  },
+  {
+   "ident": "Siheomchuljechaejeom",
+   "term": "<<시험출제채점>>"
+  },
+  {
+   "ident": "Siheomchuljechaejeom1",
+   "term": "<<시험출제채점/1>>"
+  },
+  {
+   "ident": "Siheomhapgyeokjagyeoljeong",
+   "term": "<<시험합격자결정>>"
+  },
+  {
+   "ident": "Sinseolpyeji",
+   "term": "<<신설폐지>>"
+  },
+  {
+   "ident": "Silsi",
+   "term": "<<실시>>"
+  },
+  {
+   "ident": "Silsigyehoek",
+   "term": "<<실시계획>>"
+  },
+  {
+   "ident": "Silsigyehoekgonggo",
+   "term": "<<실시계획공고>>"
+  },
+  {
+   "ident": "Silhyeongseongo",
+   "term": "<<실형선고>>"
+  },
+  {
+   "ident": "Silhyeongjiphaengjongryo",
+   "term": "<<실형집행종료>>"
+  },
+  {
+   "ident": "Simui",
+   "term": "<<심의>>"
+  },
+  {
+   "ident": "Simuisahang",
+   "term": "<<심의사항>>"
+  },
+  {
+   "ident": "Simuiuigyeon",
+   "term": "<<심의의견>>"
+  },
+  {
+   "ident": "Angeon",
+   "term": "<<안건'>>"
+  },
+  {
+   "ident": "Yeoksanyuye",
+   "term": "<<역산유예>>"
+  },
+  {
+   "ident": "Yeongjeomcheori",
+   "term": "<<영점처리>>"
+  },
+  {
+   "ident": "Yeongjeomcheori1",
+   "term": "<<영점처리/1>>"
+  },
+  {
+   "ident": "Yejeongsigiseoksamichwideuk",
+   "term": "<<예정시기석사미취득>>"
+  },
+  {
+   "ident": "Yejeongjaeungsi",
+   "term": "<<예정자응시>>"
+  },
+  {
+   "ident": "Oebugigwan",
+   "term": "<<외부기관>>"
+  },
+  {
+   "ident": "Oebugigwanjijeong",
+   "term": "<<외부기관지정>>"
+  },
+  {
+   "ident": "Oebugigwanjijeong1",
+   "term": "<<외부기관지정/1>>"
+  },
+  {
+   "ident": "Oebugigwanjijeonggijun",
+   "term": "<<외부기관지정기준>>"
+  },
+  {
+   "ident": "Oebusihaengwiim",
+   "term": "<<외부시행위임>>"
+  },
+  {
+   "ident": "Oebusihaengwiim1",
+   "term": "<<외부시행위임/1>>"
+  },
+  {
+   "ident": "Yogu",
+   "term": "<<요구>>"
+  },
+  {
+   "ident": "Wiban",
+   "term": "<<위반>>"
+  },
+  {
+   "ident": "Wiwon",
+   "term": "<<위원>>"
+  },
+  {
+   "ident": "Wiwonimgi",
+   "term": "<<위원임기>>"
+  },
+  {
+   "ident": "Wiwonjagyeok",
+   "term": "<<위원자격>>"
+  },
+  {
+   "ident": "Wiwonjang",
+   "term": "<<위원장>>"
+  },
+  {
+   "ident": "Wiwonjangjimyeong",
+   "term": "<<위원장지명>>"
+  },
+  {
+   "ident": "Wiwonhoe",
+   "term": "<<위원회>>"
+  },
+  {
+   "ident": "Wiwonhoeguseong",
+   "term": "<<위원회구성>>"
+  },
+  {
+   "ident": "Wiwonhoeseolchi",
+   "term": "<<위원회설치>>"
+  },
+  {
+   "ident": "Wiwonhoewiwon",
+   "term": "<<위원회위원>>"
+  },
+  {
+   "ident": "Wiwonhoewiwondaetongryeongryeong",
+   "term": "<<위원회위원대통령령>>"
+  },
+  {
+   "ident": "Wiimsahang",
+   "term": "<<위임사항>>"
+  },
+  {
+   "ident": "Wichok",
+   "term": "<<위촉>>"
+  },
+  {
+   "ident": "Yugijeokyeongye",
+   "term": "<<유기적연계>>"
+  },
+  {
+   "ident": "Yuyegigan",
+   "term": "<<유예기간>>"
+  },
+  {
+   "ident": "Yuyegigangyeonggwa2nyeon",
+   "term": "<<유예기간경과2년>>"
+  },
+  {
+   "ident": "Yuui",
+   "term": "<<유의>>"
+  },
+  {
+   "ident": "Eungsi",
+   "term": "<<응시>>"
+  },
+  {
+   "ident": "Eungsi1",
+   "term": "<<응시/1>>"
+  },
+  {
+   "ident": "Eungsigyeolgyeok",
+   "term": "<<응시결격>>"
+  },
+  {
+   "ident": "Eungsigigan",
+   "term": "<<응시기간>>"
+  },
+  {
+   "ident": "Eungsigigan1",
+   "term": "<<응시기간/1>>"
+  },
+  {
+   "ident": "Eungsigigannae",
+   "term": "<<응시기간내>>"
+  },
+  {
+   "ident": "Eungsisusuryo",
+   "term": "<<응시수수료>>"
+  },
+  {
+   "ident": "Eungsisusuryonapbu",
+   "term": "<<응시수수료납부>>"
+  },
+  {
+   "ident": "Eungsisusuryobanhwanbangbeop",
+   "term": "<<응시수수료반환방법>>"
+  },
+  {
+   "ident": "Eungsianham",
+   "term": "<<응시안함>>"
+  },
+  {
+   "ident": "Eungsija",
+   "term": "<<응시자>>"
+  },
+  {
+   "ident": "Eungsijagyeok",
+   "term": "<<응시자격>>"
+  },
+  {
+   "ident": "Eungsijagyeokjeongji",
+   "term": "<<응시자격정지>>"
+  },
+  {
+   "ident": "Eungsijajunsusahang",
+   "term": "<<응시자준수사항>>"
+  },
+  {
+   "ident": "Eungsijungji",
+   "term": "<<응시중지>>"
+  },
+  {
+   "ident": "Eungsijungji1",
+   "term": "<<응시중지/1>>"
+  },
+  {
+   "ident": "Uigyeoncheongchwi",
+   "term": "<<의견청취>>"
+  },
+  {
+   "ident": "Uigyeol",
+   "term": "<<의결>>"
+  },
+  {
+   "ident": "Uimu",
+   "term": "<<의무>>"
+  },
+  {
+   "ident": "Ihaeng",
+   "term": "<<이행>>"
+  },
+  {
+   "ident": "Jagyeokhwakin",
+   "term": "<<자격확인>>"
+  },
+  {
+   "ident": "Jangso",
+   "term": "<<장소>>"
+  },
+  {
+   "ident": "Jaejeokgwabanchulseok",
+   "term": "<<재적과반출석>>"
+  },
+  {
+   "ident": "Jaejeokgwabanchulseok1",
+   "term": "<<재적과반출석/1>>"
+  },
+  {
+   "ident": "Jeonmungwamok",
+   "term": "<<전문과목>>"
+  },
+  {
+   "ident": "Junganghaengjeonggigwan",
+   "term": "<<중앙행정기관>>"
+  },
+  {
+   "ident": "Jibangjachidanche",
+   "term": "<<지방자치단체>>"
+  },
+  {
+   "ident": "Jikmudaehaeng",
+   "term": "<<직무대행>>"
+  },
+  {
+   "ident": "Jiphaeng",
+   "term": "<<집행>>"
+  },
+  {
+   "ident": "Jiphaengyuye",
+   "term": "<<집행유예>>"
+  },
+  {
+   "ident": "Jiphaengyuyeseongo",
+   "term": "<<집행유예선고>>"
+  },
+  {
+   "ident": "Jinggyepamyeon",
+   "term": "<<징계파면>>"
+  },
+  {
+   "ident": "Jinggyehaeimhu3nyeon",
+   "term": "<<징계해임후3년>>"
+  },
+  {
+   "ident": "Chaejeomgijun",
+   "term": "<<채점기준>>"
+  },
+  {
+   "ident": "Cheobun",
+   "term": "<<처분>>"
+  },
+  {
+   "ident": "Cheobungigan",
+   "term": "<<처분기간>>"
+  },
+  {
+   "ident": "Cheonggu",
+   "term": "<<청구>>"
+  },
+  {
+   "ident": "Chonggwal",
+   "term": "<<총괄>>"
+  },
+  {
+   "ident": "Chucheongyeongryeokgeomsagongmuwon",
+   "term": "<<추천경력검사공무원>>"
+  },
+  {
+   "ident": "Chucheongyeongryeokbyeonhosa",
+   "term": "<<추천경력변호사>>"
+  },
+  {
+   "ident": "Chucheongyeongryeokpansa",
+   "term": "<<추천경력판사>>"
+  },
+  {
+   "ident": "Chulseokgwabanchanseong",
+   "term": "<<출석과반찬성>>"
+  },
+  {
+   "ident": "Chuljebeomwi",
+   "term": "<<출제범위>>"
+  },
+  {
+   "ident": "Chuljebeomwibyeongyeong",
+   "term": "<<출제범위변경>>"
+  },
+  {
+   "ident": "Chuljehonhap",
+   "term": "<<출제혼합>>"
+  },
+  {
+   "ident": "Chuljehonhap1",
+   "term": "<<출제혼합/1>>"
+  },
+  {
+   "ident": "Chwiso",
+   "term": "<<취소>>"
+  },
+  {
+   "ident": "Chwijigoryeo",
+   "term": "<<취지고려>>"
+  },
+  {
+   "ident": "Tongji",
+   "term": "<<통지>>"
+  },
+  {
+   "ident": "Pamyeonhu5nyeon",
+   "term": "<<파면후5년>>"
+  },
+  {
+   "ident": "Poham",
+   "term": "<<포함>>"
+  },
+  {
+   "ident": "Piseongnyeonhugyeonin",
+   "term": "<<피성년후견인>>"
+  },
+  {
+   "ident": "Pilyo",
+   "term": "<<필요>>"
+  },
+  {
+   "ident": "Pilyoinjeong",
+   "term": "<<필요인정>>"
+  },
+  {
+   "ident": "Haksikdeokmangja",
+   "term": "<<학식덕망자>>"
+  },
+  {
+   "ident": "Hapgyeokgyeoljeong",
+   "term": "<<합격결정>>"
+  },
+  {
+   "ident": "Hapgyeokgyeoljeongbangbeop",
+   "term": "<<합격결정방법>>"
+  },
+  {
+   "ident": "Hapgyeokgonggoil",
+   "term": "<<합격공고일>>"
+  },
+  {
+   "ident": "Hapgyeokgonggoil1",
+   "term": "<<합격공고일/1>>"
+  },
+  {
+   "ident": "Hapgyeokja",
+   "term": "<<합격자>>"
+  },
+  {
+   "ident": "Hapgyeokjagyeoljeong",
+   "term": "<<합격자결정>>"
+  },
+  {
+   "ident": "Hapgyeokjeungseo",
+   "term": "<<합격증서>>"
+  },
+  {
+   "ident": "Hapgyeokchwiso",
+   "term": "<<합격취소>>"
+  },
+  {
+   "ident": "Hapsanchongdeukjeom",
+   "term": "<<합산총득점>>"
+  },
+  {
+   "ident": "Haechokganju",
+   "term": "<<해촉간주>>"
+  },
+  {
+   "ident": "Haengwi",
+   "term": "<<행위>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Hyeopjo",
+   "term": "<<협조>>"
+  },
+  {
+   "ident": "Hyeopjo1",
+   "term": "<<협조/1>>"
+  },
+  {
+   "ident": "Hyeopjoyocheong",
+   "term": "<<협조요청>>"
+  },
+  {
+   "ident": "Hyeopjoyocheong1",
+   "term": "<<협조요청/1>>"
+  },
+  {
+   "ident": "Hyeong",
+   "term": "<<형>>"
+  },
+  {
+   "ident": "Hyeongbeopgongmuwonuijejeokyong",
+   "term": "<<형법공무원의제적용>>"
+  },
+  {
+   "ident": "Hyeongsabeopgwamok",
+   "term": "<<형사법과목>>"
+  },
+  {
+   "ident": "Hwakinyocheong",
+   "term": "<<확인요청>>"
+  },
+  {
+   "ident": "Hugyeonin",
+   "term": "<<후견인>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

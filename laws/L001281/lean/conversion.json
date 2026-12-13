@@ -1,0 +1,921 @@
+{
+ "entries": [
+  {
+   "ident": "Gansa",
+   "term": "<<간사>>"
+  },
+  {
+   "ident": "Gansajagyeok",
+   "term": "<<간사자격>>"
+  },
+  {
+   "ident": "Gambonggyeonchaekcheobun",
+   "term": "<<감봉견책처분>>"
+  },
+  {
+   "ident": "Gamjeong",
+   "term": "<<감정>>"
+  },
+  {
+   "ident": "Gamjeongin",
+   "term": "<<감정인>>"
+  },
+  {
+   "ident": "Gamchalgwan",
+   "term": "<<감찰관>>"
+  },
+  {
+   "ident": "Geomsa",
+   "term": "<<검사>>"
+  },
+  {
+   "ident": "Geomchalchongjang",
+   "term": "<<검찰총장>>"
+  },
+  {
+   "ident": "Gyeonchaek",
+   "term": "<<견책>>"
+  },
+  {
+   "ident": "Gyeoljeong",
+   "term": "<<결정>>"
+  },
+  {
+   "ident": "Goryeo",
+   "term": "<<고려>>"
+  },
+  {
+   "ident": "Goryeo1",
+   "term": "<<고려/1>>"
+  },
+  {
+   "ident": "Gongmuwon",
+   "term": "<<공무원>>"
+  },
+  {
+   "ident": "Gongso",
+   "term": "<<공소>>"
+  },
+  {
+   "ident": "Gongsojegi",
+   "term": "<<공소제기>>"
+  },
+  {
+   "ident": "Gongsocheong",
+   "term": "<<공소청>>"
+  },
+  {
+   "ident": "Gongsocheongbeopwiban",
+   "term": "<<공소청법위반>>"
+  },
+  {
+   "ident": "Gwabansu",
+   "term": "<<과반수>>"
+  },
+  {
+   "ident": "Gwanbogejae",
+   "term": "<<관보게재>>"
+  },
+  {
+   "ident": "Gwangyeokgongsocheongjang",
+   "term": "<<광역공소청장>>"
+  },
+  {
+   "ident": "Gukga",
+   "term": "<<국가>>"
+  },
+  {
+   "ident": "Geumjeon",
+   "term": "<<금전>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Giil",
+   "term": "<<기일>>"
+  },
+  {
+   "ident": "Giiljeongham",
+   "term": "<<기일정함>>"
+  },
+  {
+   "ident": "Gihoebuyeo",
+   "term": "<<기회부여>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Nuseol",
+   "term": "<<누설>>"
+  },
+  {
+   "ident": "Nuseol1",
+   "term": "<<누설/1>>"
+  },
+  {
+   "ident": "Daegimyeongryeong",
+   "term": "<<대기명령>>"
+  },
+  {
+   "ident": "Daeri",
+   "term": "<<대리>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daesanghaengwigyeongjung",
+   "term": "<<대상행위경중>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Myeongryeong",
+   "term": "<<명령>>"
+  },
+  {
+   "ident": "Myeongbateum",
+   "term": "<<명받음>>"
+  },
+  {
+   "ident": "Mokjeok",
+   "term": "<<목적>>"
+  },
+  {
+   "ident": "Muhyo",
+   "term": "<<무효>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Beopmubu",
+   "term": "<<법무부>>"
+  },
+  {
+   "ident": "Beopmubujanggwan",
+   "term": "<<법무부장관>>"
+  },
+  {
+   "ident": "Beopmubujanggwanjecheong",
+   "term": "<<법무부장관제청>>"
+  },
+  {
+   "ident": "Byeonhosa",
+   "term": "<<변호사>>"
+  },
+  {
+   "ident": "Byeonhoin",
+   "term": "<<변호인>>"
+  },
+  {
+   "ident": "Bochungjinsul",
+   "term": "<<보충진술>>"
+  },
+  {
+   "ident": "Bugageumsanghan",
+   "term": "<<부가금상한>>"
+  },
+  {
+   "ident": "Bubon",
+   "term": "<<부본>>"
+  },
+  {
+   "ident": "Bubonsongdal",
+   "term": "<<부본송달>>"
+  },
+  {
+   "ident": "Bubonsongdal1",
+   "term": "<<부본송달/1>>"
+  },
+  {
+   "ident": "Bulmungyeoljeong",
+   "term": "<<불문결정>>"
+  },
+  {
+   "ident": "Bulmungyeoljeong1",
+   "term": "<<불문결정/1>>"
+  },
+  {
+   "ident": "Bimil",
+   "term": "<<비밀>>"
+  },
+  {
+   "ident": "Sageon",
+   "term": "<<사건>>"
+  },
+  {
+   "ident": "Sageonsimuiwanryo",
+   "term": "<<사건심의완료>>"
+  },
+  {
+   "ident": "Sageonsimuichamyeo",
+   "term": "<<사건심의참여>>"
+  },
+  {
+   "ident": "Sagi",
+   "term": "<<사기>>"
+  },
+  {
+   "ident": "Saram",
+   "term": "<<사람>>"
+  },
+  {
+   "ident": "Samujongsa",
+   "term": "<<사무종사>>"
+  },
+  {
+   "ident": "Samujikwonseolchi",
+   "term": "<<사무직원설치>>"
+  },
+  {
+   "ident": "Sasil",
+   "term": "<<사실>>"
+  },
+  {
+   "ident": "Sayu",
+   "term": "<<사유>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Sanghaengwi",
+   "term": "<<상행위>>"
+  },
+  {
+   "ident": "Saerounsasilbalgyeon",
+   "term": "<<새로운사실발견>>"
+  },
+  {
+   "ident": "Seogi",
+   "term": "<<서기>>"
+  },
+  {
+   "ident": "Seomyeon",
+   "term": "<<서면>>"
+  },
+  {
+   "ident": "Seomyeonsimui",
+   "term": "<<서면심의>>"
+  },
+  {
+   "ident": "Seomyeongnalin",
+   "term": "<<서명날인>>"
+  },
+  {
+   "ident": "Seomyeongnalin4",
+   "term": "<<서명날인/4>>"
+  },
+  {
+   "ident": "Seokmyeong",
+   "term": "<<석명>>"
+  },
+  {
+   "ident": "Seonseo",
+   "term": "<<선서>>"
+  },
+  {
+   "ident": "Seonim",
+   "term": "<<선임>>"
+  },
+  {
+   "ident": "Seonim1",
+   "term": "<<선임/1>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Sosokgongsocheong",
+   "term": "<<소속공소청>>"
+  },
+  {
+   "ident": "Sosong",
+   "term": "<<소송>>"
+  },
+  {
+   "ident": "Sosongbiyong",
+   "term": "<<소송비용>>"
+  },
+  {
+   "ident": "Songdal",
+   "term": "<<송달>>"
+  },
+  {
+   "ident": "Su2",
+   "term": "<<수2>>"
+  },
+  {
+   "ident": "Sijak",
+   "term": "<<시작>>"
+  },
+  {
+   "ident": "Simmun",
+   "term": "<<심문>>"
+  },
+  {
+   "ident": "Simmun1",
+   "term": "<<심문/1>>"
+  },
+  {
+   "ident": "Simsagwanyeowiwon",
+   "term": "<<심사관여위원>>"
+  },
+  {
+   "ident": "Simsagirok",
+   "term": "<<심사기록>>"
+  },
+  {
+   "ident": "Simsagirokjakseong",
+   "term": "<<심사기록작성>>"
+  },
+  {
+   "ident": "Simsinsangsil",
+   "term": "<<심신상실>>"
+  },
+  {
+   "ident": "Simui",
+   "term": "<<심의>>"
+  },
+  {
+   "ident": "Simuigaesi",
+   "term": "<<심의개시>>"
+  },
+  {
+   "ident": "Simuigyeoljeongchamyeoja",
+   "term": "<<심의결정참여자>>"
+  },
+  {
+   "ident": "Simuigirok",
+   "term": "<<심의기록>>"
+  },
+  {
+   "ident": "Simuigirokjakseong",
+   "term": "<<심의기록작성>>"
+  },
+  {
+   "ident": "Simuigiil",
+   "term": "<<심의기일>>"
+  },
+  {
+   "ident": "Simuigiilchulseokanham",
+   "term": "<<심의기일출석안함>>"
+  },
+  {
+   "ident": "Algedoem",
+   "term": "<<알게됨>>"
+  },
+  {
+   "ident": "Alrim",
+   "term": "<<알림>>"
+  },
+  {
+   "ident": "Eopmuchonggwal",
+   "term": "<<업무총괄>>"
+  },
+  {
+   "ident": "Yeoseong",
+   "term": "<<여성>>"
+  },
+  {
+   "ident": "Yeonimganeung",
+   "term": "<<연임가능>>"
+  },
+  {
+   "ident": "Yebi",
+   "term": "<<예비>>"
+  },
+  {
+   "ident": "Yebisimsa",
+   "term": "<<예비심사>>"
+  },
+  {
+   "ident": "Yebisimsachamyeo",
+   "term": "<<예비심사참여>>"
+  },
+  {
+   "ident": "Yebiwiwon",
+   "term": "<<예비위원>>"
+  },
+  {
+   "ident": "Yebiwiwon1",
+   "term": "<<예비위원/1>>"
+  },
+  {
+   "ident": "Wangyeol",
+   "term": "<<완결>>"
+  },
+  {
+   "ident": "Useonuigyeol",
+   "term": "<<우선의결>>"
+  },
+  {
+   "ident": "Useonuigyeol1",
+   "term": "<<우선의결/1>>"
+  },
+  {
+   "ident": "Useoncheori",
+   "term": "<<우선처리>>"
+  },
+  {
+   "ident": "Wisinsonsanghaengwi",
+   "term": "<<위신손상행위>>"
+  },
+  {
+   "ident": "Wiwon",
+   "term": "<<위원>>"
+  },
+  {
+   "ident": "Wiwon1",
+   "term": "<<위원/1>>"
+  },
+  {
+   "ident": "Wiwonjang",
+   "term": "<<위원장>>"
+  },
+  {
+   "ident": "Wiwonjang1",
+   "term": "<<위원장/1>>"
+  },
+  {
+   "ident": "Wiwonjijeong",
+   "term": "<<위원지정>>"
+  },
+  {
+   "ident": "Wiwonhoe",
+   "term": "<<위원회>>"
+  },
+  {
+   "ident": "Wiwonhoeuigyeol",
+   "term": "<<위원회의결>>"
+  },
+  {
+   "ident": "Yuri",
+   "term": "<<유리>>"
+  },
+  {
+   "ident": "Uigyeonbunsan",
+   "term": "<<의견분산>>"
+  },
+  {
+   "ident": "Uigyeonjesi",
+   "term": "<<의견제시>>"
+  },
+  {
+   "ident": "Uigyeonjesi1",
+   "term": "<<의견제시/1>>"
+  },
+  {
+   "ident": "Uimu",
+   "term": "<<의무>>"
+  },
+  {
+   "ident": "Isa",
+   "term": "<<이사>>"
+  },
+  {
+   "ident": "Imgi",
+   "term": "<<임기>>"
+  },
+  {
+   "ident": "Imgimanryo",
+   "term": "<<임기만료>>"
+  },
+  {
+   "ident": "Immyeong",
+   "term": "<<임명>>"
+  },
+  {
+   "ident": "Immyeongwichok",
+   "term": "<<임명위촉>>"
+  },
+  {
+   "ident": "Jaeryangcheonggumyeonje",
+   "term": "<<재량청구면제>>"
+  },
+  {
+   "ident": "Jaepan",
+   "term": "<<재판>>"
+  },
+  {
+   "ident": "Jeongjiyocheong",
+   "term": "<<정지요청>>"
+  },
+  {
+   "ident": "Je2hangje3hobuteoje5hokkajiuiwiwon",
+   "term": "<<제2항제3호부터제5호까지의위원>>"
+  },
+  {
+   "ident": "Je3hosayu",
+   "term": "<<제3호사유>>"
+  },
+  {
+   "ident": "Jechul",
+   "term": "<<제출>>"
+  },
+  {
+   "ident": "Josa",
+   "term": "<<조사>>"
+  },
+  {
+   "ident": "Josajung",
+   "term": "<<조사중>>"
+  },
+  {
+   "ident": "Junyonggyujeong",
+   "term": "<<준용규정>>"
+  },
+  {
+   "ident": "Junyongdaesang",
+   "term": "<<준용대상>>"
+  },
+  {
+   "ident": "Junyongsahang",
+   "term": "<<준용사항>>"
+  },
+  {
+   "ident": "Junyongsahang1",
+   "term": "<<준용사항/1>>"
+  },
+  {
+   "ident": "Jeunggeo",
+   "term": "<<증거>>"
+  },
+  {
+   "ident": "Jeunggeojechul",
+   "term": "<<증거제출>>"
+  },
+  {
+   "ident": "Jeungin",
+   "term": "<<증인>>"
+  },
+  {
+   "ident": "Jimyeonggeomsa",
+   "term": "<<지명검사>>"
+  },
+  {
+   "ident": "Jibanggongsocheongjang",
+   "term": "<<지방공소청장>>"
+  },
+  {
+   "ident": "Jikmudaerijimyeong",
+   "term": "<<직무대리지명>>"
+  },
+  {
+   "ident": "Jikmudaerijijeong",
+   "term": "<<직무대리지정>>"
+  },
+  {
+   "ident": "Jikmubulneung",
+   "term": "<<직무불능>>"
+  },
+  {
+   "ident": "Jikmuseongjeok",
+   "term": "<<직무성적>>"
+  },
+  {
+   "ident": "Jikmusuhaeng",
+   "term": "<<직무수행>>"
+  },
+  {
+   "ident": "Jikmuuimuwiban",
+   "term": "<<직무의무위반>>"
+  },
+  {
+   "ident": "Jikmujeongji",
+   "term": "<<직무정지>>"
+  },
+  {
+   "ident": "Jikmujeongjimyeongryeong",
+   "term": "<<직무정지명령>>"
+  },
+  {
+   "ident": "Jinsul",
+   "term": "<<진술>>"
+  },
+  {
+   "ident": "Jinsul1",
+   "term": "<<진술/1>>"
+  },
+  {
+   "ident": "Jiphaeng",
+   "term": "<<집행>>"
+  },
+  {
+   "ident": "Jinggyegyeoljeong",
+   "term": "<<징계결정>>"
+  },
+  {
+   "ident": "Jinggyegirokbogwan",
+   "term": "<<징계기록보관>>"
+  },
+  {
+   "ident": "Jinggyedaesanghaengwi",
+   "term": "<<징계대상행위>>"
+  },
+  {
+   "ident": "Jinggyedeung",
+   "term": "<<징계등>>"
+  },
+  {
+   "ident": "Jinggyedeungcheonggu",
+   "term": "<<징계등청구>>"
+  },
+  {
+   "ident": "Jinggyedeungcheonggu1",
+   "term": "<<징계등청구/1>>"
+  },
+  {
+   "ident": "Jinggyedeungcheonggudoem",
+   "term": "<<징계등청구됨>>"
+  },
+  {
+   "ident": "Jinggyebugageumuigyeolcheonggu",
+   "term": "<<징계부가금의결청구>>"
+  },
+  {
+   "ident": "Jinggyebugageumuigyeolcheonggu1",
+   "term": "<<징계부가금의결청구/1>>"
+  },
+  {
+   "ident": "Jinggyesageon",
+   "term": "<<징계사건>>"
+  },
+  {
+   "ident": "Jinggyesayu",
+   "term": "<<징계사유>>"
+  },
+  {
+   "ident": "Jinggyesayu1",
+   "term": "<<징계사유/1>>"
+  },
+  {
+   "ident": "Jinggyesayubugageum",
+   "term": "<<징계사유부가금>>"
+  },
+  {
+   "ident": "Jinggyesayubugageum1",
+   "term": "<<징계사유부가금/1>>"
+  },
+  {
+   "ident": "Jinggyesayuhaengwi",
+   "term": "<<징계사유행위>>"
+  },
+  {
+   "ident": "Jinggyesimui",
+   "term": "<<징계심의>>"
+  },
+  {
+   "ident": "Jinggyesimui2",
+   "term": "<<징계심의/2>>"
+  },
+  {
+   "ident": "Jinggyesimuijeongji",
+   "term": "<<징계심의정지>>"
+  },
+  {
+   "ident": "Jinggyesimuijeongji1",
+   "term": "<<징계심의정지/1>>"
+  },
+  {
+   "ident": "Jinggyesimuijinhaeng",
+   "term": "<<징계심의진행>>"
+  },
+  {
+   "ident": "Jinggyeyeobujeongham",
+   "term": "<<징계여부정함>>"
+  },
+  {
+   "ident": "Jinggyeyeobujeongham1",
+   "term": "<<징계여부정함/1>>"
+  },
+  {
+   "ident": "Jinggyeuigyeol",
+   "term": "<<징계의결>>"
+  },
+  {
+   "ident": "Jinggyeuigyeol1",
+   "term": "<<징계의결/1>>"
+  },
+  {
+   "ident": "Jinggyeuigyeolseonhaeng",
+   "term": "<<징계의결선행>>"
+  },
+  {
+   "ident": "Jinggyeuigyeoljeon",
+   "term": "<<징계의결전>>"
+  },
+  {
+   "ident": "Jinggyeiyueopeum",
+   "term": "<<징계이유없음>>"
+  },
+  {
+   "ident": "Jinggyejongryujeongdojeongham",
+   "term": "<<징계종류정도정함>>"
+  },
+  {
+   "ident": "Jinggyejongryujeongdojeongham1",
+   "term": "<<징계종류정도정함/1>>"
+  },
+  {
+   "ident": "Jinggyejiphaeng",
+   "term": "<<징계집행>>"
+  },
+  {
+   "ident": "Jinggyecheobun",
+   "term": "<<징계처분>>"
+  },
+  {
+   "ident": "Jinggyecheobungeomsa",
+   "term": "<<징계처분검사>>"
+  },
+  {
+   "ident": "Jinggyecheonggu",
+   "term": "<<징계청구>>"
+  },
+  {
+   "ident": "Jinggyecheonggu1",
+   "term": "<<징계청구/1>>"
+  },
+  {
+   "ident": "Jinggyecheongguseo",
+   "term": "<<징계청구서>>"
+  },
+  {
+   "ident": "Jinggyecheongguja",
+   "term": "<<징계청구자>>"
+  },
+  {
+   "ident": "Jinggyecheongguchwihaganeung",
+   "term": "<<징계청구취하가능>>"
+  },
+  {
+   "ident": "Jinggyehyeomuija",
+   "term": "<<징계혐의자>>"
+  },
+  {
+   "ident": "Chagwan",
+   "term": "<<차관>>"
+  },
+  {
+   "ident": "Cheonggu",
+   "term": "<<청구>>"
+  },
+  {
+   "ident": "Cheonggubateum",
+   "term": "<<청구받음>>"
+  },
+  {
+   "ident": "Choejonguigyeonjinsul",
+   "term": "<<최종의견진술>>"
+  },
+  {
+   "ident": "Chucheonbeophakgyosu",
+   "term": "<<추천법학교수>>"
+  },
+  {
+   "ident": "Chucheonbyeonhosa",
+   "term": "<<추천변호사>>"
+  },
+  {
+   "ident": "Chulseok",
+   "term": "<<출석>>"
+  },
+  {
+   "ident": "Chulseokmyeongryeongbateum",
+   "term": "<<출석명령받음>>"
+  },
+  {
+   "ident": "Chulseokmyeongham",
+   "term": "<<출석명함>>"
+  },
+  {
+   "ident": "Chulseokwiwongwabansuchanseong",
+   "term": "<<출석위원과반수찬성>>"
+  },
+  {
+   "ident": "Chwideukgeumjeonjaesanideuk",
+   "term": "<<취득금전재산이득>>"
+  },
+  {
+   "ident": "Chwideukgeumjeonjaesanideuk1",
+   "term": "<<취득금전재산이득/1>>"
+  },
+  {
+   "ident": "Chwiso",
+   "term": "<<취소>>"
+  },
+  {
+   "ident": "Chwiha",
+   "term": "<<취하>>"
+  },
+  {
+   "ident": "Tanhaeksochu",
+   "term": "<<탄핵소추>>"
+  },
+  {
+   "ident": "Tongjinaeyong",
+   "term": "<<통지내용>>"
+  },
+  {
+   "ident": "Toejikhuimang",
+   "term": "<<퇴직희망>>"
+  },
+  {
+   "ident": "Teukbyeolbyeonhoin",
+   "term": "<<특별변호인>>"
+  },
+  {
+   "ident": "Teukbyeolbyeonhoin1",
+   "term": "<<특별변호인/1>>"
+  },
+  {
+   "ident": "Pamyeonhaeimmyeonjikjeongjikgambong",
+   "term": "<<파면해임면직정직감봉>>"
+  },
+  {
+   "ident": "Pamyeonhaeimmyeonjikjeongjiksayu",
+   "term": "<<파면해임면직정직사유>>"
+  },
+  {
+   "ident": "Pangyeol",
+   "term": "<<판결>>"
+  },
+  {
+   "ident": "Pangyeolmuhyochwiso",
+   "term": "<<판결무효취소>>"
+  },
+  {
+   "ident": "Pangyeolsayu",
+   "term": "<<판결사유>>"
+  },
+  {
+   "ident": "Pangyeolhwakjeong",
+   "term": "<<판결확정>>"
+  },
+  {
+   "ident": "Pangyeolhwakjeong1",
+   "term": "<<판결확정/1>>"
+  },
+  {
+   "ident": "Pyeongsohaengsil",
+   "term": "<<평소행실>>"
+  },
+  {
+   "ident": "Pilyoinjeong",
+   "term": "<<필요인정>>"
+  },
+  {
+   "ident": "Haksikgyeongheomja",
+   "term": "<<학식경험자>>"
+  },
+  {
+   "ident": "Haedanggwasosokgongmuwon",
+   "term": "<<해당과소속공무원>>"
+  },
+  {
+   "ident": "Haengwi",
+   "term": "<<행위>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Hyeong",
+   "term": "<<형>>"
+  },
+  {
+   "ident": "Hyeongsajaepanjinhaengbulneung",
+   "term": "<<형사재판진행불능>>"
+  },
+  {
+   "ident": "Hwakinganeung",
+   "term": "<<확인가능>>"
+  },
+  {
+   "ident": "Hoeuisojip",
+   "term": "<<회의소집>>"
+  },
+  {
+   "ident": "Hoeuiuijang",
+   "term": "<<회의의장>>"
+  },
+  {
+   "ident": "Huimjawichok",
+   "term": "<<후임자위촉>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

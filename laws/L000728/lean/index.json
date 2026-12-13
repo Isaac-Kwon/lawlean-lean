@@ -1,0 +1,124 @@
+{
+ "decls": [
+  {
+   "article": "L000728.A1",
+   "fixes": {
+    "auto_declared": 1,
+    "implicit_exists": 1,
+    "shadow": 1
+   },
+   "human": {
+    "end": 111,
+    "file": "laws/L000728/lean/human.lean",
+    "start": 100
+   },
+   "name": "Lawlean.Sym.L000728.A1.N1",
+   "norm_id": "A1.N1",
+   "pure": {
+    "end": 105,
+    "file": "laws/L000728/lean/pure.lean",
+    "start": 99
+   }
+  },
+  {
+   "article": "L000728.A1",
+   "fixes": {
+    "auto_declared": 1
+   },
+   "human": {
+    "end": 123,
+    "file": "laws/L000728/lean/human.lean",
+    "start": 113
+   },
+   "name": "Lawlean.Sym.L000728.A1.N2",
+   "norm_id": "A1.N2",
+   "pure": {
+    "end": 112,
+    "file": "laws/L000728/lean/pure.lean",
+    "start": 107
+   }
+  },
+  {
+   "article": "L000728.A2",
+   "fixes": {
+    "shadow": 1
+   },
+   "human": {
+    "end": 135,
+    "file": "laws/L000728/lean/human.lean",
+    "start": 125
+   },
+   "name": "Lawlean.Sym.L000728.A2.N1",
+   "norm_id": "A2.N1",
+   "pure": {
+    "end": 119,
+    "file": "laws/L000728/lean/pure.lean",
+    "start": 114
+   }
+  },
+  {
+   "article": "L000728.A3",
+   "fixes": {
+    "arity_variant": 3,
+    "shadow": 3
+   },
+   "human": {
+    "end": 147,
+    "file": "laws/L000728/lean/human.lean",
+    "start": 137
+   },
+   "name": "Lawlean.Sym.L000728.A3.N1",
+   "norm_id": "A3.N1",
+   "pure": {
+    "end": 126,
+    "file": "laws/L000728/lean/pure.lean",
+    "start": 121
+   }
+  },
+  {
+   "article": "L000728.A4",
+   "human": {
+    "end": 158,
+    "file": "laws/L000728/lean/human.lean",
+    "start": 149
+   },
+   "name": "Lawlean.Sym.L000728.A4.N1",
+   "norm_id": "A4.N1",
+   "pure": {
+    "end": 133,
+    "file": "laws/L000728/lean/pure.lean",
+    "start": 128
+   }
+  },
+  {
+   "article": "L000728.A4_2",
+   "human": {
+    "end": 170,
+    "file": "laws/L000728/lean/human.lean",
+    "start": 160
+   },
+   "name": "Lawlean.Sym.L000728.A4_2.N1",
+   "norm_id": "A4_2.N1",
+   "pure": {
+    "end": 140,
+    "file": "laws/L000728/lean/pure.lean",
+    "start": 135
+   }
+  },
+  {
+   "article": "L000728.A1",
+   "human": {
+    "end": 98,
+    "file": "laws/L000728/lean/human.lean",
+    "start": 96
+   },
+   "name": "Lawlean.Sym.L000728.보관금",
+   "pure": {
+    "end": 97,
+    "file": "laws/L000728/lean/pure.lean",
+    "start": 96
+   }
+  }
+ ],
+ "schema": "lawlean.lean_index/v1"
+}

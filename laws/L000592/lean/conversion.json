@@ -1,0 +1,1361 @@
+{
+ "entries": [
+  {
+   "ident": "T1nyeon",
+   "term": "<<1년>>"
+  },
+  {
+   "ident": "T30il",
+   "term": "<<30일>>"
+  },
+  {
+   "ident": "T3nyeoninaesogeup",
+   "term": "<<3년이내소급>>"
+  },
+  {
+   "ident": "Gasan",
+   "term": "<<가산>>"
+  },
+  {
+   "ident": "Gasangeumaek",
+   "term": "<<가산금액>>"
+  },
+  {
+   "ident": "Gasanija",
+   "term": "<<가산이자>>"
+  },
+  {
+   "ident": "Gandanjechul",
+   "term": "<<간단제출>>"
+  },
+  {
+   "ident": "Ganjeoptuipsomo",
+   "term": "<<간접투입소모>>"
+  },
+  {
+   "ident": "Gaein",
+   "term": "<<개인>>"
+  },
+  {
+   "ident": "Gyeoljeong",
+   "term": "<<결정>>"
+  },
+  {
+   "ident": "Gyeongjeong",
+   "term": "<<경정>>"
+  },
+  {
+   "ident": "Gosiyocheong",
+   "term": "<<고시요청>>"
+  },
+  {
+   "ident": "Gosiyocheong1",
+   "term": "<<고시요청/1>>"
+  },
+  {
+   "ident": "Gonggeup",
+   "term": "<<공급>>"
+  },
+  {
+   "ident": "Gwadajeungmyeong",
+   "term": "<<과다증명>>"
+  },
+  {
+   "ident": "Gwadahwangeupgeumaek",
+   "term": "<<과다환급금액>>"
+  },
+  {
+   "ident": "Gwadahwangeupsayu",
+   "term": "<<과다환급사유>>"
+  },
+  {
+   "ident": "Gwabujokiteum",
+   "term": "<<과부족있음>>"
+  },
+  {
+   "ident": "Gwasohwangeupgeum",
+   "term": "<<과소환급금>>"
+  },
+  {
+   "ident": "Gwasohwangeupgeumjigeup",
+   "term": "<<과소환급금지급>>"
+  },
+  {
+   "ident": "Gwasohwangeupsasilinji",
+   "term": "<<과소환급사실인지>>"
+  },
+  {
+   "ident": "Gwangyeseoryu",
+   "term": "<<관계서류>>"
+  },
+  {
+   "ident": "Gwangyejaryo",
+   "term": "<<관계자료>>"
+  },
+  {
+   "ident": "Gwanryeonja",
+   "term": "<<관련자>>"
+  },
+  {
+   "ident": "Gwansedeung",
+   "term": "<<관세등>>"
+  },
+  {
+   "ident": "Gwansedeungdamdanggigwan",
+   "term": "<<관세등담당기관>>"
+  },
+  {
+   "ident": "Gwansedeungminap",
+   "term": "<<관세등미납>>"
+  },
+  {
+   "ident": "Gwansedeungilgwalnapbueopche",
+   "term": "<<관세등일괄납부업체>>"
+  },
+  {
+   "ident": "Gwansedeungjingsu",
+   "term": "<<관세등징수>>"
+  },
+  {
+   "ident": "Gwansedeunghwangeupbateum",
+   "term": "<<관세등환급받음>>"
+  },
+  {
+   "ident": "Gwansebeopjosacheobunjeokyong",
+   "term": "<<관세법조사처분적용>>"
+  },
+  {
+   "ident": "Gwansesa",
+   "term": "<<관세사>>"
+  },
+  {
+   "ident": "Gwanseyulbyeondong",
+   "term": "<<관세율변동>>"
+  },
+  {
+   "ident": "Gwansechaegwonhwakbogonran",
+   "term": "<<관세채권확보곤란>>"
+  },
+  {
+   "ident": "Gwansecheongjang",
+   "term": "<<관세청장>>"
+  },
+  {
+   "ident": "Gwansecheongjangjeongham",
+   "term": "<<관세청장정함>>"
+  },
+  {
+   "ident": "Gwansecheongjangjeonghamhwangeupbangbeop",
+   "term": "<<관세청장정함환급방법>>"
+  },
+  {
+   "ident": "Gwansecheongjangjijeongsegwan",
+   "term": "<<관세청장지정세관>>"
+  },
+  {
+   "ident": "Gyobu",
+   "term": "<<교부>>"
+  },
+  {
+   "ident": "Gubuneopisayong",
+   "term": "<<구분없이사용>>"
+  },
+  {
+   "ident": "Gigan",
+   "term": "<<기간>>"
+  },
+  {
+   "ident": "Gigan3",
+   "term": "<<기간/3>>"
+  },
+  {
+   "ident": "Gichowonjaeryonapsejeungmyeongseo",
+   "term": "<<기초원재료납세증명서>>"
+  },
+  {
+   "ident": "Gitasuchulinjeong",
+   "term": "<<기타수출인정>>"
+  },
+  {
+   "ident": "Gihan",
+   "term": "<<기한>>"
+  },
+  {
+   "ident": "Napbu",
+   "term": "<<납부>>"
+  },
+  {
+   "ident": "Napbu2",
+   "term": "<<납부/2>>"
+  },
+  {
+   "ident": "Napbugasangeum",
+   "term": "<<납부가산금>>"
+  },
+  {
+   "ident": "Napbugihan",
+   "term": "<<납부기한>>"
+  },
+  {
+   "ident": "Napbugihanmidoraegwansedeung",
+   "term": "<<납부기한미도래관세등>>"
+  },
+  {
+   "ident": "Napbuseaekjeungmyeong",
+   "term": "<<납부세액증명>>"
+  },
+  {
+   "ident": "Napsegoji",
+   "term": "<<납세고지>>"
+  },
+  {
+   "ident": "Napsegoji1",
+   "term": "<<납세고지/1>>"
+  },
+  {
+   "ident": "Napsegojisuryeong",
+   "term": "<<납세고지수령>>"
+  },
+  {
+   "ident": "Napsegojisuryeong3",
+   "term": "<<납세고지수령/3>>"
+  },
+  {
+   "ident": "Naeguksinyongjanggeorae",
+   "term": "<<내국신용장거래>>"
+  },
+  {
+   "ident": "Naeguksinyongjanggonggeupja",
+   "term": "<<내국신용장공급자>>"
+  },
+  {
+   "ident": "Naeguksinyongjangdeung",
+   "term": "<<내국신용장등>>"
+  },
+  {
+   "ident": "Naeguksinyongjangdeunggeorae",
+   "term": "<<내국신용장등거래>>"
+  },
+  {
+   "ident": "Naeguksinyongjangmulpumgonggeupja",
+   "term": "<<내국신용장물품공급자>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Dambomul",
+   "term": "<<담보물>>"
+  },
+  {
+   "ident": "Dambomul3",
+   "term": "<<담보물/3>>"
+  },
+  {
+   "ident": "Dambojegong",
+   "term": "<<담보제공>>"
+  },
+  {
+   "ident": "Daeri",
+   "term": "<<대리>>"
+  },
+  {
+   "ident": "Daeriin",
+   "term": "<<대리인>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Daetongryeongryeonggiganiyul",
+   "term": "<<대통령령기간이율>>"
+  },
+  {
+   "ident": "Daetongryeongryeongnal",
+   "term": "<<대통령령날>>"
+  },
+  {
+   "ident": "Daetongryeongryeongsahang",
+   "term": "<<대통령령사항>>"
+  },
+  {
+   "ident": "Daetongryeongryeongwiimsahang",
+   "term": "<<대통령령위임사항>>"
+  },
+  {
+   "ident": "Daetongryeongryeongiyul",
+   "term": "<<대통령령이율>>"
+  },
+  {
+   "ident": "Daetongryeongryeongiyulgasan",
+   "term": "<<대통령령이율가산>>"
+  },
+  {
+   "ident": "Daetongryeongryeongjeongba",
+   "term": "<<대통령령정바>>"
+  },
+  {
+   "ident": "Daetongryeongryeongjeongham",
+   "term": "<<대통령령정함>>"
+  },
+  {
+   "ident": "Daetongryeongryeongjeonghambalgeup",
+   "term": "<<대통령령정함발급>>"
+  },
+  {
+   "ident": "Dodal",
+   "term": "<<도달>>"
+  },
+  {
+   "ident": "Dongilpummokmulpum",
+   "term": "<<동일품목물품>>"
+  },
+  {
+   "ident": "Dulisanggwanseyuljeokyong",
+   "term": "<<둘이상관세율적용>>"
+  },
+  {
+   "ident": "Dulisangsuchulmulpumsaengsan",
+   "term": "<<둘이상수출물품생산>>"
+  },
+  {
+   "ident": "Myeonje",
+   "term": "<<면제>>"
+  },
+  {
+   "ident": "Myeolsil",
+   "term": "<<멸실>>"
+  },
+  {
+   "ident": "Mokjeokdalseong",
+   "term": "<<목적달성>>"
+  },
+  {
+   "ident": "Musangsuchul",
+   "term": "<<무상수출>>"
+  },
+  {
+   "ident": "Mulpum",
+   "term": "<<물품>>"
+  },
+  {
+   "ident": "Mulpumbyeolhwangeupaek",
+   "term": "<<물품별환급액>>"
+  },
+  {
+   "ident": "Mirijijeong",
+   "term": "<<미리지정>>"
+  },
+  {
+   "ident": "Balgeup",
+   "term": "<<발급>>"
+  },
+  {
+   "ident": "Balgeupganeungja",
+   "term": "<<발급가능자>>"
+  },
+  {
+   "ident": "Balgeupdaesangja",
+   "term": "<<발급대상자>>"
+  },
+  {
+   "ident": "Balgeupbangbeopdaetongryeongryeong",
+   "term": "<<발급방법대통령령>>"
+  },
+  {
+   "ident": "Balgeuphage",
+   "term": "<<발급하게>>"
+  },
+  {
+   "ident": "Balhaeng",
+   "term": "<<발행>>"
+  },
+  {
+   "ident": "Bangbeop",
+   "term": "<<방법>>"
+  },
+  {
+   "ident": "Beolgeum",
+   "term": "<<벌금>>"
+  },
+  {
+   "ident": "Beolgeumtonggocheobun",
+   "term": "<<벌금통고처분>>"
+  },
+  {
+   "ident": "Beolgeumtonggohugyeonggwa",
+   "term": "<<벌금통고후경과>>"
+  },
+  {
+   "ident": "Beolgeumhyeongbugwa",
+   "term": "<<벌금형부과>>"
+  },
+  {
+   "ident": "Beolchikhaedanghaengwi",
+   "term": "<<벌칙해당행위>>"
+  },
+  {
+   "ident": "Beop",
+   "term": "<<법>>"
+  },
+  {
+   "ident": "Beopin",
+   "term": "<<법인>>"
+  },
+  {
+   "ident": "Beopineopmuwibanhaengwi",
+   "term": "<<법인업무위반행위>>"
+  },
+  {
+   "ident": "Byeonggwa",
+   "term": "<<병과>>"
+  },
+  {
+   "ident": "Bogwan",
+   "term": "<<보관>>"
+  },
+  {
+   "ident": "Boseguyeokgonggeup",
+   "term": "<<보세구역공급>>"
+  },
+  {
+   "ident": "Bojeongsayu",
+   "term": "<<보정사유>>"
+  },
+  {
+   "ident": "Bojeongyogu",
+   "term": "<<보정요구>>"
+  },
+  {
+   "ident": "Buryeong",
+   "term": "<<부령>>"
+  },
+  {
+   "ident": "Bujeongjigeupsincheong",
+   "term": "<<부정지급신청>>"
+  },
+  {
+   "ident": "Bujeonghwangeupja",
+   "term": "<<부정환급자>>"
+  },
+  {
+   "ident": "Bujokjeongsansasilinji",
+   "term": "<<부족정산사실인지>>"
+  },
+  {
+   "ident": "Bulgapijiyeonsayu",
+   "term": "<<불가피지연사유>>"
+  },
+  {
+   "ident": "Sayubalsaengil",
+   "term": "<<사유발생일>>"
+  },
+  {
+   "ident": "Sajeonsimsageojeol",
+   "term": "<<사전심사거절>>"
+  },
+  {
+   "ident": "Sajeonsimsagyeolgwa",
+   "term": "<<사전심사결과>>"
+  },
+  {
+   "ident": "Sajeonsimsasageon",
+   "term": "<<사전심사사건>>"
+  },
+  {
+   "ident": "Sajeonsimsasincheong",
+   "term": "<<사전심사신청>>"
+  },
+  {
+   "ident": "Sanip",
+   "term": "<<산입>>"
+  },
+  {
+   "ident": "Sanipjeoe",
+   "term": "<<산입제외>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Sangin",
+   "term": "<<상인>>"
+  },
+  {
+   "ident": "Sangho",
+   "term": "<<상호>>"
+  },
+  {
+   "ident": "Saengsanmulpumgagyeok",
+   "term": "<<생산물품가격>>"
+  },
+  {
+   "ident": "Seoryu",
+   "term": "<<서류>>"
+  },
+  {
+   "ident": "Seoryugigan",
+   "term": "<<서류기간>>"
+  },
+  {
+   "ident": "Seonjeokgijeok",
+   "term": "<<선적기적>>"
+  },
+  {
+   "ident": "Segwan",
+   "term": "<<세관>>"
+  },
+  {
+   "ident": "Segwanjang",
+   "term": "<<세관장>>"
+  },
+  {
+   "ident": "Seyulinhaganeung",
+   "term": "<<세율인하가능>>"
+  },
+  {
+   "ident": "Seyulinhadoem",
+   "term": "<<세율인하됨>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Soyoryang",
+   "term": "<<소요량>>"
+  },
+  {
+   "ident": "Soyoryanggyesan",
+   "term": "<<소요량계산>>"
+  },
+  {
+   "ident": "Soyoryanggyesan1",
+   "term": "<<소요량계산/1>>"
+  },
+  {
+   "ident": "Soyoryanggyesanseo",
+   "term": "<<소요량계산서>>"
+  },
+  {
+   "ident": "Soyoryangsajeonsimsa",
+   "term": "<<소요량사전심사>>"
+  },
+  {
+   "ident": "Songdal",
+   "term": "<<송달>>"
+  },
+  {
+   "ident": "Su5",
+   "term": "<<수5>>"
+  },
+  {
+   "ident": "Suip",
+   "term": "<<수입>>"
+  },
+  {
+   "ident": "Suipgagyeokbyeondong",
+   "term": "<<수입가격변동>>"
+  },
+  {
+   "ident": "Suipnapbugwansedeung",
+   "term": "<<수입납부관세등>>"
+  },
+  {
+   "ident": "Suipdoengeoteurobom",
+   "term": "<<수입된것으로봄>>"
+  },
+  {
+   "ident": "Suipsangtaegeorae",
+   "term": "<<수입상태거래>>"
+  },
+  {
+   "ident": "Suipsangtaesuchul",
+   "term": "<<수입상태수출>>"
+  },
+  {
+   "ident": "Suipsangtaesuchul1",
+   "term": "<<수입상태수출/1>>"
+  },
+  {
+   "ident": "Suipseaekbunhaljeungmyeongseo",
+   "term": "<<수입세액분할증명서>>"
+  },
+  {
+   "ident": "Suipsingopiljeungyuhyogigandanchuk",
+   "term": "<<수입신고필증유효기간단축>>"
+  },
+  {
+   "ident": "Suipja",
+   "term": "<<수입자>>"
+  },
+  {
+   "ident": "Suiphanja",
+   "term": "<<수입한자>>"
+  },
+  {
+   "ident": "Sujeonggyeongjeongsayu",
+   "term": "<<수정경정사유>>"
+  },
+  {
+   "ident": "Suchulganju",
+   "term": "<<수출간주>>"
+  },
+  {
+   "ident": "Suchuldeung",
+   "term": "<<수출등>>"
+  },
+  {
+   "ident": "Suchuldeungmokjeokoesuip",
+   "term": "<<수출등목적외수입>>"
+  },
+  {
+   "ident": "Suchuldeungjegong",
+   "term": "<<수출등제공>>"
+  },
+  {
+   "ident": "Suchuldeungjegong1",
+   "term": "<<수출등제공/1>>"
+  },
+  {
+   "ident": "Suchuldeungjegongbiyul",
+   "term": "<<수출등제공비율>>"
+  },
+  {
+   "ident": "Suchuldeungjuyongsuip",
+   "term": "<<수출등주용수입>>"
+  },
+  {
+   "ident": "Suchulmulpum",
+   "term": "<<수출물품>>"
+  },
+  {
+   "ident": "Suchulmulpumsaengsanwonjaeryo",
+   "term": "<<수출물품생산원재료>>"
+  },
+  {
+   "ident": "Suchulsingosurisuchul",
+   "term": "<<수출신고수리수출>>"
+  },
+  {
+   "ident": "Suchulyongwonjaeryo",
+   "term": "<<수출용원재료>>"
+  },
+  {
+   "ident": "Suchulyongwonjaeryosuipja",
+   "term": "<<수출용원재료수입자>>"
+  },
+  {
+   "ident": "Suchulyongwonjaeryohwangeupdaesang",
+   "term": "<<수출용원재료환급대상>>"
+  },
+  {
+   "ident": "Seungin",
+   "term": "<<승인>>"
+  },
+  {
+   "ident": "Singo",
+   "term": "<<신고>>"
+  },
+  {
+   "ident": "Sincheong",
+   "term": "<<신청>>"
+  },
+  {
+   "ident": "Sincheong2",
+   "term": "<<신청/2>>"
+  },
+  {
+   "ident": "Sincheongin",
+   "term": "<<신청인>>"
+  },
+  {
+   "ident": "Sincheongil",
+   "term": "<<신청일>>"
+  },
+  {
+   "ident": "Silhyeonghugyeonggwa",
+   "term": "<<실형후경과>>"
+  },
+  {
+   "ident": "Simsa",
+   "term": "<<심사>>"
+  },
+  {
+   "ident": "Simsa1",
+   "term": "<<심사/1>>"
+  },
+  {
+   "ident": "Wannap",
+   "term": "<<완납>>"
+  },
+  {
+   "ident": "Oegukmulpumganju",
+   "term": "<<외국물품간주>>"
+  },
+  {
+   "ident": "Oehwahoekdeukpanmaegongsa",
+   "term": "<<외화획득판매공사>>"
+  },
+  {
+   "ident": "Yongdooesayong",
+   "term": "<<용도외사용>>"
+  },
+  {
+   "ident": "Wiim",
+   "term": "<<위임>>"
+  },
+  {
+   "ident": "Wiimbateungwansesa",
+   "term": "<<위임받은관세사>>"
+  },
+  {
+   "ident": "Yuhyogigan",
+   "term": "<<유효기간>>"
+  },
+  {
+   "ident": "Ihaeng",
+   "term": "<<이행>>"
+  },
+  {
+   "ident": "Inhadaesangmulpum",
+   "term": "<<인하대상물품>>"
+  },
+  {
+   "ident": "Ilgwalnapbu",
+   "term": "<<일괄납부>>"
+  },
+  {
+   "ident": "Ilgwalnapbugigan",
+   "term": "<<일괄납부기간>>"
+  },
+  {
+   "ident": "Ilgwalnapbugiganmalikwol15il",
+   "term": "<<일괄납부기간말익월15일>>"
+  },
+  {
+   "ident": "Ilgwalnapbuseaek",
+   "term": "<<일괄납부세액>>"
+  },
+  {
+   "ident": "Ilgwalnapbueopche",
+   "term": "<<일괄납부업체>>"
+  },
+  {
+   "ident": "Ilgwalnapbueopchedambojegong",
+   "term": "<<일괄납부업체담보제공>>"
+  },
+  {
+   "ident": "Ilgwalnapbuyejeonggwansedeung",
+   "term": "<<일괄납부예정관세등>>"
+  },
+  {
+   "ident": "Ilgwalnapbuhando",
+   "term": "<<일괄납부한도>>"
+  },
+  {
+   "ident": "Ilgwalnapbuhwangeupdaesang",
+   "term": "<<일괄납부환급대상>>"
+  },
+  {
+   "ident": "Ipryeok",
+   "term": "<<입력>>"
+  },
+  {
+   "ident": "Ja",
+   "term": "<<자>>"
+  },
+  {
+   "ident": "Jaryomijechulja",
+   "term": "<<자료미제출자>>"
+  },
+  {
+   "ident": "Jaryobojonmaeche",
+   "term": "<<자료보존매체>>"
+  },
+  {
+   "ident": "Jajinnapbu",
+   "term": "<<자진납부>>"
+  },
+  {
+   "ident": "Jajinsingo",
+   "term": "<<자진신고>>"
+  },
+  {
+   "ident": "Jajinsingojeolchadaetongryeongryeong",
+   "term": "<<자진신고절차대통령령>>"
+  },
+  {
+   "ident": "Jamjeonggagyeokchaaek",
+   "term": "<<잠정가격차액>>"
+  },
+  {
+   "ident": "Janggigansoyomulpum",
+   "term": "<<장기간소요물품>>"
+  },
+  {
+   "ident": "Jaegosuchulipbiyulmulryangjehan",
+   "term": "<<재고수출입비율물량제한>>"
+  },
+  {
+   "ident": "Jaesim",
+   "term": "<<재심>>"
+  },
+  {
+   "ident": "Jaesimsasincheong",
+   "term": "<<재심사신청>>"
+  },
+  {
+   "ident": "Jaejeonggyeongjeburyeongboseguyeok",
+   "term": "<<재정경제부령보세구역>>"
+  },
+  {
+   "ident": "Jaejeonggyeongjeburyeongsuchul",
+   "term": "<<재정경제부령수출>>"
+  },
+  {
+   "ident": "Jaejeonggyeongjeburyeongoehwahoekdeuk",
+   "term": "<<재정경제부령외화획득>>"
+  },
+  {
+   "ident": "Jaejeonggyeongjeburyeongwiimgwadahwangeupuryeo",
+   "term": "<<재정경제부령위임과다환급우려>>"
+  },
+  {
+   "ident": "Jaejeonggyeongjeburyeongwiimsahang",
+   "term": "<<재정경제부령위임사항>>"
+  },
+  {
+   "ident": "Jaejeonggyeongjeburyeonginjeongsuchul",
+   "term": "<<재정경제부령인정수출>>"
+  },
+  {
+   "ident": "Jeokyong",
+   "term": "<<적용>>"
+  },
+  {
+   "ident": "Jeokyongjungji",
+   "term": "<<적용중지>>"
+  },
+  {
+   "ident": "Jeokyongjungji1",
+   "term": "<<적용중지/1>>"
+  },
+  {
+   "ident": "Jeonsancheoriseolbiiyong",
+   "term": "<<전산처리설비이용>>"
+  },
+  {
+   "ident": "Jeonjasongdal",
+   "term": "<<전자송달>>"
+  },
+  {
+   "ident": "Jeonjasingodeung",
+   "term": "<<전자신고등>>"
+  },
+  {
+   "ident": "Jeopsu",
+   "term": "<<접수>>"
+  },
+  {
+   "ident": "Jeongsan",
+   "term": "<<정산>>"
+  },
+  {
+   "ident": "Jeongsangyeolgwa",
+   "term": "<<정산결과>>"
+  },
+  {
+   "ident": "Jeongsantongji",
+   "term": "<<정산통지>>"
+  },
+  {
+   "ident": "Jeongsantongjigihannae",
+   "term": "<<정산통지기한내>>"
+  },
+  {
+   "ident": "Jeongsantongjibateum",
+   "term": "<<정산통지받음>>"
+  },
+  {
+   "ident": "Jeongaekhwangeupgeumaek",
+   "term": "<<정액환급금액>>"
+  },
+  {
+   "ident": "Jeongaekhwangeupryulpyo",
+   "term": "<<정액환급률표>>"
+  },
+  {
+   "ident": "Jeongaekhwangeupryulpyo1",
+   "term": "<<정액환급률표/1>>"
+  },
+  {
+   "ident": "Jeongaekhwangeupryulpyogosi",
+   "term": "<<정액환급률표고시>>"
+  },
+  {
+   "ident": "Jeongaekhwangeupryulpyogosi1",
+   "term": "<<정액환급률표고시/1>>"
+  },
+  {
+   "ident": "Jeongaekhwangeupryulpyojeokyongjagyeok",
+   "term": "<<정액환급률표적용자격>>"
+  },
+  {
+   "ident": "Jeongaekhwangeupryulpyojojeong",
+   "term": "<<정액환급률표조정>>"
+  },
+  {
+   "ident": "Jeongaekhwangeupryulpyohwangeup",
+   "term": "<<정액환급률표환급>>"
+  },
+  {
+   "ident": "Jeonghwaksimsajunyong",
+   "term": "<<정확심사준용>>"
+  },
+  {
+   "ident": "Je12jomaeip",
+   "term": "<<제12조매입>>"
+  },
+  {
+   "ident": "Je23jo1hang",
+   "term": "<<제23조1항>>"
+  },
+  {
+   "ident": "Je23jo2hang",
+   "term": "<<제23조2항>>"
+  },
+  {
+   "ident": "Je23jowiban",
+   "term": "<<제23조위반>>"
+  },
+  {
+   "ident": "Je23jojoe",
+   "term": "<<제23조죄>>"
+  },
+  {
+   "ident": "Je23johaedangja",
+   "term": "<<제23조해당자>>"
+  },
+  {
+   "ident": "Je4joje3hoyongdojegong",
+   "term": "<<제4조제3호용도제공>>"
+  },
+  {
+   "ident": "Je5joje3hangjeokyong",
+   "term": "<<제5조제3항적용>>"
+  },
+  {
+   "ident": "Jegongyongdo",
+   "term": "<<제공용도>>"
+  },
+  {
+   "ident": "Jegongil",
+   "term": "<<제공일>>"
+  },
+  {
+   "ident": "Jejogagonghugeorae",
+   "term": "<<제조가공후거래>>"
+  },
+  {
+   "ident": "Jechul",
+   "term": "<<제출>>"
+  },
+  {
+   "ident": "Jechulyogu",
+   "term": "<<제출요구>>"
+  },
+  {
+   "ident": "Jechulyogu1",
+   "term": "<<제출요구/1>>"
+  },
+  {
+   "ident": "Jehangajungjeokyong",
+   "term": "<<제한가중적용>>"
+  },
+  {
+   "ident": "Jehangajungjeokyong1",
+   "term": "<<제한가중적용/1>>"
+  },
+  {
+   "ident": "Jehanmulpumbiyul",
+   "term": "<<제한물품비율>>"
+  },
+  {
+   "ident": "Jehanbangbeop",
+   "term": "<<제한방법>>"
+  },
+  {
+   "ident": "Josechenap",
+   "term": "<<조세체납>>"
+  },
+  {
+   "ident": "Junyong",
+   "term": "<<준용>>"
+  },
+  {
+   "ident": "Jungsogieopsuchulmulpum",
+   "term": "<<중소기업수출물품>>"
+  },
+  {
+   "ident": "Jeungmyeongseo",
+   "term": "<<증명서>>"
+  },
+  {
+   "ident": "Jigeup",
+   "term": "<<지급>>"
+  },
+  {
+   "ident": "Jigeup2",
+   "term": "<<지급/2>>"
+  },
+  {
+   "ident": "Jigeupgyeoljeongsegwanjang",
+   "term": "<<지급결정세관장>>"
+  },
+  {
+   "ident": "Jigeupgyeoljeongil",
+   "term": "<<지급결정일>>"
+  },
+  {
+   "ident": "Jigeupdaesanghwangeupgeum",
+   "term": "<<지급대상환급금>>"
+  },
+  {
+   "ident": "Jigeupboryugasangeum",
+   "term": "<<지급보류가산금>>"
+  },
+  {
+   "ident": "Jigeupboryuhwangeupgeum",
+   "term": "<<지급보류환급금>>"
+  },
+  {
+   "ident": "Jigeupboryuhwangeupgeum1",
+   "term": "<<지급보류환급금/1>>"
+  },
+  {
+   "ident": "Jigeupsincheong",
+   "term": "<<지급신청>>"
+  },
+  {
+   "ident": "Jijeong",
+   "term": "<<지정>>"
+  },
+  {
+   "ident": "Jijeong1",
+   "term": "<<지정/1>>"
+  },
+  {
+   "ident": "Jijeonggijunjeolcha",
+   "term": "<<지정기준절차>>"
+  },
+  {
+   "ident": "Jijeongchwiso",
+   "term": "<<지정취소>>"
+  },
+  {
+   "ident": "Jikgwon",
+   "term": "<<직권>>"
+  },
+  {
+   "ident": "Jikgwonjeongsan",
+   "term": "<<직권정산>>"
+  },
+  {
+   "ident": "Jikgwonjeongsanwanryo",
+   "term": "<<직권정산완료>>"
+  },
+  {
+   "ident": "Jikjeongeoraegigan",
+   "term": "<<직전거래기간>>"
+  },
+  {
+   "ident": "Jiphaeng",
+   "term": "<<집행>>"
+  },
+  {
+   "ident": "Jiphaengyuye",
+   "term": "<<집행유예>>"
+  },
+  {
+   "ident": "Jiphaengyuyejung",
+   "term": "<<집행유예중>>"
+  },
+  {
+   "ident": "Jingsu",
+   "term": "<<징수>>"
+  },
+  {
+   "ident": "Jingsu1",
+   "term": "<<징수/1>>"
+  },
+  {
+   "ident": "Jingsudaesanggwansedeung",
+   "term": "<<징수대상관세등>>"
+  },
+  {
+   "ident": "Jingsudaesanggwansedeunghangmok",
+   "term": "<<징수대상관세등항목>>"
+  },
+  {
+   "ident": "Jingyeok",
+   "term": "<<징역>>"
+  },
+  {
+   "ident": "Chaegwon",
+   "term": "<<채권>>"
+  },
+  {
+   "ident": "Chaegwonhwakbopilyo",
+   "term": "<<채권확보필요>>"
+  },
+  {
+   "ident": "Chogwa",
+   "term": "<<초과>>"
+  },
+  {
+   "ident": "Chungdang",
+   "term": "<<충당>>"
+  },
+  {
+   "ident": "Chwiso",
+   "term": "<<취소>>"
+  },
+  {
+   "ident": "Tongji",
+   "term": "<<통지>>"
+  },
+  {
+   "ident": "Tongji1",
+   "term": "<<통지/1>>"
+  },
+  {
+   "ident": "Tongjigihan",
+   "term": "<<통지기한>>"
+  },
+  {
+   "ident": "Tongjigihannae",
+   "term": "<<통지기한내>>"
+  },
+  {
+   "ident": "Tongjidoengyeolgwa",
+   "term": "<<통지된결과>>"
+  },
+  {
+   "ident": "Pyeonggyunseaek",
+   "term": "<<평균세액>>"
+  },
+  {
+   "ident": "Pyeonggyunseaekjeungmyeongseobalhaengganeung",
+   "term": "<<평균세액증명서발행가능>>"
+  },
+  {
+   "ident": "Pyeonggyunhwangeupaekgicho",
+   "term": "<<평균환급액기초>>"
+  },
+  {
+   "ident": "Pyegiseungin",
+   "term": "<<폐기승인>>"
+  },
+  {
+   "ident": "Pyojojeonggosi",
+   "term": "<<표조정고시>>"
+  },
+  {
+   "ident": "Pyojojeonggosi1",
+   "term": "<<표조정고시/1>>"
+  },
+  {
+   "ident": "Pyojunsoyoryanggosi",
+   "term": "<<표준소요량고시>>"
+  },
+  {
+   "ident": "Pyojunsoyoryangseontaekjeokjeokyong",
+   "term": "<<표준소요량선택적적용>>"
+  },
+  {
+   "ident": "Hando",
+   "term": "<<한도>>"
+  },
+  {
+   "ident": "Handojojeongsincheong",
+   "term": "<<한도조정신청>>"
+  },
+  {
+   "ident": "Haedangmulpumsaengsansuchulyongwonjaeryo",
+   "term": "<<해당물품생산수출용원재료>>"
+  },
+  {
+   "ident": "Haengwi",
+   "term": "<<행위>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Haengwijabeolham",
+   "term": "<<행위자벌함>>"
+  },
+  {
+   "ident": "Hyeong",
+   "term": "<<형>>"
+  },
+  {
+   "ident": "Hyeongbeopbeolgeumgyeonghapjehangajung",
+   "term": "<<형법벌금경합제한가중>>"
+  },
+  {
+   "ident": "Hwangeup",
+   "term": "<<환급>>"
+  },
+  {
+   "ident": "Hwangeup1",
+   "term": "<<환급/1>>"
+  },
+  {
+   "ident": "Hwangeupgwanryeon",
+   "term": "<<환급관련>>"
+  },
+  {
+   "ident": "Hwangeupgeumsanchul",
+   "term": "<<환급금산출>>"
+  },
+  {
+   "ident": "Hwangeupgeumsanchulbangbeop",
+   "term": "<<환급금산출방법>>"
+  },
+  {
+   "ident": "Hwangeupgeumsimsa",
+   "term": "<<환급금심사>>"
+  },
+  {
+   "ident": "Hwangeupgeumsimsa1",
+   "term": "<<환급금심사/1>>"
+  },
+  {
+   "ident": "Hwangeupgeumjeonghwakseongsahusimsa",
+   "term": "<<환급금정확성사후심사>>"
+  },
+  {
+   "ident": "Hwangeupgeumjigeup",
+   "term": "<<환급금지급>>"
+  },
+  {
+   "ident": "Hwangeupgeumjingsu",
+   "term": "<<환급금징수>>"
+  },
+  {
+   "ident": "Hwangeupgeumjingsujajinsingosayu",
+   "term": "<<환급금징수자진신고사유>>"
+  },
+  {
+   "ident": "Hwangeupdaesanggwansedeung",
+   "term": "<<환급대상관세등>>"
+  },
+  {
+   "ident": "Hwangeupdaesangwonjaeryo",
+   "term": "<<환급대상원재료>>"
+  },
+  {
+   "ident": "Hwangeupbateuryeoneunja",
+   "term": "<<환급받으려는자>>"
+  },
+  {
+   "ident": "Hwangeupbateunyongdojegong",
+   "term": "<<환급받은용도제공>>"
+  },
+  {
+   "ident": "Hwangeupbateunja",
+   "term": "<<환급받은자>>"
+  },
+  {
+   "ident": "Hwangeupbateunjagwansedeung",
+   "term": "<<환급받은자관세등>>"
+  },
+  {
+   "ident": "Hwangeupsayu",
+   "term": "<<환급사유>>"
+  },
+  {
+   "ident": "Hwangeupsincheong",
+   "term": "<<환급신청>>"
+  },
+  {
+   "ident": "Hwangeupsincheong1",
+   "term": "<<환급신청/1>>"
+  },
+  {
+   "ident": "Hwangeupsincheonggasanjigeup",
+   "term": "<<환급신청가산지급>>"
+  },
+  {
+   "ident": "Hwangeupsincheonggihan",
+   "term": "<<환급신청기한>>"
+  },
+  {
+   "ident": "Hwangeupsincheongja",
+   "term": "<<환급신청자>>"
+  },
+  {
+   "ident": "Hwangeupsincheongjeopsu",
+   "term": "<<환급신청접수>>"
+  },
+  {
+   "ident": "Hwangeupaekgwadagwaso",
+   "term": "<<환급액과다과소>>"
+  },
+  {
+   "ident": "Hwangeupaekgwadagwaso1",
+   "term": "<<환급액과다과소/1>>"
+  },
+  {
+   "ident": "Hwangeupeopmuhyoyulsuhaeng",
+   "term": "<<환급업무효율수행>>"
+  },
+  {
+   "ident": "Hwangeupwanryo",
+   "term": "<<환급완료>>"
+  },
+  {
+   "ident": "Hwangeupimibateumgasanjigeup",
+   "term": "<<환급이미받음가산지급>>"
+  },
+  {
+   "ident": "Hwangeupjeonsimsa",
+   "term": "<<환급전심사>>"
+  },
+  {
+   "ident": "Hwangeupjeonsimsa1",
+   "term": "<<환급전심사/1>>"
+  },
+  {
+   "ident": "Hwangeupjehan",
+   "term": "<<환급제한>>"
+  },
+  {
+   "ident": "Hwangeupjehandaesangmulpum",
+   "term": "<<환급제한대상물품>>"
+  },
+  {
+   "ident": "Hwangeupjehanbiyul",
+   "term": "<<환급제한비율>>"
+  },
+  {
+   "ident": "Hwangeuphannal",
+   "term": "<<환급한날>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

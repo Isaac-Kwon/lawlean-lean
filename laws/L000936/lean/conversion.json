@@ -1,0 +1,973 @@
+{
+ "entries": [
+  {
+   "ident": "Gakgun",
+   "term": "<<각군>>"
+  },
+  {
+   "ident": "Gakgungwanri",
+   "term": "<<각군관리>>"
+  },
+  {
+   "ident": "Gakgunbyeol",
+   "term": "<<각군별>>"
+  },
+  {
+   "ident": "Gakgunchammochongjang",
+   "term": "<<각군참모총장>>"
+  },
+  {
+   "ident": "Gamgasanggakpilyo",
+   "term": "<<감가상각필요>>"
+  },
+  {
+   "ident": "Gamsa",
+   "term": "<<감사>>"
+  },
+  {
+   "ident": "Gamsabangsik",
+   "term": "<<감사방식>>"
+  },
+  {
+   "ident": "Gamsawon",
+   "term": "<<감사원>>"
+  },
+  {
+   "ident": "Gamsawonbeopjeokyong",
+   "term": "<<감사원법적용>>"
+  },
+  {
+   "ident": "Gamsawontongbo",
+   "term": "<<감사원통보>>"
+  },
+  {
+   "ident": "Geomsa",
+   "term": "<<검사>>"
+  },
+  {
+   "ident": "Geomsasilsi",
+   "term": "<<검사실시>>"
+  },
+  {
+   "ident": "Gyeoljeong",
+   "term": "<<결정>>"
+  },
+  {
+   "ident": "Gyeyak",
+   "term": "<<계약>>"
+  },
+  {
+   "ident": "Gyeyakdamdanggongmuwon",
+   "term": "<<계약담당공무원>>"
+  },
+  {
+   "ident": "Gyeyaksangdaebang",
+   "term": "<<계약상대방>>"
+  },
+  {
+   "ident": "Gyeyakyakjeong",
+   "term": "<<계약약정>>"
+  },
+  {
+   "ident": "Goui",
+   "term": "<<고의>>"
+  },
+  {
+   "ident": "Gongmuwon",
+   "term": "<<공무원>>"
+  },
+  {
+   "ident": "Gwasil",
+   "term": "<<과실>>"
+  },
+  {
+   "ident": "Gwangeupgunsupum",
+   "term": "<<관급군수품>>"
+  },
+  {
+   "ident": "Gwanri",
+   "term": "<<관리>>"
+  },
+  {
+   "ident": "Gwanri1",
+   "term": "<<관리/1>>"
+  },
+  {
+   "ident": "Gwanrigunsupum",
+   "term": "<<관리군수품>>"
+  },
+  {
+   "ident": "Gwanrisamu",
+   "term": "<<관리사무>>"
+  },
+  {
+   "ident": "Gwanrisamu1",
+   "term": "<<관리사무/1>>"
+  },
+  {
+   "ident": "Gwanrijeonhwan",
+   "term": "<<관리전환>>"
+  },
+  {
+   "ident": "Gwanrijeonhwan1",
+   "term": "<<관리전환/1>>"
+  },
+  {
+   "ident": "Gwanseounyeonggyeongbihoekdeuk",
+   "term": "<<관서운영경비획득>>"
+  },
+  {
+   "ident": "Gwanseounyeonggyeongbihoekdeuk1",
+   "term": "<<관서운영경비획득/1>>"
+  },
+  {
+   "ident": "Gubunbangsik",
+   "term": "<<구분방식>>"
+  },
+  {
+   "ident": "Gukga",
+   "term": "<<국가>>"
+  },
+  {
+   "ident": "Gukgasonhae",
+   "term": "<<국가손해>>"
+  },
+  {
+   "ident": "Gukgaoe",
+   "term": "<<국가외>>"
+  },
+  {
+   "ident": "Gukbanggwanseo",
+   "term": "<<국방관서>>"
+  },
+  {
+   "ident": "Gukbanggwanseogwanri",
+   "term": "<<국방관서관리>>"
+  },
+  {
+   "ident": "Gukbanggwanseouijang",
+   "term": "<<국방관서의장>>"
+  },
+  {
+   "ident": "Gukbanggwanseojang",
+   "term": "<<국방관서장>>"
+  },
+  {
+   "ident": "Gukbanggwanseojangttoneungakgunchammochongjang",
+   "term": "<<국방관서장또는각군참모총장>>"
+  },
+  {
+   "ident": "Gukbangburyeongbangsik",
+   "term": "<<국방부령방식>>"
+  },
+  {
+   "ident": "Gukbangbujanggwan",
+   "term": "<<국방부장관>>"
+  },
+  {
+   "ident": "Gukbangbujanggwanoe",
+   "term": "<<국방부장관외>>"
+  },
+  {
+   "ident": "Gukbangbujanggwanoegukbanggwanseojanggakgunchammochongjang",
+   "term": "<<국방부장관외국방관서장각군참모총장>>"
+  },
+  {
+   "ident": "Gukbangbujanggwanjeongham",
+   "term": "<<국방부장관정함>>"
+  },
+  {
+   "ident": "Gunsawonjopum",
+   "term": "<<군사원조품>>"
+  },
+  {
+   "ident": "Gunsugigwan",
+   "term": "<<군수기관>>"
+  },
+  {
+   "ident": "Gunsupum",
+   "term": "<<군수품>>"
+  },
+  {
+   "ident": "Gunsupumgwanri",
+   "term": "<<군수품관리>>"
+  },
+  {
+   "ident": "Gunsupumgwanrigamsa",
+   "term": "<<군수품관리감사>>"
+  },
+  {
+   "ident": "Gunsupumgwanrigibonsahang",
+   "term": "<<군수품관리기본사항>>"
+  },
+  {
+   "ident": "Gunsupumgwanribeop",
+   "term": "<<군수품관리법>>"
+  },
+  {
+   "ident": "Gunsupumgwanriteukrye",
+   "term": "<<군수품관리특례>>"
+  },
+  {
+   "ident": "Gunsupummyeolsilhweson",
+   "term": "<<군수품멸실훼손>>"
+  },
+  {
+   "ident": "Gunsupumbogwan",
+   "term": "<<군수품보관>>"
+  },
+  {
+   "ident": "Gunsupumoemulpum",
+   "term": "<<군수품외물품>>"
+  },
+  {
+   "ident": "Gunsupumjeunggam",
+   "term": "<<군수품증감>>"
+  },
+  {
+   "ident": "Gunsupumchulnapsamuwiim",
+   "term": "<<군수품출납사무위임>>"
+  },
+  {
+   "ident": "Gunsupumchulnapsamuwiim1",
+   "term": "<<군수품출납사무위임/1>>"
+  },
+  {
+   "ident": "Gunsupumhoekdeuk",
+   "term": "<<군수품획득>>"
+  },
+  {
+   "ident": "Gunyonghwayakheogaja",
+   "term": "<<군용화약허가자>>"
+  },
+  {
+   "ident": "Geungeo",
+   "term": "<<근거>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Girok",
+   "term": "<<기록>>"
+  },
+  {
+   "ident": "Nappumwanryo",
+   "term": "<<납품완료>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Naeyongyeonsu",
+   "term": "<<내용연수>>"
+  },
+  {
+   "ident": "Naeyongyeonsujeongham",
+   "term": "<<내용연수정함>>"
+  },
+  {
+   "ident": "Daegeumsuryeong",
+   "term": "<<대금수령>>"
+  },
+  {
+   "ident": "Daeri",
+   "term": "<<대리>>"
+  },
+  {
+   "ident": "Daeri3",
+   "term": "<<대리/3>>"
+  },
+  {
+   "ident": "Daerija",
+   "term": "<<대리자>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daeyeo",
+   "term": "<<대여>>"
+  },
+  {
+   "ident": "Daeyeo1",
+   "term": "<<대여/1>>"
+  },
+  {
+   "ident": "Daeyeoganeung",
+   "term": "<<대여가능>>"
+  },
+  {
+   "ident": "Daeyeodaesang",
+   "term": "<<대여대상>>"
+  },
+  {
+   "ident": "Daeyeodeungteukrye",
+   "term": "<<대여등특례>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Daetongryeongryeonggunsupum",
+   "term": "<<대통령령군수품>>"
+  },
+  {
+   "ident": "Daetongryeongryeongmulpum",
+   "term": "<<대통령령물품>>"
+  },
+  {
+   "ident": "Daetongryeongryeongbaettareum",
+   "term": "<<대통령령바에따름>>"
+  },
+  {
+   "ident": "Daetongryeongryeongbangsik",
+   "term": "<<대통령령방식>>"
+  },
+  {
+   "ident": "Daetongryeongryeongettareunjeolcha",
+   "term": "<<대통령령에따른절차>>"
+  },
+  {
+   "ident": "Daetongryeongryeongwiim",
+   "term": "<<대통령령위임>>"
+  },
+  {
+   "ident": "Daetongryeongryeongwiimsahang",
+   "term": "<<대통령령위임사항>>"
+  },
+  {
+   "ident": "Dongsan",
+   "term": "<<동산>>"
+  },
+  {
+   "ident": "Dongilmulpumgumae",
+   "term": "<<동일물품구매>>"
+  },
+  {
+   "ident": "Maryeon",
+   "term": "<<마련>>"
+  },
+  {
+   "ident": "Maryeon1",
+   "term": "<<마련/1>>"
+  },
+  {
+   "ident": "Maegakbulga",
+   "term": "<<매각불가>>"
+  },
+  {
+   "ident": "Myeongryeong",
+   "term": "<<명령>>"
+  },
+  {
+   "ident": "Mokjeok",
+   "term": "<<목적>>"
+  },
+  {
+   "ident": "Musangyusang",
+   "term": "<<무상유상>>"
+  },
+  {
+   "ident": "Musangjegong",
+   "term": "<<무상제공>>"
+  },
+  {
+   "ident": "Mulpum",
+   "term": "<<물품>>"
+  },
+  {
+   "ident": "Mulpumgwanrigwan",
+   "term": "<<물품관리관>>"
+  },
+  {
+   "ident": "Mulpumgwanrigwanjaemuljojeong",
+   "term": "<<물품관리관재물조정>>"
+  },
+  {
+   "ident": "Mulpumgwanribeop28jojeokyong",
+   "term": "<<물품관리법28조적용>>"
+  },
+  {
+   "ident": "Mulpumgwanriunyongbogoseo",
+   "term": "<<물품관리운용보고서>>"
+  },
+  {
+   "ident": "Mulpumunyonggwan",
+   "term": "<<물품운용관>>"
+  },
+  {
+   "ident": "Mulpumunyonggwanjijeong",
+   "term": "<<물품운용관지정>>"
+  },
+  {
+   "ident": "Mulpumchulnapgongmuwon",
+   "term": "<<물품출납공무원>>"
+  },
+  {
+   "ident": "Mulpumchulnapgongmuwonjijeong",
+   "term": "<<물품출납공무원지정>>"
+  },
+  {
+   "ident": "Mihapjungguk",
+   "term": "<<미합중국>>"
+  },
+  {
+   "ident": "Bangwisaeopbeope",
+   "term": "<<방위사업법에>>"
+  },
+  {
+   "ident": "Bangwisaeopcheongjang",
+   "term": "<<방위사업청장>>"
+  },
+  {
+   "ident": "Bangwisaeopcheongjanghoekdeuknappum",
+   "term": "<<방위사업청장획득납품>>"
+  },
+  {
+   "ident": "Beop",
+   "term": "<<법>>"
+  },
+  {
+   "ident": "Beopryeong",
+   "term": "<<법령>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Byeonsangbeopryulwiim",
+   "term": "<<변상법률위임>>"
+  },
+  {
+   "ident": "Byeonsangchaekim",
+   "term": "<<변상책임>>"
+  },
+  {
+   "ident": "Bogo",
+   "term": "<<보고>>"
+  },
+  {
+   "ident": "Bogo1",
+   "term": "<<보고/1>>"
+  },
+  {
+   "ident": "Bogwan",
+   "term": "<<보관>>"
+  },
+  {
+   "ident": "Bojeungjochi",
+   "term": "<<보증조치>>"
+  },
+  {
+   "ident": "Bojeunghageham",
+   "term": "<<보증하게함>>"
+  },
+  {
+   "ident": "Buryeong",
+   "term": "<<부령>>"
+  },
+  {
+   "ident": "Bunimja",
+   "term": "<<분임자>>"
+  },
+  {
+   "ident": "Bunjang",
+   "term": "<<분장>>"
+  },
+  {
+   "ident": "Bulyonggyeoljeong",
+   "term": "<<불용결정>>"
+  },
+  {
+   "ident": "Bigunsahwagijun",
+   "term": "<<비군사화기준>>"
+  },
+  {
+   "ident": "Bigunsahwasiseol",
+   "term": "<<비군사화시설>>"
+  },
+  {
+   "ident": "Bigunsahwajangso",
+   "term": "<<비군사화장소>>"
+  },
+  {
+   "ident": "Bichi",
+   "term": "<<비치>>"
+  },
+  {
+   "ident": "Bichi1",
+   "term": "<<비치/1>>"
+  },
+  {
+   "ident": "Samudaeri",
+   "term": "<<사무대리>>"
+  },
+  {
+   "ident": "Samudaeri1",
+   "term": "<<사무대리/1>>"
+  },
+  {
+   "ident": "Samubunjang",
+   "term": "<<사무분장>>"
+  },
+  {
+   "ident": "Samubunjang1",
+   "term": "<<사무분장/1>>"
+  },
+  {
+   "ident": "Sayong",
+   "term": "<<사용>>"
+  },
+  {
+   "ident": "Sayongdaeyeo",
+   "term": "<<사용대여>>"
+  },
+  {
+   "ident": "Sawon",
+   "term": "<<사원>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Sangho",
+   "term": "<<상호>>"
+  },
+  {
+   "ident": "Sanghobangwiwonjohyeopjeong",
+   "term": "<<상호방위원조협정>>"
+  },
+  {
+   "ident": "Seongneungbalhwibojang",
+   "term": "<<성능발휘보장>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Sogwan",
+   "term": "<<소관>>"
+  },
+  {
+   "ident": "Sosokgongmuwon",
+   "term": "<<소속공무원>>"
+  },
+  {
+   "ident": "Sonmoinjeong",
+   "term": "<<손모인정>>"
+  },
+  {
+   "ident": "Sonsilsageon",
+   "term": "<<손실사건>>"
+  },
+  {
+   "ident": "Sonhae",
+   "term": "<<손해>>"
+  },
+  {
+   "ident": "Sudeukryulgyeoljeong",
+   "term": "<<수득률결정>>"
+  },
+  {
+   "ident": "Sumyeongjugibiyongjeolgam",
+   "term": "<<수명주기비용절감>>"
+  },
+  {
+   "ident": "Susigamsa",
+   "term": "<<수시감사>>"
+  },
+  {
+   "ident": "Suhaeng",
+   "term": "<<수행>>"
+  },
+  {
+   "ident": "Suhaeng1",
+   "term": "<<수행/1>>"
+  },
+  {
+   "ident": "Seungin",
+   "term": "<<승인>>"
+  },
+  {
+   "ident": "Seungin1",
+   "term": "<<승인/1>>"
+  },
+  {
+   "ident": "Seunginpilyo",
+   "term": "<<승인필요>>"
+  },
+  {
+   "ident": "Anjeonjochibangan",
+   "term": "<<안전조치방안>>"
+  },
+  {
+   "ident": "Yangdo",
+   "term": "<<양도>>"
+  },
+  {
+   "ident": "Yeonhapimmu",
+   "term": "<<연합임무>>"
+  },
+  {
+   "ident": "Yeonhapjoyak",
+   "term": "<<연합조약>>"
+  },
+  {
+   "ident": "Yeonhaphunryeonsuhaeng",
+   "term": "<<연합훈련수행>>"
+  },
+  {
+   "ident": "Oegukgun",
+   "term": "<<외국군>>"
+  },
+  {
+   "ident": "Oegukjegong",
+   "term": "<<외국제공>>"
+  },
+  {
+   "ident": "Unyonganjeon",
+   "term": "<<운용안전>>"
+  },
+  {
+   "ident": "Wiim",
+   "term": "<<위임>>"
+  },
+  {
+   "ident": "Wiimbangbeopdaetongryeongryeong",
+   "term": "<<위임방법대통령령>>"
+  },
+  {
+   "ident": "Wiimsahang",
+   "term": "<<위임사항>>"
+  },
+  {
+   "ident": "Witak",
+   "term": "<<위탁>>"
+  },
+  {
+   "ident": "Witakganeungneungryeokja",
+   "term": "<<위탁가능능력자>>"
+  },
+  {
+   "ident": "Witakbateunja",
+   "term": "<<위탁받은자>>"
+  },
+  {
+   "ident": "Witakeopche",
+   "term": "<<위탁업체>>"
+  },
+  {
+   "ident": "Wiheom",
+   "term": "<<위험>>"
+  },
+  {
+   "ident": "Yugajeunggwon",
+   "term": "<<유가증권>>"
+  },
+  {
+   "ident": "Yuchul",
+   "term": "<<유출>>"
+  },
+  {
+   "ident": "Ibeop",
+   "term": "<<이법>>"
+  },
+  {
+   "ident": "Ibeopilbujeokyong",
+   "term": "<<이법일부적용>>"
+  },
+  {
+   "ident": "Ileobeorim",
+   "term": "<<잃어버림>>"
+  },
+  {
+   "ident": "Immuwibae",
+   "term": "<<임무위배>>"
+  },
+  {
+   "ident": "Jayeongammo",
+   "term": "<<자연감모>>"
+  },
+  {
+   "ident": "Jayeongammobeomwi",
+   "term": "<<자연감모범위>>"
+  },
+  {
+   "ident": "Jakseong",
+   "term": "<<작성>>"
+  },
+  {
+   "ident": "Jangbu",
+   "term": "<<장부>>"
+  },
+  {
+   "ident": "Jangso",
+   "term": "<<장소>>"
+  },
+  {
+   "ident": "Jangso2",
+   "term": "<<장소/2>>"
+  },
+  {
+   "ident": "Jaenansataedeung",
+   "term": "<<재난사태등>>"
+  },
+  {
+   "ident": "Jaemul",
+   "term": "<<재물>>"
+  },
+  {
+   "ident": "Jaemuljosa",
+   "term": "<<재물조사>>"
+  },
+  {
+   "ident": "Jaemuljosabangbeop",
+   "term": "<<재물조사방법>>"
+  },
+  {
+   "ident": "Jaemuljojeong",
+   "term": "<<재물조정>>"
+  },
+  {
+   "ident": "Jaemuljojeong1",
+   "term": "<<재물조정/1>>"
+  },
+  {
+   "ident": "Jaemuljojeongdaesang",
+   "term": "<<재물조정대상>>"
+  },
+  {
+   "ident": "Jaemuljojeongdaesangbogo",
+   "term": "<<재물조정대상보고>>"
+  },
+  {
+   "ident": "Jaemuljojeongbangbeop",
+   "term": "<<재물조정방법>>"
+  },
+  {
+   "ident": "Jaejeonggyeongjebujanggwan",
+   "term": "<<재정경제부장관>>"
+  },
+  {
+   "ident": "Jeonbipum",
+   "term": "<<전비품>>"
+  },
+  {
+   "ident": "Jeonggigamsa",
+   "term": "<<정기감사>>"
+  },
+  {
+   "ident": "Jeongri",
+   "term": "<<정리>>"
+  },
+  {
+   "ident": "Jeongbu",
+   "term": "<<정부>>"
+  },
+  {
+   "ident": "Jeongham",
+   "term": "<<정함>>"
+  },
+  {
+   "ident": "Jegong",
+   "term": "<<제공>>"
+  },
+  {
+   "ident": "Jeoedongsan",
+   "term": "<<제외동산>>"
+  },
+  {
+   "ident": "Jechul",
+   "term": "<<제출>>"
+  },
+  {
+   "ident": "Joyak",
+   "term": "<<조약>>"
+  },
+  {
+   "ident": "Jojeong",
+   "term": "<<조정>>"
+  },
+  {
+   "ident": "Jojeongbangbeop",
+   "term": "<<조정방법>>"
+  },
+  {
+   "ident": "Juyojangbiyeoe",
+   "term": "<<주요장비예외>>"
+  },
+  {
+   "ident": "Junyong",
+   "term": "<<준용>>"
+  },
+  {
+   "ident": "Junyong1",
+   "term": "<<준용/1>>"
+  },
+  {
+   "ident": "Junyongdaesang",
+   "term": "<<준용대상>>"
+  },
+  {
+   "ident": "Junyongdaesangdaeyeo",
+   "term": "<<준용대상대여>>"
+  },
+  {
+   "ident": "Junyongdaesangbeomwi",
+   "term": "<<준용대상범위>>"
+  },
+  {
+   "ident": "Junyongmulpumgwanribeop22jo2hang",
+   "term": "<<준용물품관리법22조2항>>"
+  },
+  {
+   "ident": "Junganggwanseo",
+   "term": "<<중앙관서>>"
+  },
+  {
+   "ident": "Jijangeopeum",
+   "term": "<<지장없음>>"
+  },
+  {
+   "ident": "Jijangeopeum1",
+   "term": "<<지장없음/1>>"
+  },
+  {
+   "ident": "Jikmusuhaeng",
+   "term": "<<직무수행>>"
+  },
+  {
+   "ident": "Jikmusuhaengbulneung",
+   "term": "<<직무수행불능>>"
+  },
+  {
+   "ident": "Chako",
+   "term": "<<착오>>"
+  },
+  {
+   "ident": "Chaekim",
+   "term": "<<책임>>"
+  },
+  {
+   "ident": "Chongsumyeongjugihwaldong",
+   "term": "<<총수명주기활동>>"
+  },
+  {
+   "ident": "Chulnap",
+   "term": "<<출납>>"
+  },
+  {
+   "ident": "Chulnapmyeongryeong",
+   "term": "<<출납명령>>"
+  },
+  {
+   "ident": "Chulnapmyeongryeong1",
+   "term": "<<출납명령/1>>"
+  },
+  {
+   "ident": "Chulnaphageham",
+   "term": "<<출납하게함>>"
+  },
+  {
+   "ident": "Tasosokgongmuwon",
+   "term": "<<타소속공무원>>"
+  },
+  {
+   "ident": "Tasosokgongmuwon1",
+   "term": "<<타소속공무원/1>>"
+  },
+  {
+   "ident": "Tanyak",
+   "term": "<<탄약>>"
+  },
+  {
+   "ident": "Tongbo",
+   "term": "<<통보>>"
+  },
+  {
+   "ident": "Tongbojeolcha",
+   "term": "<<통보절차>>"
+  },
+  {
+   "ident": "Tongsangpum",
+   "term": "<<통상품>>"
+  },
+  {
+   "ident": "Tongsangpumjakseongdaesang",
+   "term": "<<통상품작성대상>>"
+  },
+  {
+   "ident": "Tongje",
+   "term": "<<통제>>"
+  },
+  {
+   "ident": "Teukbyeolgyujeong",
+   "term": "<<특별규정>>"
+  },
+  {
+   "ident": "Pyegi",
+   "term": "<<폐기>>"
+  },
+  {
+   "ident": "Pyegi1",
+   "term": "<<폐기/1>>"
+  },
+  {
+   "ident": "Pyegibujeokjeol",
+   "term": "<<폐기부적절>>"
+  },
+  {
+   "ident": "Pyegiyeobugyeoljeong",
+   "term": "<<폐기여부결정>>"
+  },
+  {
+   "ident": "Pyeswae",
+   "term": "<<폐쇄>>"
+  },
+  {
+   "ident": "Pilyomulja",
+   "term": "<<필요물자>>"
+  },
+  {
+   "ident": "Pilyosahang",
+   "term": "<<필요사항>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Hwayakryudeung",
+   "term": "<<화약류등>>"
+  },
+  {
+   "ident": "Hwayakryuwitakjeolcha",
+   "term": "<<화약류위탁절차>>"
+  },
+  {
+   "ident": "Hwangyeongoyeomjosa",
+   "term": "<<환경오염조사>>"
+  },
+  {
+   "ident": "Hoekdeuk",
+   "term": "<<획득>>"
+  },
+  {
+   "ident": "Hweson",
+   "term": "<<훼손>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

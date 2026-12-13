@@ -1,0 +1,749 @@
+{
+ "entries": [
+  {
+   "ident": "T1siganmimanjiphaengjeoe",
+   "term": "<<1시간미만집행제외>>"
+  },
+  {
+   "ident": "T7il",
+   "term": "<<7일>>"
+  },
+  {
+   "ident": "T7ilinae",
+   "term": "<<7일이내>>"
+  },
+  {
+   "ident": "Geobu",
+   "term": "<<거부>>"
+  },
+  {
+   "ident": "Geobu1",
+   "term": "<<거부/1>>"
+  },
+  {
+   "ident": "Geomsa",
+   "term": "<<검사>>"
+  },
+  {
+   "ident": "Geomsagwan",
+   "term": "<<검사관>>"
+  },
+  {
+   "ident": "Gyeoljeong",
+   "term": "<<결정>>"
+  },
+  {
+   "ident": "Gyeoljeonggoji",
+   "term": "<<결정고지>>"
+  },
+  {
+   "ident": "Gyeoljeonggoji1",
+   "term": "<<결정고지/1>>"
+  },
+  {
+   "ident": "Gyeoljeongsigan",
+   "term": "<<결정시간>>"
+  },
+  {
+   "ident": "Goji",
+   "term": "<<고지>>"
+  },
+  {
+   "ident": "Gongso",
+   "term": "<<공소>>"
+  },
+  {
+   "ident": "Gongsocheong",
+   "term": "<<공소청>>"
+  },
+  {
+   "ident": "Gongik",
+   "term": "<<공익>>"
+  },
+  {
+   "ident": "Gwanhal",
+   "term": "<<관할>>"
+  },
+  {
+   "ident": "Gukga",
+   "term": "<<국가>>"
+  },
+  {
+   "ident": "Gigak",
+   "term": "<<기각>>"
+  },
+  {
+   "ident": "Gigakgyeoljeong",
+   "term": "<<기각결정>>"
+  },
+  {
+   "ident": "Gigan",
+   "term": "<<기간>>"
+  },
+  {
+   "ident": "Gigan15ilinae",
+   "term": "<<기간15일이내>>"
+  },
+  {
+   "ident": "Gigan15ilinae1",
+   "term": "<<기간15일이내/1>>"
+  },
+  {
+   "ident": "Gigannae",
+   "term": "<<기간내>>"
+  },
+  {
+   "ident": "Gigannaesahoebongsawanryo",
+   "term": "<<기간내사회봉사완료>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Gihan",
+   "term": "<<기한>>"
+  },
+  {
+   "ident": "Gihan3ilinae",
+   "term": "<<기한3일이내>>"
+  },
+  {
+   "ident": "Nameunbeolgeum",
+   "term": "<<남은벌금>>"
+  },
+  {
+   "ident": "Nameunsigan",
+   "term": "<<남은시간>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Noyeokjangyuchi",
+   "term": "<<노역장유치>>"
+  },
+  {
+   "ident": "Noyeokjangyuchi2",
+   "term": "<<노역장유치/2>>"
+  },
+  {
+   "ident": "Noyeokjangyuchigigan",
+   "term": "<<노역장유치기간>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daesangja",
+   "term": "<<대상자>>"
+  },
+  {
+   "ident": "Daesangjanaeyonggoji",
+   "term": "<<대상자내용고지>>"
+  },
+  {
+   "ident": "Daesangjanaeyonggoji3",
+   "term": "<<대상자내용고지/3>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Daetongryeongryeongsahang",
+   "term": "<<대통령령사항>>"
+  },
+  {
+   "ident": "Dongui",
+   "term": "<<동의>>"
+  },
+  {
+   "ident": "Donguibateum",
+   "term": "<<동의받음>>"
+  },
+  {
+   "ident": "Machim",
+   "term": "<<마침>>"
+  },
+  {
+   "ident": "Myeongryeong",
+   "term": "<<명령>>"
+  },
+  {
+   "ident": "Mokjeok",
+   "term": "<<목적>>"
+  },
+  {
+   "ident": "Mubosugeunro",
+   "term": "<<무보수근로>>"
+  },
+  {
+   "ident": "Minapbeolgeum",
+   "term": "<<미납벌금>>"
+  },
+  {
+   "ident": "Minapbeolgeumnapbu",
+   "term": "<<미납벌금납부>>"
+  },
+  {
+   "ident": "Beolgeum",
+   "term": "<<벌금>>"
+  },
+  {
+   "ident": "Beolgeumnapbu",
+   "term": "<<벌금납부>>"
+  },
+  {
+   "ident": "Beolgeumnapbuneungryeok",
+   "term": "<<벌금납부능력>>"
+  },
+  {
+   "ident": "Beolgeumnapbuuimu",
+   "term": "<<벌금납부의무>>"
+  },
+  {
+   "ident": "Beolgeumnapbuuimu3",
+   "term": "<<벌금납부의무/3>>"
+  },
+  {
+   "ident": "Beolgeumnapip",
+   "term": "<<벌금납입>>"
+  },
+  {
+   "ident": "Beolgeumnapipgigangyeonggwa",
+   "term": "<<벌금납입기간경과>>"
+  },
+  {
+   "ident": "Beolgeumminap",
+   "term": "<<벌금미납>>"
+  },
+  {
+   "ident": "Beolgeumminapja",
+   "term": "<<벌금미납자>>"
+  },
+  {
+   "ident": "Beolgeumseongohwakjeong",
+   "term": "<<벌금선고확정>>"
+  },
+  {
+   "ident": "Beop",
+   "term": "<<법>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Beopwon",
+   "term": "<<법원>>"
+  },
+  {
+   "ident": "Byeongyeong",
+   "term": "<<변경>>"
+  },
+  {
+   "ident": "Byeongyeong1",
+   "term": "<<변경/1>>"
+  },
+  {
+   "ident": "Bohogwanchal",
+   "term": "<<보호관찰>>"
+  },
+  {
+   "ident": "Bohogwanchalgwan",
+   "term": "<<보호관찰관>>"
+  },
+  {
+   "ident": "Bohogwanchalso",
+   "term": "<<보호관찰소>>"
+  },
+  {
+   "ident": "Bohogwanchalsoui",
+   "term": "<<보호관찰소의>>"
+  },
+  {
+   "ident": "Bohogwanchalsojang",
+   "term": "<<보호관찰소장>>"
+  },
+  {
+   "ident": "Bohogwanchalsojang1",
+   "term": "<<보호관찰소장/1>>"
+  },
+  {
+   "ident": "Saram",
+   "term": "<<사람>>"
+  },
+  {
+   "ident": "Samang",
+   "term": "<<사망>>"
+  },
+  {
+   "ident": "Sahoebongsa",
+   "term": "<<사회봉사>>"
+  },
+  {
+   "ident": "Sahoebongsanaeyong",
+   "term": "<<사회봉사내용>>"
+  },
+  {
+   "ident": "Sahoebongsadaesangja",
+   "term": "<<사회봉사대상자>>"
+  },
+  {
+   "ident": "Sahoebongsadaesangjajunyong",
+   "term": "<<사회봉사대상자준용>>"
+  },
+  {
+   "ident": "Sahoebongsabulheoga",
+   "term": "<<사회봉사불허가>>"
+  },
+  {
+   "ident": "Sahoebongsawiban",
+   "term": "<<사회봉사위반>>"
+  },
+  {
+   "ident": "Sahoebongsaihaeng",
+   "term": "<<사회봉사이행>>"
+  },
+  {
+   "ident": "Sahoebongsajongryochwisosayu",
+   "term": "<<사회봉사종료취소사유>>"
+  },
+  {
+   "ident": "Sahoebongsajiphaeng",
+   "term": "<<사회봉사집행>>"
+  },
+  {
+   "ident": "Sahoebongsajiphaengjung",
+   "term": "<<사회봉사집행중>>"
+  },
+  {
+   "ident": "Sahoebongsajiphaenghwakinseo",
+   "term": "<<사회봉사집행확인서>>"
+  },
+  {
+   "ident": "Sahoebongsaheoga",
+   "term": "<<사회봉사허가>>"
+  },
+  {
+   "ident": "Sahoebongsaheogachwisocheonggu",
+   "term": "<<사회봉사허가취소청구>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Sangeungbeolgeumaek",
+   "term": "<<상응벌금액>>"
+  },
+  {
+   "ident": "Seoryu",
+   "term": "<<서류>>"
+  },
+  {
+   "ident": "Seomyeontongji",
+   "term": "<<서면통지>>"
+  },
+  {
+   "ident": "Seomyeontongji1",
+   "term": "<<서면통지/1>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Sosong",
+   "term": "<<소송>>"
+  },
+  {
+   "ident": "Songbu",
+   "term": "<<송부>>"
+  },
+  {
+   "ident": "Songbu1",
+   "term": "<<송부/1>>"
+  },
+  {
+   "ident": "Susa",
+   "term": "<<수사>>"
+  },
+  {
+   "ident": "Sigansanjeong",
+   "term": "<<시간산정>>"
+  },
+  {
+   "ident": "Sichaek",
+   "term": "<<시책>>"
+  },
+  {
+   "ident": "Sichaeksurip",
+   "term": "<<시책수립>>"
+  },
+  {
+   "ident": "Sichaeksihaeng",
+   "term": "<<시책시행>>"
+  },
+  {
+   "ident": "Singogihannae",
+   "term": "<<신고기한내>>"
+  },
+  {
+   "ident": "Singodaesang",
+   "term": "<<신고대상>>"
+  },
+  {
+   "ident": "Singodaesangjeongbo",
+   "term": "<<신고대상정보>>"
+  },
+  {
+   "ident": "Singomiihaeng",
+   "term": "<<신고미이행>>"
+  },
+  {
+   "ident": "Singobateum",
+   "term": "<<신고받음>>"
+  },
+  {
+   "ident": "Singojechul",
+   "term": "<<신고제출>>"
+  },
+  {
+   "ident": "Sincheong",
+   "term": "<<신청>>"
+  },
+  {
+   "ident": "Sincheongbulgasayu",
+   "term": "<<신청불가사유>>"
+  },
+  {
+   "ident": "Sincheongin",
+   "term": "<<신청인>>"
+  },
+  {
+   "ident": "Sincheongja",
+   "term": "<<신청자>>"
+  },
+  {
+   "ident": "Sincheongjeopsu",
+   "term": "<<신청접수>>"
+  },
+  {
+   "ident": "Sincheongchogwa",
+   "term": "<<신청초과>>"
+  },
+  {
+   "ident": "Yaksikmyeongryeong",
+   "term": "<<약식명령>>"
+  },
+  {
+   "ident": "Yeonjang",
+   "term": "<<연장>>"
+  },
+  {
+   "ident": "Wannap",
+   "term": "<<완납>>"
+  },
+  {
+   "ident": "Yogeonchungjok",
+   "term": "<<요건충족>>"
+  },
+  {
+   "ident": "Yogu",
+   "term": "<<요구>>"
+  },
+  {
+   "ident": "Yogu1",
+   "term": "<<요구/1>>"
+  },
+  {
+   "ident": "Yogugeobu",
+   "term": "<<요구거부>>"
+  },
+  {
+   "ident": "Uigyeoncheongchwi",
+   "term": "<<의견청취>>"
+  },
+  {
+   "ident": "Uigyeoncheongchwi1",
+   "term": "<<의견청취/1>>"
+  },
+  {
+   "ident": "Ihaeng",
+   "term": "<<이행>>"
+  },
+  {
+   "ident": "Ilbunapip",
+   "term": "<<일부납입>>"
+  },
+  {
+   "ident": "Jaryo",
+   "term": "<<자료>>"
+  },
+  {
+   "ident": "Jaryojechul",
+   "term": "<<자료제출>>"
+  },
+  {
+   "ident": "Jaryojechulyogu",
+   "term": "<<자료제출요구>>"
+  },
+  {
+   "ident": "Jaryojechulyogu1",
+   "term": "<<자료제출요구/1>>"
+  },
+  {
+   "ident": "Jang",
+   "term": "<<장>>"
+  },
+  {
+   "ident": "Jangso",
+   "term": "<<장소>>"
+  },
+  {
+   "ident": "Jangegetongji",
+   "term": "<<장에게통지>>"
+  },
+  {
+   "ident": "Jangegetongji1",
+   "term": "<<장에게통지/1>>"
+  },
+  {
+   "ident": "Jeopsu",
+   "term": "<<접수>>"
+  },
+  {
+   "ident": "Jeongdang",
+   "term": "<<정당>>"
+  },
+  {
+   "ident": "Je3jajaryoyogu",
+   "term": "<<제3자자료요구>>"
+  },
+  {
+   "ident": "Jongryo",
+   "term": "<<종료>>"
+  },
+  {
+   "ident": "Jugeoji",
+   "term": "<<주거지>>"
+  },
+  {
+   "ident": "Jugeojigwanhal",
+   "term": "<<주거지관할>>"
+  },
+  {
+   "ident": "Jugeojigwanhalbohogwanchalsojang",
+   "term": "<<주거지관할보호관찰소장>>"
+  },
+  {
+   "ident": "Junsusahang",
+   "term": "<<준수사항>>"
+  },
+  {
+   "ident": "Junsusahangwiban",
+   "term": "<<준수사항위반>>"
+  },
+  {
+   "ident": "Junyongdaesang",
+   "term": "<<준용대상>>"
+  },
+  {
+   "ident": "Junyonghyeongsasosong",
+   "term": "<<준용형사소송>>"
+  },
+  {
+   "ident": "Jungjigigan",
+   "term": "<<중지기간>>"
+  },
+  {
+   "ident": "Jeuksihanggo",
+   "term": "<<즉시항고>>"
+  },
+  {
+   "ident": "Jeuksihanggoganeung",
+   "term": "<<즉시항고가능>>"
+  },
+  {
+   "ident": "Jibanggongsocheonggeomsa",
+   "term": "<<지방공소청검사>>"
+  },
+  {
+   "ident": "Jijeong",
+   "term": "<<지정>>"
+  },
+  {
+   "ident": "Jiphaeng",
+   "term": "<<집행>>"
+  },
+  {
+   "ident": "Jiphaengbongsasigan",
+   "term": "<<집행봉사시간>>"
+  },
+  {
+   "ident": "Jiphaengbujeokhap",
+   "term": "<<집행부적합>>"
+  },
+  {
+   "ident": "Jiphaengsigan",
+   "term": "<<집행시간>>"
+  },
+  {
+   "ident": "Jiphaengjungji",
+   "term": "<<집행중지>>"
+  },
+  {
+   "ident": "Cheonggu",
+   "term": "<<청구>>"
+  },
+  {
+   "ident": "Cheongguyeobu",
+   "term": "<<청구여부>>"
+  },
+  {
+   "ident": "Cheongguhada",
+   "term": "<<청구하다>>"
+  },
+  {
+   "ident": "Chulseokyogu",
+   "term": "<<출석요구>>"
+  },
+  {
+   "ident": "Chulseokjaryoyogu",
+   "term": "<<출석자료요구>>"
+  },
+  {
+   "ident": "Chulseokjaryoyogugigan",
+   "term": "<<출석자료요구기간>>"
+  },
+  {
+   "ident": "Chwiso",
+   "term": "<<취소>>"
+  },
+  {
+   "ident": "Chwisogyeoljeong",
+   "term": "<<취소결정>>"
+  },
+  {
+   "ident": "Chwisogyeoljeong1",
+   "term": "<<취소결정/1>>"
+  },
+  {
+   "ident": "Chwisosincheong",
+   "term": "<<취소신청>>"
+  },
+  {
+   "ident": "Chwisocheonggu",
+   "term": "<<취소청구>>"
+  },
+  {
+   "ident": "Chwisocheonggugigak",
+   "term": "<<취소청구기각>>"
+  },
+  {
+   "ident": "Chwisotongji",
+   "term": "<<취소통지>>"
+  },
+  {
+   "ident": "Tongbo",
+   "term": "<<통보>>"
+  },
+  {
+   "ident": "Teukbyeolgyujeong",
+   "term": "<<특별규정>>"
+  },
+  {
+   "ident": "Pangyeol",
+   "term": "<<판결>>"
+  },
+  {
+   "ident": "Pyeonikdomo",
+   "term": "<<편익도모>>"
+  },
+  {
+   "ident": "Pilyo",
+   "term": "<<필요>>"
+  },
+  {
+   "ident": "Pilyo1",
+   "term": "<<필요/1>>"
+  },
+  {
+   "ident": "Hanggo",
+   "term": "<<항고>>"
+  },
+  {
+   "ident": "Hanggojegi",
+   "term": "<<항고제기>>"
+  },
+  {
+   "ident": "Hanggojegi1",
+   "term": "<<항고제기/1>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Heoga",
+   "term": "<<허가>>"
+  },
+  {
+   "ident": "Heoga1",
+   "term": "<<허가/1>>"
+  },
+  {
+   "ident": "Heogagyeoljeong",
+   "term": "<<허가결정>>"
+  },
+  {
+   "ident": "Heogagojibateum",
+   "term": "<<허가고지받음>>"
+  },
+  {
+   "ident": "Heogagihan14il",
+   "term": "<<허가기한14일>>"
+  },
+  {
+   "ident": "Heogabulga",
+   "term": "<<허가불가>>"
+  },
+  {
+   "ident": "Heogayeobugyeoljeong",
+   "term": "<<허가여부결정>>"
+  },
+  {
+   "ident": "Heogacheonggu",
+   "term": "<<허가청구>>"
+  },
+  {
+   "ident": "Heogacheonggu1",
+   "term": "<<허가청구/1>>"
+  },
+  {
+   "ident": "Heogachwiso",
+   "term": "<<허가취소>>"
+  },
+  {
+   "ident": "Heogahwakjeong",
+   "term": "<<허가확정>>"
+  },
+  {
+   "ident": "Hyeopryeokbateum",
+   "term": "<<협력받음>>"
+  },
+  {
+   "ident": "Hyeong",
+   "term": "<<형>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

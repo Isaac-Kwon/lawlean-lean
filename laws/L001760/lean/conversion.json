@@ -1,0 +1,5237 @@
+{
+ "entries": [
+  {
+   "ident": "T100bunui70",
+   "term": "<<100분의70>>"
+  },
+  {
+   "ident": "T100bunui80",
+   "term": "<<100분의80>>"
+  },
+  {
+   "ident": "T100bunui90",
+   "term": "<<100분의90>>"
+  },
+  {
+   "ident": "T12gaewolinae",
+   "term": "<<12개월이내>>"
+  },
+  {
+   "ident": "T12deungbun",
+   "term": "<<12등분>>"
+  },
+  {
+   "ident": "T1ildangjanghaejinpyeyeongeumaek",
+   "term": "<<1일당장해진폐연금액>>"
+  },
+  {
+   "ident": "T1ildangjigeupaekchagam",
+   "term": "<<1일당지급액차감>>"
+  },
+  {
+   "ident": "T1iljanghaeyeongeumaek",
+   "term": "<<1일장해연금액>>"
+  },
+  {
+   "ident": "T1ilhyueopjigeupaeksanjeong",
+   "term": "<<1일휴업지급액산정>>"
+  },
+  {
+   "ident": "T1hoebujeongsugeupaek2eokisang",
+   "term": "<<1회부정수급액2억이상>>"
+  },
+  {
+   "ident": "T3ilinae",
+   "term": "<<3일이내>>"
+  },
+  {
+   "ident": "T5nyeongyeonggwa",
+   "term": "<<5년경과>>"
+  },
+  {
+   "ident": "T5ilinae",
+   "term": "<<5일이내>>"
+  },
+  {
+   "ident": "T61sedodal",
+   "term": "<<61세도달>>"
+  },
+  {
+   "ident": "T61sedodalhu",
+   "term": "<<61세도달후>>"
+  },
+  {
+   "ident": "T61seisang",
+   "term": "<<61세이상>>"
+  },
+  {
+   "ident": "T61seihu",
+   "term": "<<61세이후>>"
+  },
+  {
+   "ident": "Gajok",
+   "term": "<<가족>>"
+  },
+  {
+   "ident": "Ganbyeonggeupyeojigeup",
+   "term": "<<간병급여지급>>"
+  },
+  {
+   "ident": "Ganbyeongbateum",
+   "term": "<<간병받음>>"
+  },
+  {
+   "ident": "Ganbyeongpilyo",
+   "term": "<<간병필요>>"
+  },
+  {
+   "ident": "Gamsa",
+   "term": "<<감사>>"
+  },
+  {
+   "ident": "Gamsa1",
+   "term": "<<감사/1>>"
+  },
+  {
+   "ident": "Gamsahada",
+   "term": "<<감사하다>>"
+  },
+  {
+   "ident": "Gamaek",
+   "term": "<<감액>>"
+  },
+  {
+   "ident": "Gamjeong",
+   "term": "<<감정>>"
+  },
+  {
+   "ident": "Gateunsunwi",
+   "term": "<<같은순위>>"
+  },
+  {
+   "ident": "Gateunjikjonggeunrojaimgeumgoryeo",
+   "term": "<<같은직종근로자임금고려>>"
+  },
+  {
+   "ident": "Gateum",
+   "term": "<<같음>>"
+  },
+  {
+   "ident": "Geobu",
+   "term": "<<거부>>"
+  },
+  {
+   "ident": "Geongangboheomgeupyeodeungsuryeong",
+   "term": "<<건강보험급여등수령>>"
+  },
+  {
+   "ident": "Geongangboheomyoyanggeupyeo",
+   "term": "<<건강보험요양급여>>"
+  },
+  {
+   "ident": "Geongangsonsangbalsaeng",
+   "term": "<<건강손상발생>>"
+  },
+  {
+   "ident": "Geongangsonsangjanyeo",
+   "term": "<<건강손상자녀>>"
+  },
+  {
+   "ident": "Gyeolgyeoksayu",
+   "term": "<<결격사유>>"
+  },
+  {
+   "ident": "Gyeolsan",
+   "term": "<<결산>>"
+  },
+  {
+   "ident": "Gyeolsaningyeogeum",
+   "term": "<<결산잉여금>>"
+  },
+  {
+   "ident": "Gyeolui",
+   "term": "<<결의>>"
+  },
+  {
+   "ident": "Gyeoljeong",
+   "term": "<<결정>>"
+  },
+  {
+   "ident": "Gyeoljeonginjiil",
+   "term": "<<결정인지일>>"
+  },
+  {
+   "ident": "Gyeoljeonginjiil2",
+   "term": "<<결정인지일/2>>"
+  },
+  {
+   "ident": "Gyeonggwailsu",
+   "term": "<<경과일수>>"
+  },
+  {
+   "ident": "Gyeongbi",
+   "term": "<<경비>>"
+  },
+  {
+   "ident": "Gyeongu",
+   "term": "<<경우>>"
+  },
+  {
+   "ident": "Gyesang",
+   "term": "<<계상>>"
+  },
+  {
+   "ident": "Gyeyak",
+   "term": "<<계약>>"
+  },
+  {
+   "ident": "Goryeongihuyeongeum",
+   "term": "<<고령이후연금>>"
+  },
+  {
+   "ident": "Gosisaeopjongsa",
+   "term": "<<고시사업종사>>"
+  },
+  {
+   "ident": "Goyong",
+   "term": "<<고용>>"
+  },
+  {
+   "ident": "Goyonggwongo",
+   "term": "<<고용권고>>"
+  },
+  {
+   "ident": "Goyonggwongo4",
+   "term": "<<고용권고/4>>"
+  },
+  {
+   "ident": "Goyongnodongbu",
+   "term": "<<고용노동부>>"
+  },
+  {
+   "ident": "Goyongnodongburyeongwiim",
+   "term": "<<고용노동부령위임>>"
+  },
+  {
+   "ident": "Goyongnodongburyeongjeonghaneunba",
+   "term": "<<고용노동부령정하는바>>"
+  },
+  {
+   "ident": "Goyongnodongburyeongjeongham",
+   "term": "<<고용노동부령정함>>"
+  },
+  {
+   "ident": "Goyongnodongbujanggwan",
+   "term": "<<고용노동부장관>>"
+  },
+  {
+   "ident": "Goyongnodongbujanggwangosi",
+   "term": "<<고용노동부장관고시>>"
+  },
+  {
+   "ident": "Goyongnodongbujanggwanseungin",
+   "term": "<<고용노동부장관승인>>"
+  },
+  {
+   "ident": "Goyongnodongbujanggwanjeongham",
+   "term": "<<고용노동부장관정함>>"
+  },
+  {
+   "ident": "Goyongyuji",
+   "term": "<<고용유지>>"
+  },
+  {
+   "ident": "Goui",
+   "term": "<<고의>>"
+  },
+  {
+   "ident": "Gouigwasiljaehae",
+   "term": "<<고의과실재해>>"
+  },
+  {
+   "ident": "Gonggaedaesangja",
+   "term": "<<공개대상자>>"
+  },
+  {
+   "ident": "Gonggaedaesangtongbo",
+   "term": "<<공개대상통보>>"
+  },
+  {
+   "ident": "Gonggaedaesangtongbo1",
+   "term": "<<공개대상통보/1>>"
+  },
+  {
+   "ident": "Gonggo",
+   "term": "<<공고>>"
+  },
+  {
+   "ident": "Gonggonggigwanbeopgyeolgyeok",
+   "term": "<<공공기관법결격>>"
+  },
+  {
+   "ident": "Gonggonggigwanbeopje26jo",
+   "term": "<<공공기관법제26조>>"
+  },
+  {
+   "ident": "Gonggwageum",
+   "term": "<<공과금>>"
+  },
+  {
+   "ident": "Gonggwageumbugwa",
+   "term": "<<공과금부과>>"
+  },
+  {
+   "ident": "Gonggwageumbugwa1",
+   "term": "<<공과금부과/1>>"
+  },
+  {
+   "ident": "Gongdan",
+   "term": "<<공단>>"
+  },
+  {
+   "ident": "Gongdangyeoljeongjeon",
+   "term": "<<공단결정전>>"
+  },
+  {
+   "ident": "Gongdangwonhanhaengsa",
+   "term": "<<공단권한행사>>"
+  },
+  {
+   "ident": "Gongdandaeriin",
+   "term": "<<공단대리인>>"
+  },
+  {
+   "ident": "Gongdandeung",
+   "term": "<<공단등>>"
+  },
+  {
+   "ident": "Gongdandeunggwonri",
+   "term": "<<공단등권리>>"
+  },
+  {
+   "ident": "Gongdanbudamgeumaek",
+   "term": "<<공단부담금액>>"
+  },
+  {
+   "ident": "Gongdansaeop",
+   "term": "<<공단사업>>"
+  },
+  {
+   "ident": "Gongdanseolchiuiryogigwan",
+   "term": "<<공단설치의료기관>>"
+  },
+  {
+   "ident": "Gongdansosokgigwan",
+   "term": "<<공단소속기관>>"
+  },
+  {
+   "ident": "Gongdanejegong",
+   "term": "<<공단에제공>>"
+  },
+  {
+   "ident": "Gongdanoecheonggu",
+   "term": "<<공단외청구>>"
+  },
+  {
+   "ident": "Gongdanyocheong",
+   "term": "<<공단요청>>"
+  },
+  {
+   "ident": "Gongdanyocheong1",
+   "term": "<<공단요청/1>>"
+  },
+  {
+   "ident": "Gongdanyusamyeongching",
+   "term": "<<공단유사명칭>>"
+  },
+  {
+   "ident": "Gongdaneuroganju",
+   "term": "<<공단으로간주>>"
+  },
+  {
+   "ident": "Gongdanisajang",
+   "term": "<<공단이사장>>"
+  },
+  {
+   "ident": "Gongdanisajanggwonhan",
+   "term": "<<공단이사장권한>>"
+  },
+  {
+   "ident": "Gongdanianinja",
+   "term": "<<공단이아닌자>>"
+  },
+  {
+   "ident": "Gongdanimwon",
+   "term": "<<공단임원>>"
+  },
+  {
+   "ident": "Gongdanimjikwon",
+   "term": "<<공단임직원>>"
+  },
+  {
+   "ident": "Gongdanjeonggwan",
+   "term": "<<공단정관>>"
+  },
+  {
+   "ident": "Gongdanjijeonguiryogigwan",
+   "term": "<<공단지정의료기관>>"
+  },
+  {
+   "ident": "Gongdanjikwon",
+   "term": "<<공단직원>>"
+  },
+  {
+   "ident": "Gongdanhoegyeyeondo",
+   "term": "<<공단회계연도>>"
+  },
+  {
+   "ident": "Gongdongiyong",
+   "term": "<<공동이용>>"
+  },
+  {
+   "ident": "Gongdongiyong1",
+   "term": "<<공동이용/1>>"
+  },
+  {
+   "ident": "Gongdongiyongjeonsanjaryo",
+   "term": "<<공동이용전산자료>>"
+  },
+  {
+   "ident": "Gongmuwon",
+   "term": "<<공무원>>"
+  },
+  {
+   "ident": "Gongbeopje26jo",
+   "term": "<<공법제26조>>"
+  },
+  {
+   "ident": "Gongikdaepyo",
+   "term": "<<공익대표>>"
+  },
+  {
+   "ident": "Gonginnomusa",
+   "term": "<<공인노무사>>"
+  },
+  {
+   "ident": "Gongje",
+   "term": "<<공제>>"
+  },
+  {
+   "ident": "Gongjeganeung",
+   "term": "<<공제가능>>"
+  },
+  {
+   "ident": "Gwadaboninbudamgeum",
+   "term": "<<과다본인부담금>>"
+  },
+  {
+   "ident": "Gwabansu",
+   "term": "<<과반수>>"
+  },
+  {
+   "ident": "Gwasil",
+   "term": "<<과실>>"
+  },
+  {
+   "ident": "Gwajinggeum",
+   "term": "<<과징금>>"
+  },
+  {
+   "ident": "Gwangyein",
+   "term": "<<관계인>>"
+  },
+  {
+   "ident": "Gwangyehaengjeonggigwan",
+   "term": "<<관계행정기관>>"
+  },
+  {
+   "ident": "Gwanri",
+   "term": "<<관리>>"
+  },
+  {
+   "ident": "Gwanriunyong",
+   "term": "<<관리운용>>"
+  },
+  {
+   "ident": "Gwanjang",
+   "term": "<<관장>>"
+  },
+  {
+   "ident": "Gubunhoegyecheori",
+   "term": "<<구분회계처리>>"
+  },
+  {
+   "ident": "Gubunhoegyecheori1",
+   "term": "<<구분회계처리/1>>"
+  },
+  {
+   "ident": "Gusanggwon",
+   "term": "<<구상권>>"
+  },
+  {
+   "ident": "Gusanggwonhaengsa",
+   "term": "<<구상권행사>>"
+  },
+  {
+   "ident": "Gusanggwonhaengsa3",
+   "term": "<<구상권행사/3>>"
+  },
+  {
+   "ident": "Gusanggeumcheongguaek",
+   "term": "<<구상금청구액>>"
+  },
+  {
+   "ident": "Gusanggeumhyeopuijojeonggigu",
+   "term": "<<구상금협의조정기구>>"
+  },
+  {
+   "ident": "Guseong",
+   "term": "<<구성>>"
+  },
+  {
+   "ident": "Guseong1",
+   "term": "<<구성/1>>"
+  },
+  {
+   "ident": "Guseongdongsu",
+   "term": "<<구성동수>>"
+  },
+  {
+   "ident": "Guseongyoso",
+   "term": "<<구성요소>>"
+  },
+  {
+   "ident": "Guseongunyeongsahang",
+   "term": "<<구성운영사항>>"
+  },
+  {
+   "ident": "Guseonghangmok",
+   "term": "<<구성항목>>"
+  },
+  {
+   "ident": "Gucheinjeonggijun",
+   "term": "<<구체인정기준>>"
+  },
+  {
+   "ident": "Gukga",
+   "term": "<<국가>>"
+  },
+  {
+   "ident": "Gukgagongmuwonbeopgyeolgyeok",
+   "term": "<<국가공무원법결격>>"
+  },
+  {
+   "ident": "Gukmin",
+   "term": "<<국민>>"
+  },
+  {
+   "ident": "Gukoesaeop",
+   "term": "<<국외사업>>"
+  },
+  {
+   "ident": "Gukjeoksangsil",
+   "term": "<<국적상실>>"
+  },
+  {
+   "ident": "Gwonri",
+   "term": "<<권리>>"
+  },
+  {
+   "ident": "Gwisok",
+   "term": "<<귀속>>"
+  },
+  {
+   "ident": "Gyundeungbunbae",
+   "term": "<<균등분배>>"
+  },
+  {
+   "ident": "Geunrobokjigongdan",
+   "term": "<<근로복지공단>>"
+  },
+  {
+   "ident": "Geunrobokjisaeop",
+   "term": "<<근로복지사업>>"
+  },
+  {
+   "ident": "Geunroja",
+   "term": "<<근로자>>"
+  },
+  {
+   "ident": "Geunrojaganju",
+   "term": "<<근로자간주>>"
+  },
+  {
+   "ident": "Geunrojaganjujeokyong",
+   "term": "<<근로자간주적용>>"
+  },
+  {
+   "ident": "Geunrojadaepyo",
+   "term": "<<근로자대표>>"
+  },
+  {
+   "ident": "Geunrojabohomokjeok",
+   "term": "<<근로자보호목적>>"
+  },
+  {
+   "ident": "Geunrojasayong",
+   "term": "<<근로자사용>>"
+  },
+  {
+   "ident": "Geunrojaanim",
+   "term": "<<근로자아님>>"
+  },
+  {
+   "ident": "Geumaek",
+   "term": "<<금액>>"
+  },
+  {
+   "ident": "Geumyunggigwan",
+   "term": "<<금융기관>>"
+  },
+  {
+   "ident": "Geumjeon",
+   "term": "<<금전>>"
+  },
+  {
+   "ident": "Geumpum",
+   "term": "<<금품>>"
+  },
+  {
+   "ident": "Geupyeojigeup",
+   "term": "<<급여지급>>"
+  },
+  {
+   "ident": "Gigan",
+   "term": "<<기간>>"
+  },
+  {
+   "ident": "Gigan2",
+   "term": "<<기간/2>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Gigeum",
+   "term": "<<기금>>"
+  },
+  {
+   "ident": "Gigeumbudam",
+   "term": "<<기금부담>>"
+  },
+  {
+   "ident": "Gigeumseolchi",
+   "term": "<<기금설치>>"
+  },
+  {
+   "ident": "Gigeumyongdo",
+   "term": "<<기금용도>>"
+  },
+  {
+   "ident": "Gigeumunyonggyehoek",
+   "term": "<<기금운용계획>>"
+  },
+  {
+   "ident": "Gigeumjaewon",
+   "term": "<<기금재원>>"
+  },
+  {
+   "ident": "Gigeumjichulyesan",
+   "term": "<<기금지출예산>>"
+  },
+  {
+   "ident": "Gigeumjichulyesanchongaek",
+   "term": "<<기금지출예산총액>>"
+  },
+  {
+   "ident": "Gijae",
+   "term": "<<기재>>"
+  },
+  {
+   "ident": "Gijunjeolchawiim",
+   "term": "<<기준절차위임>>"
+  },
+  {
+   "ident": "Gichoyeongeum",
+   "term": "<<기초연금>>"
+  },
+  {
+   "ident": "Gipi",
+   "term": "<<기피>>"
+  },
+  {
+   "ident": "Gihan",
+   "term": "<<기한>>"
+  },
+  {
+   "ident": "Gihannae",
+   "term": "<<기한내>>"
+  },
+  {
+   "ident": "Gihannaeminap",
+   "term": "<<기한내미납>>"
+  },
+  {
+   "ident": "Naebugyujeong",
+   "term": "<<내부규정>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Nodongryeoksangsiljanghae",
+   "term": "<<노동력상실장해>>"
+  },
+  {
+   "ident": "Nomujegong",
+   "term": "<<노무제공>>"
+  },
+  {
+   "ident": "Nomujegongbateum",
+   "term": "<<노무제공받음>>"
+  },
+  {
+   "ident": "Nomujegongyocheong",
+   "term": "<<노무제공요청>>"
+  },
+  {
+   "ident": "Nomujegongja",
+   "term": "<<노무제공자>>"
+  },
+  {
+   "ident": "Nomujegongja2",
+   "term": "<<노무제공자/2>>"
+  },
+  {
+   "ident": "Nomujegongjeongbo",
+   "term": "<<노무제공정보>>"
+  },
+  {
+   "ident": "Nosa",
+   "term": "<<노사>>"
+  },
+  {
+   "ident": "Nosailbangchucheoneopeum",
+   "term": "<<노사일방추천없음>>"
+  },
+  {
+   "ident": "Nugudeunji",
+   "term": "<<누구든지>>"
+  },
+  {
+   "ident": "Nuseol",
+   "term": "<<누설>>"
+  },
+  {
+   "ident": "Nuseol1",
+   "term": "<<누설/1>>"
+  },
+  {
+   "ident": "Dareunboheomgeupyeohyoryeok",
+   "term": "<<다른보험급여효력>>"
+  },
+  {
+   "ident": "Dareunhoegye",
+   "term": "<<다른회계>>"
+  },
+  {
+   "ident": "Daeumdalsijak",
+   "term": "<<다음달시작>>"
+  },
+  {
+   "ident": "Daeumsunwi",
+   "term": "<<다음순위>>"
+  },
+  {
+   "ident": "Dambojegong",
+   "term": "<<담보제공>>"
+  },
+  {
+   "ident": "Dangsaja",
+   "term": "<<당사자>>"
+  },
+  {
+   "ident": "Dangsaja1",
+   "term": "<<당사자/1>>"
+  },
+  {
+   "ident": "Dangsajagwangye",
+   "term": "<<당사자관계>>"
+  },
+  {
+   "ident": "Dangyeonseonim",
+   "term": "<<당연선임>>"
+  },
+  {
+   "ident": "Daegajigeup",
+   "term": "<<대가지급>>"
+  },
+  {
+   "ident": "Daeri",
+   "term": "<<대리>>"
+  },
+  {
+   "ident": "Daerigwonhan",
+   "term": "<<대리권한>>"
+  },
+  {
+   "ident": "Daeriyogeon",
+   "term": "<<대리요건>>"
+  },
+  {
+   "ident": "Daeriin",
+   "term": "<<대리인>>"
+  },
+  {
+   "ident": "Daeriingwanyeo",
+   "term": "<<대리인관여>>"
+  },
+  {
+   "ident": "Daerihada",
+   "term": "<<대리하다>>"
+  },
+  {
+   "ident": "Daebugeumsanghwanchungdang",
+   "term": "<<대부금상환충당>>"
+  },
+  {
+   "ident": "Daebudaesang",
+   "term": "<<대부대상>>"
+  },
+  {
+   "ident": "Daebubateum",
+   "term": "<<대부받음>>"
+  },
+  {
+   "ident": "Daebusaeop",
+   "term": "<<대부사업>>"
+  },
+  {
+   "ident": "Daebujogeonjeolchaseungin",
+   "term": "<<대부조건절차승인>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daesangjasigibangbeop",
+   "term": "<<대상자시기방법>>"
+  },
+  {
+   "ident": "Daewi",
+   "term": "<<대위>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Daetongryeongryeonggeumpum",
+   "term": "<<대통령령금품>>"
+  },
+  {
+   "ident": "Daetongryeongryeongbangbeop",
+   "term": "<<대통령령방법>>"
+  },
+  {
+   "ident": "Daetongryeongryeongyogeonchungjok",
+   "term": "<<대통령령요건충족>>"
+  },
+  {
+   "ident": "Daetongryeongryeongwiim",
+   "term": "<<대통령령위임>>"
+  },
+  {
+   "ident": "Daetongryeongryeongwiimjaryo",
+   "term": "<<대통령령위임자료>>"
+  },
+  {
+   "ident": "Daetongryeongryeongwiimjechul",
+   "term": "<<대통령령위임제출>>"
+  },
+  {
+   "ident": "Daetongryeongryeongwiimjochi",
+   "term": "<<대통령령위임조치>>"
+  },
+  {
+   "ident": "Daetongryeongryeongwiimjinchal",
+   "term": "<<대통령령위임진찰>>"
+  },
+  {
+   "ident": "Daetongryeongryeongwitak",
+   "term": "<<대통령령위탁>>"
+  },
+  {
+   "ident": "Daetongryeongryeongyuhaeinja",
+   "term": "<<대통령령유해인자>>"
+  },
+  {
+   "ident": "Daetongryeongryeongjaryo",
+   "term": "<<대통령령자료>>"
+  },
+  {
+   "ident": "Daetongryeongryeongjeongham",
+   "term": "<<대통령령정함>>"
+  },
+  {
+   "ident": "Daetongryeongryeongchoejeobojangaek",
+   "term": "<<대통령령최저보장액>>"
+  },
+  {
+   "ident": "Daetongryeongryeongpandangijun",
+   "term": "<<대통령령판단기준>>"
+  },
+  {
+   "ident": "Daepyo",
+   "term": "<<대표>>"
+  },
+  {
+   "ident": "Daehakyeongugigwan",
+   "term": "<<대학연구기관>>"
+  },
+  {
+   "ident": "Daehaeng",
+   "term": "<<대행>>"
+  },
+  {
+   "ident": "Daehaeng1",
+   "term": "<<대행/1>>"
+  },
+  {
+   "ident": "Daehaengja",
+   "term": "<<대행자>>"
+  },
+  {
+   "ident": "Dongsu",
+   "term": "<<동수>>"
+  },
+  {
+   "ident": "Dongsunwi",
+   "term": "<<동순위>>"
+  },
+  {
+   "ident": "Dongui",
+   "term": "<<동의>>"
+  },
+  {
+   "ident": "Dongilgeupyeosangdang",
+   "term": "<<동일급여상당>>"
+  },
+  {
+   "ident": "Dongilsayu",
+   "term": "<<동일사유>>"
+  },
+  {
+   "ident": "DongilsayuIJ",
+   "term": "<<동일사유(i,j)>>"
+  },
+  {
+   "ident": "Dubaegeumaek",
+   "term": "<<두배금액>>"
+  },
+  {
+   "ident": "Deunggeupgubun",
+   "term": "<<등급구분>>"
+  },
+  {
+   "ident": "Deunggeupgubungijun",
+   "term": "<<등급구분기준>>"
+  },
+  {
+   "ident": "Ttareuda",
+   "term": "<<따르다>>"
+  },
+  {
+   "ident": "Ttareum",
+   "term": "<<따름>>"
+  },
+  {
+   "ident": "Ttareum1",
+   "term": "<<따름/1>>"
+  },
+  {
+   "ident": "Maenyeon1hoeisang",
+   "term": "<<매년1회이상>>"
+  },
+  {
+   "ident": "Myeonje",
+   "term": "<<면제>>"
+  },
+  {
+   "ident": "Myeongdangonggae",
+   "term": "<<명단공개>>"
+  },
+  {
+   "ident": "Myeongdangonggae1",
+   "term": "<<명단공개/1>>"
+  },
+  {
+   "ident": "Myeongryeong",
+   "term": "<<명령>>"
+  },
+  {
+   "ident": "Myeongching",
+   "term": "<<명칭>>"
+  },
+  {
+   "ident": "Myeongchingsayong",
+   "term": "<<명칭사용>>"
+  },
+  {
+   "ident": "Myeongchingsayong1",
+   "term": "<<명칭사용/1>>"
+  },
+  {
+   "ident": "Mokjeok",
+   "term": "<<목적>>"
+  },
+  {
+   "ident": "Mokjeok2",
+   "term": "<<목적/2>>"
+  },
+  {
+   "ident": "Mokjeokdalseongsaeop",
+   "term": "<<목적달성사업>>"
+  },
+  {
+   "ident": "Mokjeokoeiyong",
+   "term": "<<목적외이용>>"
+  },
+  {
+   "ident": "Mokjeokoeiyong1",
+   "term": "<<목적외이용/1>>"
+  },
+  {
+   "ident": "Mulgeon",
+   "term": "<<물건>>"
+  },
+  {
+   "ident": "Mirijigeup",
+   "term": "<<미리지급>>"
+  },
+  {
+   "ident": "Mirijigeupgiganija",
+   "term": "<<미리지급기간이자>>"
+  },
+  {
+   "ident": "Mirijigeupgiganija1",
+   "term": "<<미리지급기간이자/1>>"
+  },
+  {
+   "ident": "Mirijigeupsincheong",
+   "term": "<<미리지급신청>>"
+  },
+  {
+   "ident": "Mijigeupboheomgeupyeo",
+   "term": "<<미지급보험급여>>"
+  },
+  {
+   "ident": "Minbeopsomyeolsihyo",
+   "term": "<<민법소멸시효>>"
+  },
+  {
+   "ident": "Bateuryeoham",
+   "term": "<<받으려함>>"
+  },
+  {
+   "ident": "Bateungeumaek",
+   "term": "<<받은금액>>"
+  },
+  {
+   "ident": "Bateungeumaek3",
+   "term": "<<받은금액/3>>"
+  },
+  {
+   "ident": "Baeuja",
+   "term": "<<배우자>>"
+  },
+  {
+   "ident": "Baeujayujok",
+   "term": "<<배우자유족>>"
+  },
+  {
+   "ident": "Beolgeum",
+   "term": "<<벌금>>"
+  },
+  {
+   "ident": "Beolgeumhyeonggwaham",
+   "term": "<<벌금형과함>>"
+  },
+  {
+   "ident": "Beomwihaedang",
+   "term": "<<범위해당>>"
+  },
+  {
+   "ident": "Beopryeong",
+   "term": "<<법령>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Beopwon",
+   "term": "<<법원>>"
+  },
+  {
+   "ident": "Beopwonhaengjeongcheojang",
+   "term": "<<법원행정처장>>"
+  },
+  {
+   "ident": "Beopin",
+   "term": "<<법인>>"
+  },
+  {
+   "ident": "Beopjeongsahangoe",
+   "term": "<<법정사항외>>"
+  },
+  {
+   "ident": "Byeongyeong",
+   "term": "<<변경>>"
+  },
+  {
+   "ident": "Byeongyeongganeungseong",
+   "term": "<<변경가능성>>"
+  },
+  {
+   "ident": "Byeongyeongdoennal",
+   "term": "<<변경된날>>"
+  },
+  {
+   "ident": "Byeongyeongyoyangsincheong",
+   "term": "<<변경요양신청>>"
+  },
+  {
+   "ident": "Byeongyeongyoyangsincheong1",
+   "term": "<<변경요양신청/1>>"
+  },
+  {
+   "ident": "Byeongyeongjochi",
+   "term": "<<변경조치>>"
+  },
+  {
+   "ident": "Byeongyeongjochi4",
+   "term": "<<변경조치/4>>"
+  },
+  {
+   "ident": "Byeonhosa",
+   "term": "<<변호사>>"
+  },
+  {
+   "ident": "Byeolpyo1sanjeongaek",
+   "term": "<<별표1산정액>>"
+  },
+  {
+   "ident": "Bogeonso",
+   "term": "<<보건소>>"
+  },
+  {
+   "ident": "Bogo",
+   "term": "<<보고>>"
+  },
+  {
+   "ident": "Bogojosabuleung",
+   "term": "<<보고조사불응>>"
+  },
+  {
+   "ident": "Bosu",
+   "term": "<<보수>>"
+  },
+  {
+   "ident": "Bosugosigeumaek",
+   "term": "<<보수고시금액>>"
+  },
+  {
+   "ident": "Bosusingo",
+   "term": "<<보수신고>>"
+  },
+  {
+   "ident": "Bosujigeup",
+   "term": "<<보수지급>>"
+  },
+  {
+   "ident": "Bojeon",
+   "term": "<<보전>>"
+  },
+  {
+   "ident": "Boheomgaip",
+   "term": "<<보험가입>>"
+  },
+  {
+   "ident": "Boheomgaipja",
+   "term": "<<보험가입자>>"
+  },
+  {
+   "ident": "Boheomgaipjagwonri",
+   "term": "<<보험가입자권리>>"
+  },
+  {
+   "ident": "Boheomgwangye",
+   "term": "<<보험관계>>"
+  },
+  {
+   "ident": "Boheomgwangyeseongrip",
+   "term": "<<보험관계성립>>"
+  },
+  {
+   "ident": "Boheomgwangyesomyeol",
+   "term": "<<보험관계소멸>>"
+  },
+  {
+   "ident": "Boheomgeupyeo",
+   "term": "<<보험급여>>"
+  },
+  {
+   "ident": "Boheomgeupyeogyeoljeong",
+   "term": "<<보험급여결정>>"
+  },
+  {
+   "ident": "Boheomgeupyeogyeoljeong1",
+   "term": "<<보험급여결정/1>>"
+  },
+  {
+   "ident": "Boheomgeupyeogyeoljeongdeung",
+   "term": "<<보험급여결정등>>"
+  },
+  {
+   "ident": "Boheomgeupyeogwanryeon",
+   "term": "<<보험급여관련>>"
+  },
+  {
+   "ident": "Boheomgeupyeogwonri",
+   "term": "<<보험급여권리>>"
+  },
+  {
+   "ident": "Boheomgeupyeogwonri1",
+   "term": "<<보험급여권리/1>>"
+  },
+  {
+   "ident": "Boheomgeupyeogyujeongjeokyong",
+   "term": "<<보험급여규정적용>>"
+  },
+  {
+   "ident": "Boheomgeupyeogeunroja",
+   "term": "<<보험급여근로자>>"
+  },
+  {
+   "ident": "Boheomgeupyeogeumpum",
+   "term": "<<보험급여금품>>"
+  },
+  {
+   "ident": "Boheomgeupyeogigwan",
+   "term": "<<보험급여기관>>"
+  },
+  {
+   "ident": "Boheomgeupyeobuliikgeumji",
+   "term": "<<보험급여불이익금지>>"
+  },
+  {
+   "ident": "Boheomgeupyeosanjeong",
+   "term": "<<보험급여산정>>"
+  },
+  {
+   "ident": "Boheomgeupyeosugeupgyejwa",
+   "term": "<<보험급여수급계좌>>"
+  },
+  {
+   "ident": "Boheomgeupyeosugeupgyejwayegeum",
+   "term": "<<보험급여수급계좌예금>>"
+  },
+  {
+   "ident": "Boheomgeupyeosugeupdaegi",
+   "term": "<<보험급여수급대기>>"
+  },
+  {
+   "ident": "Boheomgeupyeosugeupdaesang",
+   "term": "<<보험급여수급대상>>"
+  },
+  {
+   "ident": "Boheomgeupyeosuryeongja",
+   "term": "<<보험급여수령자>>"
+  },
+  {
+   "ident": "Boheomgeupyeosincheong",
+   "term": "<<보험급여신청>>"
+  },
+  {
+   "ident": "Boheomgeupyeojamunwiwonhoe",
+   "term": "<<보험급여자문위원회>>"
+  },
+  {
+   "ident": "Boheomgeupyeojigeup",
+   "term": "<<보험급여지급>>"
+  },
+  {
+   "ident": "Boheomgeupyeojigeupsayu",
+   "term": "<<보험급여지급사유>>"
+  },
+  {
+   "ident": "Boheomgeupyeojigeupsahang",
+   "term": "<<보험급여지급사항>>"
+  },
+  {
+   "ident": "Boheomgeupyeojigeupja",
+   "term": "<<보험급여지급자>>"
+  },
+  {
+   "ident": "Boheomgeupyeocheonggudeung",
+   "term": "<<보험급여청구등>>"
+  },
+  {
+   "ident": "Boheomgeupyeopilyo",
+   "term": "<<보험급여필요>>"
+  },
+  {
+   "ident": "Boheomryo",
+   "term": "<<보험료>>"
+  },
+  {
+   "ident": "Boheomryosahang",
+   "term": "<<보험료사항>>"
+  },
+  {
+   "ident": "Boheomryosanjeongimgeum",
+   "term": "<<보험료산정임금>>"
+  },
+  {
+   "ident": "Boheomryosuip",
+   "term": "<<보험료수입>>"
+  },
+  {
+   "ident": "Boheomryojingsubeop",
+   "term": "<<보험료징수법>>"
+  },
+  {
+   "ident": "Boheomryojingsubeopgyuyul",
+   "term": "<<보험료징수법규율>>"
+  },
+  {
+   "ident": "Boheomryojingsubeopsahang",
+   "term": "<<보험료징수법사항>>"
+  },
+  {
+   "ident": "Boheomryojingsujinggeum",
+   "term": "<<보험료징수징금>>"
+  },
+  {
+   "ident": "Boheomsamuhyoyulcheoripilyo",
+   "term": "<<보험사무효율처리필요>>"
+  },
+  {
+   "ident": "Boheomsaeop",
+   "term": "<<보험사업>>"
+  },
+  {
+   "ident": "Boheomsaeopgwanryeongigwan",
+   "term": "<<보험사업관련기관>>"
+  },
+  {
+   "ident": "Boheomsaeopgwanri",
+   "term": "<<보험사업관리>>"
+  },
+  {
+   "ident": "Boheomsaeopbiyong",
+   "term": "<<보험사업비용>>"
+  },
+  {
+   "ident": "Boheomsaeopyeongwiheoyong",
+   "term": "<<보험사업영위허용>>"
+  },
+  {
+   "ident": "Boheomsaeophoegye",
+   "term": "<<보험사업회계>>"
+  },
+  {
+   "ident": "Boheomsiseol",
+   "term": "<<보험시설>>"
+  },
+  {
+   "ident": "Boheomeopbeopsaeopbangbeop",
+   "term": "<<보험업법사업방법>>"
+  },
+  {
+   "ident": "Boheomyeondo",
+   "term": "<<보험연도>>"
+  },
+  {
+   "ident": "Boheomhoesa",
+   "term": "<<보험회사>>"
+  },
+  {
+   "ident": "Boheomhoesadeung",
+   "term": "<<보험회사등>>"
+  },
+  {
+   "ident": "Bokgwisaeop",
+   "term": "<<복귀사업>>"
+  },
+  {
+   "ident": "Bokjisaeop",
+   "term": "<<복지사업>>"
+  },
+  {
+   "ident": "Bokjijeungjinmokjeok",
+   "term": "<<복지증진목적>>"
+  },
+  {
+   "ident": "Bonin",
+   "term": "<<본인>>"
+  },
+  {
+   "ident": "Boninilbubudamgeumnapbu",
+   "term": "<<본인일부부담금납부>>"
+  },
+  {
+   "ident": "Budangideuk",
+   "term": "<<부당이득>>"
+  },
+  {
+   "ident": "Budangideukja",
+   "term": "<<부당이득자>>"
+  },
+  {
+   "ident": "Budangjigeupbateum",
+   "term": "<<부당지급받음>>"
+  },
+  {
+   "ident": "Budeukisayu",
+   "term": "<<부득이사유>>"
+  },
+  {
+   "ident": "Buryeong",
+   "term": "<<부령>>"
+  },
+  {
+   "ident": "Bubunhyueopgeupyeo",
+   "term": "<<부분휴업급여>>"
+  },
+  {
+   "ident": "Bubunhyueopgeupyeo3",
+   "term": "<<부분휴업급여/3>>"
+  },
+  {
+   "ident": "Busangjilbyeong",
+   "term": "<<부상질병>>"
+  },
+  {
+   "ident": "Bujeokjeongcheonggu",
+   "term": "<<부적정청구>>"
+  },
+  {
+   "ident": "Bujeongboheomgeupyeosugeup",
+   "term": "<<부정보험급여수급>>"
+  },
+  {
+   "ident": "Bujeongboheomgeupyeosugeupja",
+   "term": "<<부정보험급여수급자>>"
+  },
+  {
+   "ident": "Bujeongbudangjinryobi",
+   "term": "<<부정부당진료비>>"
+  },
+  {
+   "ident": "Bujeongsugeupgyosabangjo",
+   "term": "<<부정수급교사방조>>"
+  },
+  {
+   "ident": "Bujeongsugeupaekhapgye1eokisang",
+   "term": "<<부정수급액합계1억이상>>"
+  },
+  {
+   "ident": "Bujeongsugeupja",
+   "term": "<<부정수급자>>"
+  },
+  {
+   "ident": "Bujeongsugeuphoetsu2hoeisang",
+   "term": "<<부정수급횟수2회이상>>"
+  },
+  {
+   "ident": "Bujeongjigeupboheomgeupyeo",
+   "term": "<<부정지급보험급여>>"
+  },
+  {
+   "ident": "Bujeongjinryobiyakjebisugeupja",
+   "term": "<<부정진료비약제비수급자>>"
+  },
+  {
+   "ident": "Bujeongjinryoyakjebijigeupbateum",
+   "term": "<<부정진료약제비지급받음>>"
+  },
+  {
+   "ident": "Bujok",
+   "term": "<<부족>>"
+  },
+  {
+   "ident": "Bujokaek",
+   "term": "<<부족액>>"
+  },
+  {
+   "ident": "Bujokaek3",
+   "term": "<<부족액/3>>"
+  },
+  {
+   "ident": "Bujokilsu",
+   "term": "<<부족일수>>"
+  },
+  {
+   "ident": "Bunsamuso",
+   "term": "<<분사무소>>"
+  },
+  {
+   "ident": "Bunjang",
+   "term": "<<분장>>"
+  },
+  {
+   "ident": "Bunjinjakeop",
+   "term": "<<분진작업>>"
+  },
+  {
+   "ident": "Bunjinjakeopjongsa",
+   "term": "<<분진작업종사>>"
+  },
+  {
+   "ident": "Bunhalsaeop",
+   "term": "<<분할사업>>"
+  },
+  {
+   "ident": "Bulganeung",
+   "term": "<<불가능>>"
+  },
+  {
+   "ident": "Bulbokja",
+   "term": "<<불복자>>"
+  },
+  {
+   "ident": "Bulbokjeolchajinhaeng",
+   "term": "<<불복절차진행>>"
+  },
+  {
+   "ident": "Buliikcheou",
+   "term": "<<불이익처우>>"
+  },
+  {
+   "ident": "Buliikcheousaeopju",
+   "term": "<<불이익처우사업주>>"
+  },
+  {
+   "ident": "Bimil",
+   "term": "<<비밀>>"
+  },
+  {
+   "ident": "Bimilnuseol",
+   "term": "<<비밀누설>>"
+  },
+  {
+   "ident": "Bisangimisa",
+   "term": "<<비상임이사>>"
+  },
+  {
+   "ident": "Biyeongrieopmu",
+   "term": "<<비영리업무>>"
+  },
+  {
+   "ident": "Biyongbeomwijeoe",
+   "term": "<<비용범위제외>>"
+  },
+  {
+   "ident": "Biyongbudam",
+   "term": "<<비용부담>>"
+  },
+  {
+   "ident": "Biyongjigeupgijun",
+   "term": "<<비용지급기준>>"
+  },
+  {
+   "ident": "Biyongjiwon",
+   "term": "<<비용지원>>"
+  },
+  {
+   "ident": "Biyongcheonggu",
+   "term": "<<비용청구>>"
+  },
+  {
+   "ident": "Biyongchulyeon",
+   "term": "<<비용출연>>"
+  },
+  {
+   "ident": "Sageon",
+   "term": "<<사건>>"
+  },
+  {
+   "ident": "Sago",
+   "term": "<<사고>>"
+  },
+  {
+   "ident": "Sagoseonbakhanggonggitapseung",
+   "term": "<<사고선박항공기탑승>>"
+  },
+  {
+   "ident": "Saram",
+   "term": "<<사람>>"
+  },
+  {
+   "ident": "Samang",
+   "term": "<<사망>>"
+  },
+  {
+   "ident": "Samang2",
+   "term": "<<사망/2>>"
+  },
+  {
+   "ident": "Samanggeunroja",
+   "term": "<<사망근로자>>"
+  },
+  {
+   "ident": "Samangdangsijagyeok",
+   "term": "<<사망당시자격>>"
+  },
+  {
+   "ident": "Samangsageon",
+   "term": "<<사망사건>>"
+  },
+  {
+   "ident": "Samangsingogihan",
+   "term": "<<사망신고기한>>"
+  },
+  {
+   "ident": "Samangsingouimuja",
+   "term": "<<사망신고의무자>>"
+  },
+  {
+   "ident": "Samangsilhyo",
+   "term": "<<사망실효>>"
+  },
+  {
+   "ident": "Samangwoninbulmyeong",
+   "term": "<<사망원인불명>>"
+  },
+  {
+   "ident": "Samangjeoncheongguanham",
+   "term": "<<사망전청구안함>>"
+  },
+  {
+   "ident": "Samangchujeong",
+   "term": "<<사망추정>>"
+  },
+  {
+   "ident": "Samangchujeongboheomgeupyeojigeup",
+   "term": "<<사망추정보험급여지급>>"
+  },
+  {
+   "ident": "Samangpandangoryeosahang",
+   "term": "<<사망판단고려사항>>"
+  },
+  {
+   "ident": "Samangham",
+   "term": "<<사망함>>"
+  },
+  {
+   "ident": "Samujiphaengbiyong",
+   "term": "<<사무집행비용>>"
+  },
+  {
+   "ident": "Saeop",
+   "term": "<<사업>>"
+  },
+  {
+   "ident": "Saeopganju",
+   "term": "<<사업간주>>"
+  },
+  {
+   "ident": "Saeopbiyongilbu",
+   "term": "<<사업비용일부>>"
+  },
+  {
+   "ident": "Saeopsodeukttoneungitasodeuk",
+   "term": "<<사업소득또는기타소득>>"
+  },
+  {
+   "ident": "Saeopsuhaeng",
+   "term": "<<사업수행>>"
+  },
+  {
+   "ident": "Saeopyeongwi",
+   "term": "<<사업영위>>"
+  },
+  {
+   "ident": "Saeopwihanchaip",
+   "term": "<<사업위한차입>>"
+  },
+  {
+   "ident": "Saeopjang",
+   "term": "<<사업장>>"
+  },
+  {
+   "ident": "Saeopjangjeongbo",
+   "term": "<<사업장정보>>"
+  },
+  {
+   "ident": "Saeopju",
+   "term": "<<사업주>>"
+  },
+  {
+   "ident": "Saeopjudareum",
+   "term": "<<사업주다름>>"
+  },
+  {
+   "ident": "Saeopjudeung",
+   "term": "<<사업주등>>"
+  },
+  {
+   "ident": "Saeopjudeungjigeupsahang",
+   "term": "<<사업주등지급사항>>"
+  },
+  {
+   "ident": "Saeopjubaeujachinjok",
+   "term": "<<사업주배우자친족>>"
+  },
+  {
+   "ident": "Saeopjuhaengbangbulmyeongttoneunbudeukisayu",
+   "term": "<<사업주행방불명또는부득이사유>>"
+  },
+  {
+   "ident": "Sayong",
+   "term": "<<사용>>"
+  },
+  {
+   "ident": "Sayongja",
+   "term": "<<사용자>>"
+  },
+  {
+   "ident": "Sayongjadaepyo",
+   "term": "<<사용자대표>>"
+  },
+  {
+   "ident": "Sayu",
+   "term": "<<사유>>"
+  },
+  {
+   "ident": "Sayu1",
+   "term": "<<사유1>>"
+  },
+  {
+   "ident": "Sayu2",
+   "term": "<<사유2>>"
+  },
+  {
+   "ident": "Sayu3",
+   "term": "<<사유3>>"
+  },
+  {
+   "ident": "Sayu4",
+   "term": "<<사유4>>"
+  },
+  {
+   "ident": "Sayu5",
+   "term": "<<사유5>>"
+  },
+  {
+   "ident": "Sayu6",
+   "term": "<<사유6>>"
+  },
+  {
+   "ident": "Sayuhaedang",
+   "term": "<<사유해당>>"
+  },
+  {
+   "ident": "Sahangjeongham",
+   "term": "<<사항정함>>"
+  },
+  {
+   "ident": "Sahoebojangchaekimihaeng",
+   "term": "<<사회보장책임이행>>"
+  },
+  {
+   "ident": "Sahoechwiyakgyecheung",
+   "term": "<<사회취약계층>>"
+  },
+  {
+   "ident": "Saneopjaehaegeunrojanal",
+   "term": "<<산업재해근로자날>>"
+  },
+  {
+   "ident": "Saneopjaehaegeunrojachumojugan",
+   "term": "<<산업재해근로자추모주간>>"
+  },
+  {
+   "ident": "Saneopjaehaebosangboheommityebanggigeum",
+   "term": "<<산업재해보상보험및예방기금>>"
+  },
+  {
+   "ident": "Saneopjaehaebosangboheomsaeop",
+   "term": "<<산업재해보상보험사업>>"
+  },
+  {
+   "ident": "Saneopjaehaeyebangsaeopsuhaeng",
+   "term": "<<산업재해예방사업수행>>"
+  },
+  {
+   "ident": "Sanjaeboheomsaeopsihaeng",
+   "term": "<<산재보험사업시행>>"
+  },
+  {
+   "ident": "Sanjaeboheomyoyangdamdang",
+   "term": "<<산재보험요양담당>>"
+  },
+  {
+   "ident": "Sanjaeboheomuiryogigwan",
+   "term": "<<산재보험의료기관>>"
+  },
+  {
+   "ident": "Sanjaeboheomjeokyonggeunroja",
+   "term": "<<산재보험적용근로자>>"
+  },
+  {
+   "ident": "Sanjaeuiryogigwan",
+   "term": "<<산재의료기관>>"
+  },
+  {
+   "ident": "Sanjaeuiryogigwanjongsaja",
+   "term": "<<산재의료기관종사자>>"
+  },
+  {
+   "ident": "Sanjeong",
+   "term": "<<산정>>"
+  },
+  {
+   "ident": "Sanjeonggijun",
+   "term": "<<산정기준>>"
+  },
+  {
+   "ident": "Sambunuiilisang",
+   "term": "<<삼분의일이상>>"
+  },
+  {
+   "ident": "Samilinae",
+   "term": "<<삼일이내>>"
+  },
+  {
+   "ident": "Sanggeupjonghapbyeongwon",
+   "term": "<<상급종합병원>>"
+  },
+  {
+   "ident": "Sanggeupjonghapbyeongwonchiryohu",
+   "term": "<<상급종합병원치료후>>"
+  },
+  {
+   "ident": "Sangdang",
+   "term": "<<상당>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Sangbyeongbosangyeongeum",
+   "term": "<<상병보상연금>>"
+  },
+  {
+   "ident": "Sangbyeongbosangyeongeumsanjeong",
+   "term": "<<상병보상연금산정>>"
+  },
+  {
+   "ident": "Sangbyeongbosangyeongeumsugeup",
+   "term": "<<상병보상연금수급>>"
+  },
+  {
+   "ident": "Sangbyeongbosangyeongeumsugeupja",
+   "term": "<<상병보상연금수급자>>"
+  },
+  {
+   "ident": "Sangbyeongbosangyeongeumililjigeupaek",
+   "term": "<<상병보상연금일일지급액>>"
+  },
+  {
+   "ident": "Sangbyeongbosangyeongeumjungjeung",
+   "term": "<<상병보상연금중증>>"
+  },
+  {
+   "ident": "Sangbyeongbosangyeongeumjigeup",
+   "term": "<<상병보상연금지급>>"
+  },
+  {
+   "ident": "Sangin",
+   "term": "<<상인>>"
+  },
+  {
+   "ident": "Sangimisa",
+   "term": "<<상임이사>>"
+  },
+  {
+   "ident": "Sangimimwon",
+   "term": "<<상임임원>>"
+  },
+  {
+   "ident": "Sangtaeakhwa",
+   "term": "<<상태악화>>"
+  },
+  {
+   "ident": "Sanghaengwi",
+   "term": "<<상행위>>"
+  },
+  {
+   "ident": "Sanghwan",
+   "term": "<<상환>>"
+  },
+  {
+   "ident": "Sanghwan1",
+   "term": "<<상환/1>>"
+  },
+  {
+   "ident": "Saenggyegatiham",
+   "term": "<<생계같이함>>"
+  },
+  {
+   "ident": "Saengryak",
+   "term": "<<생략>>"
+  },
+  {
+   "ident": "Saengsamihwakin",
+   "term": "<<생사미확인>>"
+  },
+  {
+   "ident": "Saengjonhwakin",
+   "term": "<<생존확인>>"
+  },
+  {
+   "ident": "Saenghwalgeungeojiyoyang",
+   "term": "<<생활근거지요양>>"
+  },
+  {
+   "ident": "Seoryu",
+   "term": "<<서류>>"
+  },
+  {
+   "ident": "Seonbak",
+   "term": "<<선박>>"
+  },
+  {
+   "ident": "Seonui",
+   "term": "<<선의>>"
+  },
+  {
+   "ident": "Seonuisugeup",
+   "term": "<<선의수급>>"
+  },
+  {
+   "ident": "Seonim",
+   "term": "<<선임>>"
+  },
+  {
+   "ident": "Seolrip",
+   "term": "<<설립>>"
+  },
+  {
+   "ident": "Seolrip1",
+   "term": "<<설립/1>>"
+  },
+  {
+   "ident": "Seolchi",
+   "term": "<<설치>>"
+  },
+  {
+   "ident": "Sechulyesangyesang",
+   "term": "<<세출예산계상>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Sodeukhwakingonranjikjong",
+   "term": "<<소득확인곤란직종>>"
+  },
+  {
+   "ident": "Somyeol",
+   "term": "<<소멸>>"
+  },
+  {
+   "ident": "Somyeolsihyo",
+   "term": "<<소멸시효>>"
+  },
+  {
+   "ident": "Somyeonggihoebuyeo",
+   "term": "<<소명기회부여>>"
+  },
+  {
+   "ident": "Somyeonggihoebuyeo1",
+   "term": "<<소명기회부여/1>>"
+  },
+  {
+   "ident": "Sobijamulgabyeondongryul",
+   "term": "<<소비자물가변동률>>"
+  },
+  {
+   "ident": "Sosok",
+   "term": "<<소속>>"
+  },
+  {
+   "ident": "Sosokgigwan",
+   "term": "<<소속기관>>"
+  },
+  {
+   "ident": "Sosokgigwangyeongyu",
+   "term": "<<소속기관경유>>"
+  },
+  {
+   "ident": "Sosokgigwanjang",
+   "term": "<<소속기관장>>"
+  },
+  {
+   "ident": "Sosong",
+   "term": "<<소송>>"
+  },
+  {
+   "ident": "Soaekyegeum",
+   "term": "<<소액예금>>"
+  },
+  {
+   "ident": "Sojip",
+   "term": "<<소집>>"
+  },
+  {
+   "ident": "Sonsilgeum",
+   "term": "<<손실금>>"
+  },
+  {
+   "ident": "Sonhae",
+   "term": "<<손해>>"
+  },
+  {
+   "ident": "Sonhaebaesang",
+   "term": "<<손해배상>>"
+  },
+  {
+   "ident": "Sonhaebaesangsuryeong",
+   "term": "<<손해배상수령>>"
+  },
+  {
+   "ident": "Sonhaebaesangcheonggu",
+   "term": "<<손해배상청구>>"
+  },
+  {
+   "ident": "SonhaebaesangcheongguE",
+   "term": "<<손해배상청구(e)>>"
+  },
+  {
+   "ident": "Sonhaebaesangcheonggugaleum",
+   "term": "<<손해배상청구갈음>>"
+  },
+  {
+   "ident": "Sonhaebaesangcheonggugwon",
+   "term": "<<손해배상청구권>>"
+  },
+  {
+   "ident": "Sugeupgwongwanryeonsahang",
+   "term": "<<수급권관련사항>>"
+  },
+  {
+   "ident": "Sugeupgwonbyeondongsahang",
+   "term": "<<수급권변동사항>>"
+  },
+  {
+   "ident": "Sugeupgwonsomyeol",
+   "term": "<<수급권소멸>>"
+  },
+  {
+   "ident": "Sugeupgwonsunwi",
+   "term": "<<수급권순위>>"
+  },
+  {
+   "ident": "Sugeupgwoniiteotdeonsaram",
+   "term": "<<수급권이있었던사람>>"
+  },
+  {
+   "ident": "Sugeupgwonja",
+   "term": "<<수급권자>>"
+  },
+  {
+   "ident": "Sugeupgwonjagyeoljeong",
+   "term": "<<수급권자결정>>"
+  },
+  {
+   "ident": "Sugeupgwonjaseontaek",
+   "term": "<<수급권자선택>>"
+  },
+  {
+   "ident": "Sugeupgwonjayujoksamang",
+   "term": "<<수급권자유족사망>>"
+  },
+  {
+   "ident": "Sugeupin",
+   "term": "<<수급인>>"
+  },
+  {
+   "ident": "Sugeupjagyeoksangsil",
+   "term": "<<수급자격상실>>"
+  },
+  {
+   "ident": "Sugeupjagyeoksangsilsigeumaek",
+   "term": "<<수급자격상실시금액>>"
+  },
+  {
+   "ident": "Suryeonggeumaek",
+   "term": "<<수령금액>>"
+  },
+  {
+   "ident": "Susuryomyeonje",
+   "term": "<<수수료면제>>"
+  },
+  {
+   "ident": "Suiksujun",
+   "term": "<<수익수준>>"
+  },
+  {
+   "ident": "Suikja",
+   "term": "<<수익자>>"
+  },
+  {
+   "ident": "Suikjeunggwonmaeip",
+   "term": "<<수익증권매입>>"
+  },
+  {
+   "ident": "Suhaengganeung",
+   "term": "<<수행가능>>"
+  },
+  {
+   "ident": "Sunwi",
+   "term": "<<순위>>"
+  },
+  {
+   "ident": "Seuseurohoepisayu",
+   "term": "<<스스로회피사유>>"
+  },
+  {
+   "ident": "Seungin",
+   "term": "<<승인>>"
+  },
+  {
+   "ident": "Seungin1",
+   "term": "<<승인/1>>"
+  },
+  {
+   "ident": "Seunginbatda",
+   "term": "<<승인받다>>"
+  },
+  {
+   "ident": "Siseolsaeop",
+   "term": "<<시설사업>>"
+  },
+  {
+   "ident": "Sihyo",
+   "term": "<<시효>>"
+  },
+  {
+   "ident": "Sihyosomyeol",
+   "term": "<<시효소멸>>"
+  },
+  {
+   "ident": "Sihyojungdan",
+   "term": "<<시효중단>>"
+  },
+  {
+   "ident": "Singo",
+   "term": "<<신고>>"
+  },
+  {
+   "ident": "Singo1",
+   "term": "<<신고/1>>"
+  },
+  {
+   "ident": "Singonurak",
+   "term": "<<신고누락>>"
+  },
+  {
+   "ident": "Singonurak1",
+   "term": "<<신고누락/1>>"
+  },
+  {
+   "ident": "Singosahang",
+   "term": "<<신고사항>>"
+  },
+  {
+   "ident": "Sincheong",
+   "term": "<<신청>>"
+  },
+  {
+   "ident": "Sincheong2",
+   "term": "<<신청/2>>"
+  },
+  {
+   "ident": "Sincheongdaehaeng",
+   "term": "<<신청대행>>"
+  },
+  {
+   "ident": "Sincheongdaehaeng1",
+   "term": "<<신청대행/1>>"
+  },
+  {
+   "ident": "Sincheongsahang",
+   "term": "<<신청사항>>"
+  },
+  {
+   "ident": "Sincheongiteum",
+   "term": "<<신청있음>>"
+  },
+  {
+   "ident": "Sincheongjeolchabangbeop",
+   "term": "<<신청절차방법>>"
+  },
+  {
+   "ident": "Silbumo",
+   "term": "<<실부모>>"
+  },
+  {
+   "ident": "Silseupjaehae",
+   "term": "<<실습재해>>"
+  },
+  {
+   "ident": "Simrijaegyeol",
+   "term": "<<심리재결>>"
+  },
+  {
+   "ident": "Simsa",
+   "term": "<<심사>>"
+  },
+  {
+   "ident": "Simsawiwonhoe",
+   "term": "<<심사위원회>>"
+  },
+  {
+   "ident": "Simsajaesimsacheonggu",
+   "term": "<<심사재심사청구>>"
+  },
+  {
+   "ident": "Simsacheonggu",
+   "term": "<<심사청구>>"
+  },
+  {
+   "ident": "Simsacheonggugyeoljeong",
+   "term": "<<심사청구결정>>"
+  },
+  {
+   "ident": "Simsacheonggugyeoljeong1",
+   "term": "<<심사청구결정/1>>"
+  },
+  {
+   "ident": "Simsacheonggusaengryak",
+   "term": "<<심사청구생략>>"
+  },
+  {
+   "ident": "Simsacheonggusaengryak1",
+   "term": "<<심사청구생략/1>>"
+  },
+  {
+   "ident": "Simsacheongguseo",
+   "term": "<<심사청구서>>"
+  },
+  {
+   "ident": "Simsacheongguja",
+   "term": "<<심사청구자>>"
+  },
+  {
+   "ident": "Simui",
+   "term": "<<심의>>"
+  },
+  {
+   "ident": "Simuisahang",
+   "term": "<<심의사항>>"
+  },
+  {
+   "ident": "Simuiuigyeolsahang",
+   "term": "<<심의의결사항>>"
+  },
+  {
+   "ident": "Simuijeolcha",
+   "term": "<<심의절차>>"
+  },
+  {
+   "ident": "Simuijeoejilbyeong",
+   "term": "<<심의제외질병>>"
+  },
+  {
+   "ident": "Akui",
+   "term": "<<악의>>"
+  },
+  {
+   "ident": "Akuisugeup",
+   "term": "<<악의수급>>"
+  },
+  {
+   "ident": "Algedoem",
+   "term": "<<알게됨>>"
+  },
+  {
+   "ident": "Algedoem2",
+   "term": "<<알게됨/2>>"
+  },
+  {
+   "ident": "Apryu",
+   "term": "<<압류>>"
+  },
+  {
+   "ident": "Yakgukgwonri",
+   "term": "<<약국권리>>"
+  },
+  {
+   "ident": "Yakgukdeungrok",
+   "term": "<<약국등록>>"
+  },
+  {
+   "ident": "Yakjebi",
+   "term": "<<약제비>>"
+  },
+  {
+   "ident": "Yakjebicheonggu",
+   "term": "<<약제비청구>>"
+  },
+  {
+   "ident": "Yakjebicheonggu1",
+   "term": "<<약제비청구/1>>"
+  },
+  {
+   "ident": "Yakjejigeup",
+   "term": "<<약제지급>>"
+  },
+  {
+   "ident": "Yangdo",
+   "term": "<<양도>>"
+  },
+  {
+   "ident": "Yangbeolgyujeongjeokyong",
+   "term": "<<양벌규정적용>>"
+  },
+  {
+   "ident": "Yangbumo",
+   "term": "<<양부모>>"
+  },
+  {
+   "ident": "Eop",
+   "term": "<<업>>"
+  },
+  {
+   "ident": "Eopmu",
+   "term": "<<업무>>"
+  },
+  {
+   "ident": "Eopmugwanryeon",
+   "term": "<<업무관련>>"
+  },
+  {
+   "ident": "Eopmusangbusang",
+   "term": "<<업무상부상>>"
+  },
+  {
+   "ident": "Eopmusangsagonochul",
+   "term": "<<업무상사고노출>>"
+  },
+  {
+   "ident": "Eopmusangsamang",
+   "term": "<<업무상사망>>"
+  },
+  {
+   "ident": "Eopmusangsayubusangjilbyeong",
+   "term": "<<업무상사유부상질병>>"
+  },
+  {
+   "ident": "Eopmusangjaehae",
+   "term": "<<업무상재해>>"
+  },
+  {
+   "ident": "Eopmusangjaehae1",
+   "term": "<<업무상재해/1>>"
+  },
+  {
+   "ident": "Eopmusangjaehaegeunroja",
+   "term": "<<업무상재해근로자>>"
+  },
+  {
+   "ident": "Eopmusangjaehaebusangjilbyeong",
+   "term": "<<업무상재해부상질병>>"
+  },
+  {
+   "ident": "Eopmusangjaehaeyoyang",
+   "term": "<<업무상재해요양>>"
+  },
+  {
+   "ident": "Eopmusangjaehaeinjeonggijun",
+   "term": "<<업무상재해인정기준>>"
+  },
+  {
+   "ident": "Eopmusangjaehaepandan",
+   "term": "<<업무상재해판단>>"
+  },
+  {
+   "ident": "Eopmusangjinpye",
+   "term": "<<업무상진폐>>"
+  },
+  {
+   "ident": "Eopmusangjilbyeongjanghaegeupyeo",
+   "term": "<<업무상질병장해급여>>"
+  },
+  {
+   "ident": "Eopmusangjilbyeongchoechoyoyang",
+   "term": "<<업무상질병최초요양>>"
+  },
+  {
+   "ident": "Eopmusuhaeng",
+   "term": "<<업무수행>>"
+  },
+  {
+   "ident": "Eopmuilbu",
+   "term": "<<업무일부>>"
+  },
+  {
+   "ident": "Eopmuilbu1",
+   "term": "<<업무일부/1>>"
+  },
+  {
+   "ident": "Eopmujaehae",
+   "term": "<<업무재해>>"
+  },
+  {
+   "ident": "Eopmujaehaeyoyangjung",
+   "term": "<<업무재해요양중>>"
+  },
+  {
+   "ident": "Eopmujaehaepandanpilyo",
+   "term": "<<업무재해판단필요>>"
+  },
+  {
+   "ident": "Yeongugaebalgwajechamyeo",
+   "term": "<<연구개발과제참여>>"
+  },
+  {
+   "ident": "Yeonguhwaldongjongsaja",
+   "term": "<<연구활동종사자>>"
+  },
+  {
+   "ident": "Yeongeum",
+   "term": "<<연금>>"
+  },
+  {
+   "ident": "Yeongeumdongaek",
+   "term": "<<연금동액>>"
+  },
+  {
+   "ident": "Yeongeumsugeupgwon",
+   "term": "<<연금수급권>>"
+  },
+  {
+   "ident": "Yeongeumsugeupgwonja",
+   "term": "<<연금수급권자>>"
+  },
+  {
+   "ident": "Yeongeumaek",
+   "term": "<<연금액>>"
+  },
+  {
+   "ident": "Yeongeumaekgamaek",
+   "term": "<<연금액감액>>"
+  },
+  {
+   "ident": "Yeongeumijeon",
+   "term": "<<연금이전>>"
+  },
+  {
+   "ident": "Yeongeumjigeupsijak",
+   "term": "<<연금지급시작>>"
+  },
+  {
+   "ident": "Yeongeumjigeupsijak1",
+   "term": "<<연금지급시작/1>>"
+  },
+  {
+   "ident": "Yeongeumjigeupjeongji",
+   "term": "<<연금지급정지>>"
+  },
+  {
+   "ident": "Yeongeumjigeupjongryo",
+   "term": "<<연금지급종료>>"
+  },
+  {
+   "ident": "Yeondaechaekimja",
+   "term": "<<연대책임자>>"
+  },
+  {
+   "ident": "Yeondaechaekimjamyeongdan",
+   "term": "<<연대책임자명단>>"
+  },
+  {
+   "ident": "Yeonimganeung",
+   "term": "<<연임가능>>"
+  },
+  {
+   "ident": "Yeongrieopmu",
+   "term": "<<영리업무>>"
+  },
+  {
+   "ident": "Yebanggeongangsaeop",
+   "term": "<<예방건강사업>>"
+  },
+  {
+   "ident": "Yebanggwanrisahang",
+   "term": "<<예방관리사항>>"
+  },
+  {
+   "ident": "Yebangjochi",
+   "term": "<<예방조치>>"
+  },
+  {
+   "ident": "Yesangyeolsan",
+   "term": "<<예산결산>>"
+  },
+  {
+   "ident": "Yesanbaekbunyul",
+   "term": "<<예산백분율>>"
+  },
+  {
+   "ident": "Yesanbeomwi",
+   "term": "<<예산범위>>"
+  },
+  {
+   "ident": "Yesanbeomwijiwon",
+   "term": "<<예산범위지원>>"
+  },
+  {
+   "ident": "Yeipgeumjeonsintak",
+   "term": "<<예입금전신탁>>"
+  },
+  {
+   "ident": "Onrainpeulraetpomyocheong",
+   "term": "<<온라인플랫폼요청>>"
+  },
+  {
+   "ident": "Oegukgeoju",
+   "term": "<<외국거주>>"
+  },
+  {
+   "ident": "Oegukgeojubigukmin",
+   "term": "<<외국거주비국민>>"
+  },
+  {
+   "ident": "Oegukgeojuyujok",
+   "term": "<<외국거주유족>>"
+  },
+  {
+   "ident": "Oegukin",
+   "term": "<<외국인>>"
+  },
+  {
+   "ident": "Oegukinsugeupgwonja",
+   "term": "<<외국인수급권자>>"
+  },
+  {
+   "ident": "Yogu",
+   "term": "<<요구>>"
+  },
+  {
+   "ident": "Yogu1",
+   "term": "<<요구/1>>"
+  },
+  {
+   "ident": "Yoyang",
+   "term": "<<요양>>"
+  },
+  {
+   "ident": "Yoyang1",
+   "term": "<<요양/1>>"
+  },
+  {
+   "ident": "Yoyanggaleum",
+   "term": "<<요양갈음>>"
+  },
+  {
+   "ident": "Yoyanggeupyeo",
+   "term": "<<요양급여>>"
+  },
+  {
+   "ident": "Yoyanggeupyeodaesang",
+   "term": "<<요양급여대상>>"
+  },
+  {
+   "ident": "Yoyanggeupyeodeungjigeup",
+   "term": "<<요양급여등지급>>"
+  },
+  {
+   "ident": "Yoyanggeupyeodeungcheonggu",
+   "term": "<<요양급여등청구>>"
+  },
+  {
+   "ident": "Yoyanggeupyeobatda",
+   "term": "<<요양급여받다>>"
+  },
+  {
+   "ident": "Yoyanggeupyeobateum",
+   "term": "<<요양급여받음>>"
+  },
+  {
+   "ident": "Yoyanggeupyeobeomwi",
+   "term": "<<요양급여범위>>"
+  },
+  {
+   "ident": "Yoyanggeupyeosugeup",
+   "term": "<<요양급여수급>>"
+  },
+  {
+   "ident": "Yoyanggeupyeosincheong",
+   "term": "<<요양급여신청>>"
+  },
+  {
+   "ident": "Yoyanggeupyeosincheong1",
+   "term": "<<요양급여신청/1>>"
+  },
+  {
+   "ident": "Yoyanggeupyeouiroe",
+   "term": "<<요양급여의뢰>>"
+  },
+  {
+   "ident": "Yoyanggeupyeojigeupgyeoljeong",
+   "term": "<<요양급여지급결정>>"
+  },
+  {
+   "ident": "Yoyanggeupyeojigeupdaesang",
+   "term": "<<요양급여지급대상>>"
+  },
+  {
+   "ident": "Yoyanggeupyeojigeupyeobu",
+   "term": "<<요양급여지급여부>>"
+  },
+  {
+   "ident": "Yoyanggeupyeohaedangbubun",
+   "term": "<<요양급여해당부분>>"
+  },
+  {
+   "ident": "Yoyanggigan",
+   "term": "<<요양기간>>"
+  },
+  {
+   "ident": "Yoyanggigandansiganchwieop",
+   "term": "<<요양기간단시간취업>>"
+  },
+  {
+   "ident": "Yoyanggiganjung",
+   "term": "<<요양기간중>>"
+  },
+  {
+   "ident": "Yoyangdaesanginjeonggijun",
+   "term": "<<요양대상인정기준>>"
+  },
+  {
+   "ident": "Yoyangbi",
+   "term": "<<요양비>>"
+  },
+  {
+   "ident": "Yoyangbi1",
+   "term": "<<요양비/1>>"
+  },
+  {
+   "ident": "Yoyangsijakhu2nyeongyeonggwa",
+   "term": "<<요양시작후2년경과>>"
+  },
+  {
+   "ident": "Yoyangsincheong",
+   "term": "<<요양신청>>"
+  },
+  {
+   "ident": "Yoyangjonggyeol",
+   "term": "<<요양종결>>"
+  },
+  {
+   "ident": "Yoyangjung",
+   "term": "<<요양중>>"
+  },
+  {
+   "ident": "Yoyangjung1",
+   "term": "<<요양중/1>>"
+  },
+  {
+   "ident": "Yoyangjunggeunroja",
+   "term": "<<요양중근로자>>"
+  },
+  {
+   "ident": "Yoyangjungdan",
+   "term": "<<요양중단>>"
+  },
+  {
+   "ident": "Yoyangjisiwiban",
+   "term": "<<요양지시위반>>"
+  },
+  {
+   "ident": "Yoyangjilpyeongga",
+   "term": "<<요양질평가>>"
+  },
+  {
+   "ident": "Yoyangchwieopbulneung",
+   "term": "<<요양취업불능>>"
+  },
+  {
+   "ident": "Yocheong",
+   "term": "<<요청>>"
+  },
+  {
+   "ident": "Yocheong1",
+   "term": "<<요청/1>>"
+  },
+  {
+   "ident": "Yocheongbateum",
+   "term": "<<요청받음>>"
+  },
+  {
+   "ident": "Yocheongbateum1",
+   "term": "<<요청받음/1>>"
+  },
+  {
+   "ident": "Yocheongin",
+   "term": "<<요청인>>"
+  },
+  {
+   "ident": "Yongdosayong",
+   "term": "<<용도사용>>"
+  },
+  {
+   "ident": "Udae",
+   "term": "<<우대>>"
+  },
+  {
+   "ident": "Udae1",
+   "term": "<<우대/1>>"
+  },
+  {
+   "ident": "Unyeong",
+   "term": "<<운영>>"
+  },
+  {
+   "ident": "Wibanhaengwi",
+   "term": "<<위반행위>>"
+  },
+  {
+   "ident": "Wibanhaengwijongryujeongdo",
+   "term": "<<위반행위종류정도>>"
+  },
+  {
+   "ident": "Wiwonhoe",
+   "term": "<<위원회>>"
+  },
+  {
+   "ident": "Wiwonhoeseolchi",
+   "term": "<<위원회설치>>"
+  },
+  {
+   "ident": "Wiwonhoejojikgyujeong",
+   "term": "<<위원회조직규정>>"
+  },
+  {
+   "ident": "Wiim",
+   "term": "<<위임>>"
+  },
+  {
+   "ident": "Wiim2",
+   "term": "<<위임/2>>"
+  },
+  {
+   "ident": "Witak",
+   "term": "<<위탁>>"
+  },
+  {
+   "ident": "Witak1",
+   "term": "<<위탁/1>>"
+  },
+  {
+   "ident": "Witakdaesangeopmu",
+   "term": "<<위탁대상업무>>"
+  },
+  {
+   "ident": "Witaksaeop",
+   "term": "<<위탁사업>>"
+  },
+  {
+   "ident": "Yugajeunggwon",
+   "term": "<<유가증권>>"
+  },
+  {
+   "ident": "Yugajeunggwonmaeip",
+   "term": "<<유가증권매입>>"
+  },
+  {
+   "ident": "Yueon",
+   "term": "<<유언>>"
+  },
+  {
+   "ident": "Yueonjijeong",
+   "term": "<<유언지정>>"
+  },
+  {
+   "ident": "Yujok",
+   "term": "<<유족>>"
+  },
+  {
+   "ident": "Yujokgeupyeojangryebigyujeongjeokyong",
+   "term": "<<유족급여장례비규정적용>>"
+  },
+  {
+   "ident": "Yujokbosangyeongeum",
+   "term": "<<유족보상연금>>"
+  },
+  {
+   "ident": "Yujokbosangyeongeumsanghan",
+   "term": "<<유족보상연금상한>>"
+  },
+  {
+   "ident": "Yujokbosangyeongeumsugeupjagyeok",
+   "term": "<<유족보상연금수급자격>>"
+  },
+  {
+   "ident": "Yujokbosangyeongeumsugeupjagyeok2",
+   "term": "<<유족보상연금수급자격/2>>"
+  },
+  {
+   "ident": "Yujokbosangyeongeumjigeup",
+   "term": "<<유족보상연금지급>>"
+  },
+  {
+   "ident": "Yujokbosangilsigeum",
+   "term": "<<유족보상일시금>>"
+  },
+  {
+   "ident": "Yujoksunwi",
+   "term": "<<유족순위>>"
+  },
+  {
+   "ident": "Yujokteukbyeolgeupyeo",
+   "term": "<<유족특별급여>>"
+  },
+  {
+   "ident": "Yujokteukbyeolgeupyeojigeup",
+   "term": "<<유족특별급여지급>>"
+  },
+  {
+   "ident": "Yujeung",
+   "term": "<<유증>>"
+  },
+  {
+   "ident": "Yuhaeinjanochul",
+   "term": "<<유해인자노출>>"
+  },
+  {
+   "ident": "Eunggeupjaecheongguganeung",
+   "term": "<<응급재청구가능>>"
+  },
+  {
+   "ident": "Eunggeupjindanpilyo",
+   "term": "<<응급진단필요>>"
+  },
+  {
+   "ident": "Eunggeuphwanja",
+   "term": "<<응급환자>>"
+  },
+  {
+   "ident": "Uigyeonseosongbu",
+   "term": "<<의견서송부>>"
+  },
+  {
+   "ident": "Uigyeol",
+   "term": "<<의결>>"
+  },
+  {
+   "ident": "Uiryogigwan",
+   "term": "<<의료기관>>"
+  },
+  {
+   "ident": "Uiryogigwangwonri",
+   "term": "<<의료기관권리>>"
+  },
+  {
+   "ident": "Uiryogigwanseolchi",
+   "term": "<<의료기관설치>>"
+  },
+  {
+   "ident": "Uimu",
+   "term": "<<의무>>"
+  },
+  {
+   "ident": "Uimugoyong",
+   "term": "<<의무고용>>"
+  },
+  {
+   "ident": "Uijang",
+   "term": "<<의장>>"
+  },
+  {
+   "ident": "Uihakjeoksogyeon",
+   "term": "<<의학적소견>>"
+  },
+  {
+   "ident": "Uihakjeoksogyeon1",
+   "term": "<<의학적소견/1>>"
+  },
+  {
+   "ident": "Inae90il",
+   "term": "<<이내90일>>"
+  },
+  {
+   "ident": "Ibeopboheomgeupyeo",
+   "term": "<<이법보험급여>>"
+  },
+  {
+   "ident": "Isa",
+   "term": "<<이사>>"
+  },
+  {
+   "ident": "Isa1",
+   "term": "<<이사/1>>"
+  },
+  {
+   "ident": "Isajang",
+   "term": "<<이사장>>"
+  },
+  {
+   "ident": "Isajangimgi",
+   "term": "<<이사장임기>>"
+  },
+  {
+   "ident": "Isahoe",
+   "term": "<<이사회>>"
+  },
+  {
+   "ident": "Isahoe1",
+   "term": "<<이사회/1>>"
+  },
+  {
+   "ident": "Iyuro",
+   "term": "<<이유로>>"
+  },
+  {
+   "ident": "Iipchungdang",
+   "term": "<<이입충당>>"
+  },
+  {
+   "ident": "Ija",
+   "term": "<<이자>>"
+  },
+  {
+   "ident": "Ija1",
+   "term": "<<이자/1>>"
+  },
+  {
+   "ident": "Ijagongje",
+   "term": "<<이자공제>>"
+  },
+  {
+   "ident": "Ihaeng",
+   "term": "<<이행>>"
+  },
+  {
+   "ident": "Inryeoksiseolgijunchungjok",
+   "term": "<<인력시설기준충족>>"
+  },
+  {
+   "ident": "Inryeoksiseolbujeokhap",
+   "term": "<<인력시설부적합>>"
+  },
+  {
+   "ident": "Injeongyeobusimui",
+   "term": "<<인정여부심의>>"
+  },
+  {
+   "ident": "Inji",
+   "term": "<<인지>>"
+  },
+  {
+   "ident": "Ilbanhoegyebudam",
+   "term": "<<일반회계부담>>"
+  },
+  {
+   "ident": "Ilsigeumjeongsan",
+   "term": "<<일시금정산>>"
+  },
+  {
+   "ident": "Ilsigeumjeongsan1",
+   "term": "<<일시금정산/1>>"
+  },
+  {
+   "ident": "Ilsijungjigiganjeolcha",
+   "term": "<<일시중지기간절차>>"
+  },
+  {
+   "ident": "Ilsijungjidaesangjongryu",
+   "term": "<<일시중지대상종류>>"
+  },
+  {
+   "ident": "Ilsijigeup",
+   "term": "<<일시지급>>"
+  },
+  {
+   "ident": "Ilsijigeupgeumaek",
+   "term": "<<일시지급금액>>"
+  },
+  {
+   "ident": "Ilsijigeupdaesang",
+   "term": "<<일시지급대상>>"
+  },
+  {
+   "ident": "Ilsijigeupsincheong",
+   "term": "<<일시지급신청>>"
+  },
+  {
+   "ident": "Ilsijigeupjeolcha",
+   "term": "<<일시지급절차>>"
+  },
+  {
+   "ident": "Ilsichaip",
+   "term": "<<일시차입>>"
+  },
+  {
+   "ident": "Ilsichaip1",
+   "term": "<<일시차입/1>>"
+  },
+  {
+   "ident": "Ilsichaipgeum",
+   "term": "<<일시차입금>>"
+  },
+  {
+   "ident": "Ilaek",
+   "term": "<<일액>>"
+  },
+  {
+   "ident": "Ilyonggeunrojajeoe",
+   "term": "<<일용근로자제외>>"
+  },
+  {
+   "ident": "Ililjigeupaek",
+   "term": "<<일일지급액>>"
+  },
+  {
+   "ident": "Ililjigeupaekmidal",
+   "term": "<<일일지급액미달>>"
+  },
+  {
+   "ident": "Imgeumaek",
+   "term": "<<임금액>>"
+  },
+  {
+   "ident": "Imgeumaekgosi",
+   "term": "<<임금액고시>>"
+  },
+  {
+   "ident": "Immyeon",
+   "term": "<<임면>>"
+  },
+  {
+   "ident": "Immyeong",
+   "term": "<<임명>>"
+  },
+  {
+   "ident": "Immyeonggwonjajecheonggwonja",
+   "term": "<<임명권자제청권자>>"
+  },
+  {
+   "ident": "Imsinjung",
+   "term": "<<임신중>>"
+  },
+  {
+   "ident": "Imwon",
+   "term": "<<임원>>"
+  },
+  {
+   "ident": "Imwonimgi",
+   "term": "<<임원임기>>"
+  },
+  {
+   "ident": "Imjikwon",
+   "term": "<<임직원>>"
+  },
+  {
+   "ident": "Ipgeum",
+   "term": "<<입금>>"
+  },
+  {
+   "ident": "Ipgeum1",
+   "term": "<<입금/1>>"
+  },
+  {
+   "ident": "Ipgeumdoeneungeotmanheoyong",
+   "term": "<<입금되는것만허용>>"
+  },
+  {
+   "ident": "Ingyeogeum",
+   "term": "<<잉여금>>"
+  },
+  {
+   "ident": "Jagyeoksangsil",
+   "term": "<<자격상실>>"
+  },
+  {
+   "ident": "Jagyeoksangsilsayu",
+   "term": "<<자격상실사유>>"
+  },
+  {
+   "ident": "Jageum",
+   "term": "<<자금>>"
+  },
+  {
+   "ident": "Janyeo",
+   "term": "<<자녀>>"
+  },
+  {
+   "ident": "Janyeosamang",
+   "term": "<<자녀사망>>"
+  },
+  {
+   "ident": "Jaryo",
+   "term": "<<자료>>"
+  },
+  {
+   "ident": "Jaryoyocheong",
+   "term": "<<자료요청>>"
+  },
+  {
+   "ident": "Jaryoyocheongdaesang",
+   "term": "<<자료요청대상>>"
+  },
+  {
+   "ident": "Jaryojegong",
+   "term": "<<자료제공>>"
+  },
+  {
+   "ident": "Jaryojegong1",
+   "term": "<<자료제공/1>>"
+  },
+  {
+   "ident": "Jaryojegongyocheong",
+   "term": "<<자료제공요청>>"
+  },
+  {
+   "ident": "Jaryojegongyocheong1",
+   "term": "<<자료제공요청/1>>"
+  },
+  {
+   "ident": "Jaryojechul",
+   "term": "<<자료제출>>"
+  },
+  {
+   "ident": "Jaryojechulyogu",
+   "term": "<<자료제출요구>>"
+  },
+  {
+   "ident": "Jaryojechulyogubateunsangdaebang",
+   "term": "<<자료제출요구받은상대방>>"
+  },
+  {
+   "ident": "Jasanhoegye",
+   "term": "<<자산회계>>"
+  },
+  {
+   "ident": "Jahae",
+   "term": "<<자해>>"
+  },
+  {
+   "ident": "Jahwalgeupyeo",
+   "term": "<<자활급여>>"
+  },
+  {
+   "ident": "Jahwalgeupyeosugeupja",
+   "term": "<<자활급여수급자>>"
+  },
+  {
+   "ident": "Jangraegeupyeojaewon",
+   "term": "<<장래급여재원>>"
+  },
+  {
+   "ident": "Jangso",
+   "term": "<<장소>>"
+  },
+  {
+   "ident": "Jangaeinyogeon",
+   "term": "<<장애인요건>>"
+  },
+  {
+   "ident": "Janghaegeupyeo",
+   "term": "<<장해급여>>"
+  },
+  {
+   "ident": "Janghaegeupyeobateum",
+   "term": "<<장해급여받음>>"
+  },
+  {
+   "ident": "Janghaegeupyeoja",
+   "term": "<<장해급여자>>"
+  },
+  {
+   "ident": "JanghaegeupyeocheongguE",
+   "term": "<<장해급여청구(e)>>"
+  },
+  {
+   "ident": "Janghaedeunggeup",
+   "term": "<<장해등급>>"
+  },
+  {
+   "ident": "JanghaedeunggeupX",
+   "term": "<<장해등급(x)>>"
+  },
+  {
+   "ident": "Janghaedeunggeup1",
+   "term": "<<장해등급/1>>"
+  },
+  {
+   "ident": "Janghaedeunggeupgijun",
+   "term": "<<장해등급기준>>"
+  },
+  {
+   "ident": "Janghaedeunggeupdeung",
+   "term": "<<장해등급등>>"
+  },
+  {
+   "ident": "Janghaedeunggeupbyeongyeong",
+   "term": "<<장해등급변경>>"
+  },
+  {
+   "ident": "Janghaedeunggeupbyeongyeong1",
+   "term": "<<장해등급변경/1>>"
+  },
+  {
+   "ident": "Janghaedeunggeupilsuchagam",
+   "term": "<<장해등급일수차감>>"
+  },
+  {
+   "ident": "Janghaedeunggeuppanjeong",
+   "term": "<<장해등급판정>>"
+  },
+  {
+   "ident": "Janghaebosangyeongeum",
+   "term": "<<장해보상연금>>"
+  },
+  {
+   "ident": "Janghaebosangyeongeum1ilaek",
+   "term": "<<장해보상연금1일액>>"
+  },
+  {
+   "ident": "Janghaebosangyeongeumnomujegongjajaeyoyang",
+   "term": "<<장해보상연금노무제공자재요양>>"
+  },
+  {
+   "ident": "Janghaebosangyeongeumdanseosugeup",
+   "term": "<<장해보상연금단서수급>>"
+  },
+  {
+   "ident": "Janghaebosangyeongeumsanjeongpyeonggyunbosu",
+   "term": "<<장해보상연금산정평균보수>>"
+  },
+  {
+   "ident": "Janghaebosangyeongeumsugeup",
+   "term": "<<장해보상연금수급>>"
+  },
+  {
+   "ident": "Janghaebosangyeongeumsugeupgwonja",
+   "term": "<<장해보상연금수급권자>>"
+  },
+  {
+   "ident": "Janghaebosangyeongeumsugeupgwonjadeung",
+   "term": "<<장해보상연금수급권자등>>"
+  },
+  {
+   "ident": "Janghaebosangyeongeumsugeupja",
+   "term": "<<장해보상연금수급자>>"
+  },
+  {
+   "ident": "Janghaebosangilsigeum",
+   "term": "<<장해보상일시금>>"
+  },
+  {
+   "ident": "Janghaebosangjinpyebosangyeongeumsugeup",
+   "term": "<<장해보상진폐보상연금수급>>"
+  },
+  {
+   "ident": "Janghaesangtae",
+   "term": "<<장해상태>>"
+  },
+  {
+   "ident": "Janghaesangtaehojeonakhwa",
+   "term": "<<장해상태호전악화>>"
+  },
+  {
+   "ident": "Janghaeyeongeumsugeupgwonja",
+   "term": "<<장해연금수급권자>>"
+  },
+  {
+   "ident": "Janghaeiteum",
+   "term": "<<장해있음>>"
+  },
+  {
+   "ident": "Janghaeteukbyeolgeupyeo",
+   "term": "<<장해특별급여>>"
+  },
+  {
+   "ident": "JanghaeteukbyeolgeupyeoE",
+   "term": "<<장해특별급여(e)>>"
+  },
+  {
+   "ident": "JanghaeteukbyeolgeupyeoaekC",
+   "term": "<<장해특별급여액(c)>>"
+  },
+  {
+   "ident": "Janghaeteukbyeolgeupyeojigeup",
+   "term": "<<장해특별급여지급>>"
+  },
+  {
+   "ident": "JanghaeteukbyeolgeupyeojigeupXI",
+   "term": "<<장해특별급여지급(x,i)>>"
+  },
+  {
+   "ident": "Janghaeteukbyeolgeupyeojigeupdaesang",
+   "term": "<<장해특별급여지급대상>>"
+  },
+  {
+   "ident": "JanghaeteukbyeolgeupyeojigeupdaesangXI",
+   "term": "<<장해특별급여지급대상(x,i)>>"
+  },
+  {
+   "ident": "Janghaeteukbyeolgeupyeohapui",
+   "term": "<<장해특별급여합의>>"
+  },
+  {
+   "ident": "JanghaeteukbyeolgeupyeohapuiAX",
+   "term": "<<장해특별급여합의(a,x)>>"
+  },
+  {
+   "ident": "Jaegyeol",
+   "term": "<<재결>>"
+  },
+  {
+   "ident": "Jaegyeolgisok",
+   "term": "<<재결기속>>"
+  },
+  {
+   "ident": "Jaebal",
+   "term": "<<재발>>"
+  },
+  {
+   "ident": "Jaesim",
+   "term": "<<재심>>"
+  },
+  {
+   "ident": "Jaesimsawiwonhoe",
+   "term": "<<재심사위원회>>"
+  },
+  {
+   "ident": "Jaesimsawiwonhoegeochim",
+   "term": "<<재심사위원회거침>>"
+  },
+  {
+   "ident": "Jaesimsawiwonhoegeochim1",
+   "term": "<<재심사위원회거침/1>>"
+  },
+  {
+   "ident": "Jaesimsawiwonhoewiwon",
+   "term": "<<재심사위원회위원>>"
+  },
+  {
+   "ident": "Jaesimsacheonggu",
+   "term": "<<재심사청구>>"
+  },
+  {
+   "ident": "Jaesimsacheonggugyeoljeongbulbokja",
+   "term": "<<재심사청구결정불복자>>"
+  },
+  {
+   "ident": "Jaesimsacheongguja",
+   "term": "<<재심사청구자>>"
+  },
+  {
+   "ident": "Jaeyoyang",
+   "term": "<<재요양>>"
+  },
+  {
+   "ident": "Jaeyoyanggiganjunghyueopsanjeong",
+   "term": "<<재요양기간중휴업산정>>"
+  },
+  {
+   "ident": "Jaeyoyangnomujegongja",
+   "term": "<<재요양노무제공자>>"
+  },
+  {
+   "ident": "Jaeyoyangdangsiimgeumgijunpyeonggyunimgeum70",
+   "term": "<<재요양당시임금기준평균임금70>>"
+  },
+  {
+   "ident": "Jaeyoyangbatda",
+   "term": "<<재요양받다>>"
+  },
+  {
+   "ident": "Jaeyoyangbateum",
+   "term": "<<재요양받음>>"
+  },
+  {
+   "ident": "Jaeyoyangsugeupja",
+   "term": "<<재요양수급자>>"
+  },
+  {
+   "ident": "Jaeyoyangsuryeong",
+   "term": "<<재요양수령>>"
+  },
+  {
+   "ident": "Jaeyoyangsijakhu2nyeongyeonggwa",
+   "term": "<<재요양시작후2년경과>>"
+  },
+  {
+   "ident": "Jaeyoyangsijakhu2nyeongyeonggwa1",
+   "term": "<<재요양시작후2년경과/1>>"
+  },
+  {
+   "ident": "Jaeyoyangyogeonjeolcha",
+   "term": "<<재요양요건절차>>"
+  },
+  {
+   "ident": "Jaeyoyanguryeo",
+   "term": "<<재요양우려>>"
+  },
+  {
+   "ident": "Jaeyoyanguryeo1",
+   "term": "<<재요양우려/1>>"
+  },
+  {
+   "ident": "Jaeyoyangimgeumbujonjae",
+   "term": "<<재요양임금부존재>>"
+  },
+  {
+   "ident": "Jaeyoyanghujanghaegeupyeosanjeongjigeupbangbeop",
+   "term": "<<재요양후장해급여산정지급방법>>"
+  },
+  {
+   "ident": "Jaewon",
+   "term": "<<재원>>"
+  },
+  {
+   "ident": "Jaewonhwakbo",
+   "term": "<<재원확보>>"
+  },
+  {
+   "ident": "Jaejeokisa",
+   "term": "<<재적이사>>"
+  },
+  {
+   "ident": "Jaejeongjageumyetak",
+   "term": "<<재정자금예탁>>"
+  },
+  {
+   "ident": "Jaejijeonggeumjigigan",
+   "term": "<<재지정금지기간>>"
+  },
+  {
+   "ident": "Jaejijeonggigannae",
+   "term": "<<재지정기간내>>"
+  },
+  {
+   "ident": "Jaejikgeunroja",
+   "term": "<<재직근로자>>"
+  },
+  {
+   "ident": "Jaepan",
+   "term": "<<재판>>"
+  },
+  {
+   "ident": "Jaepansangcheonggu",
+   "term": "<<재판상청구>>"
+  },
+  {
+   "ident": "Jaepansanghaengwi",
+   "term": "<<재판상행위>>"
+  },
+  {
+   "ident": "Jaepanoehaengwi",
+   "term": "<<재판외행위>>"
+  },
+  {
+   "ident": "Jaepanjeongganeung",
+   "term": "<<재판정가능>>"
+  },
+  {
+   "ident": "Jaepanjeonggyeolgwa",
+   "term": "<<재판정결과>>"
+  },
+  {
+   "ident": "Jaepanjeongjeon",
+   "term": "<<재판정전>>"
+  },
+  {
+   "ident": "Jaehae",
+   "term": "<<재해>>"
+  },
+  {
+   "ident": "Jaehaebalsaeng",
+   "term": "<<재해발생>>"
+  },
+  {
+   "ident": "Jaehaebalsaenggyeongwi",
+   "term": "<<재해발생경위>>"
+  },
+  {
+   "ident": "Jaehaesayubalsaengdangsisaeop",
+   "term": "<<재해사유발생당시사업>>"
+  },
+  {
+   "ident": "Jaehaewoninsinjilbyeongyoyangpilyo",
+   "term": "<<재해원인신질병요양필요>>"
+  },
+  {
+   "ident": "Jaehaeinjeonggijunjeokyong",
+   "term": "<<재해인정기준적용>>"
+  },
+  {
+   "ident": "Jaehaeinjeongbeomwi",
+   "term": "<<재해인정범위>>"
+  },
+  {
+   "ident": "Jaehon",
+   "term": "<<재혼>>"
+  },
+  {
+   "ident": "Jaehwalundong",
+   "term": "<<재활운동>>"
+  },
+  {
+   "ident": "Jaehwalundongbi",
+   "term": "<<재활운동비>>"
+  },
+  {
+   "ident": "Jeokgeukchiryopilyo",
+   "term": "<<적극치료필요>>"
+  },
+  {
+   "ident": "Jeokrip",
+   "term": "<<적립>>"
+  },
+  {
+   "ident": "Jeokrip1",
+   "term": "<<적립/1>>"
+  },
+  {
+   "ident": "Jeokripgeum",
+   "term": "<<적립금>>"
+  },
+  {
+   "ident": "Jeokripgeumboyuaek",
+   "term": "<<적립금보유액>>"
+  },
+  {
+   "ident": "Jeokseongeopmugoyong",
+   "term": "<<적성업무고용>>"
+  },
+  {
+   "ident": "Jeokyong",
+   "term": "<<적용>>"
+  },
+  {
+   "ident": "Jeokyongdaesang",
+   "term": "<<적용대상>>"
+  },
+  {
+   "ident": "Jeokyongbaeje",
+   "term": "<<적용배제>>"
+  },
+  {
+   "ident": "Jeokyongjeoegigan",
+   "term": "<<적용제외기간>>"
+  },
+  {
+   "ident": "Jeokyongjeoesaeop",
+   "term": "<<적용제외사업>>"
+  },
+  {
+   "ident": "Jeonmungajamun",
+   "term": "<<전문가자문>>"
+  },
+  {
+   "ident": "Jeonmunwiwonhoe",
+   "term": "<<전문위원회>>"
+  },
+  {
+   "ident": "Jeonsanjeongbojaryo",
+   "term": "<<전산정보자료>>"
+  },
+  {
+   "ident": "Jeonsinhaebudonguiseo",
+   "term": "<<전신해부동의서>>"
+  },
+  {
+   "ident": "Jeonsinhaebusilsi",
+   "term": "<<전신해부실시>>"
+  },
+  {
+   "ident": "Jeonsinhaebuuiroe",
+   "term": "<<전신해부의뢰>>"
+  },
+  {
+   "ident": "Jeonsinhaebuheoyong",
+   "term": "<<전신해부허용>>"
+  },
+  {
+   "ident": "Jeonggwan",
+   "term": "<<정관>>"
+  },
+  {
+   "ident": "Jeonggwangijaesahang",
+   "term": "<<정관기재사항>>"
+  },
+  {
+   "ident": "Jeonggwanbyeongyeong",
+   "term": "<<정관변경>>"
+  },
+  {
+   "ident": "Jeonggwanbyeongyeonginga",
+   "term": "<<정관변경인가>>"
+  },
+  {
+   "ident": "Jeonggwaneurojeongham",
+   "term": "<<정관으로정함>>"
+  },
+  {
+   "ident": "Jeonggwaninga",
+   "term": "<<정관인가>>"
+  },
+  {
+   "ident": "Jeonggwanjeongham",
+   "term": "<<정관정함>>"
+  },
+  {
+   "ident": "Jeongdang",
+   "term": "<<정당>>"
+  },
+  {
+   "ident": "Jeongbu",
+   "term": "<<정부>>"
+  },
+  {
+   "ident": "Jeongbuhoegyeyeondo",
+   "term": "<<정부회계연도>>"
+  },
+  {
+   "ident": "Jeongsanjigeupganeung",
+   "term": "<<정산지급가능>>"
+  },
+  {
+   "ident": "Jeongjeongsingo",
+   "term": "<<정정신고>>"
+  },
+  {
+   "ident": "Jeongjeongcheonggu",
+   "term": "<<정정청구>>"
+  },
+  {
+   "ident": "Jeongham",
+   "term": "<<정함>>"
+  },
+  {
+   "ident": "Je1hangyogeon",
+   "term": "<<제1항요건>>"
+  },
+  {
+   "ident": "Je2jojeokyongjeoe",
+   "term": "<<제2조적용제외>>"
+  },
+  {
+   "ident": "Je3jahaengwi",
+   "term": "<<제3자행위>>"
+  },
+  {
+   "ident": "Je3hosayu",
+   "term": "<<제3호사유>>"
+  },
+  {
+   "ident": "Je4hosayu",
+   "term": "<<제4호사유>>"
+  },
+  {
+   "ident": "Je52josanjeonghyueopgeupyeo",
+   "term": "<<제52조산정휴업급여>>"
+  },
+  {
+   "ident": "Je54jojeokyong",
+   "term": "<<제54조적용>>"
+  },
+  {
+   "ident": "Je5ui2hosaeop",
+   "term": "<<제5의2호사업>>"
+  },
+  {
+   "ident": "Je67jojeokyong",
+   "term": "<<제67조적용>>"
+  },
+  {
+   "ident": "Je91joui4je2hanghudan",
+   "term": "<<제91조의4제2항후단>>"
+  },
+  {
+   "ident": "Je91joui6ettareunsuryeong",
+   "term": "<<제91조의6에따른수령>>"
+  },
+  {
+   "ident": "Jegong",
+   "term": "<<제공>>"
+  },
+  {
+   "ident": "Jegi",
+   "term": "<<제기>>"
+  },
+  {
+   "ident": "Jeoesayu",
+   "term": "<<제외사유>>"
+  },
+  {
+   "ident": "Jecheok",
+   "term": "<<제척>>"
+  },
+  {
+   "ident": "Jecheoksayu",
+   "term": "<<제척사유>>"
+  },
+  {
+   "ident": "Jechul",
+   "term": "<<제출>>"
+  },
+  {
+   "ident": "Jechul4",
+   "term": "<<제출/4>>"
+  },
+  {
+   "ident": "Jechulyogu",
+   "term": "<<제출요구>>"
+  },
+  {
+   "ident": "Jechulyogu1",
+   "term": "<<제출요구/1>>"
+  },
+  {
+   "ident": "Jogeon",
+   "term": "<<조건>>"
+  },
+  {
+   "ident": "Joryeok",
+   "term": "<<조력>>"
+  },
+  {
+   "ident": "Josa",
+   "term": "<<조사>>"
+  },
+  {
+   "ident": "Josa1",
+   "term": "<<조사/1>>"
+  },
+  {
+   "ident": "Josayeongusaeop",
+   "term": "<<조사연구사업>>"
+  },
+  {
+   "ident": "Josajeongboyuyong",
+   "term": "<<조사정보유용>>"
+  },
+  {
+   "ident": "Joseong",
+   "term": "<<조성>>"
+  },
+  {
+   "ident": "Joyak",
+   "term": "<<조약>>"
+  },
+  {
+   "ident": "Jochibateum",
+   "term": "<<조치받음>>"
+  },
+  {
+   "ident": "Jochichwiham",
+   "term": "<<조치취함>>"
+  },
+  {
+   "ident": "Jonggyeolyoyangdaesangeopmusangjilbyeong",
+   "term": "<<종결요양대상업무상질병>>"
+  },
+  {
+   "ident": "Jongryumitjehanbeomwi",
+   "term": "<<종류및제한범위>>"
+  },
+  {
+   "ident": "Jongsa",
+   "term": "<<종사>>"
+  },
+  {
+   "ident": "Jongeopwon",
+   "term": "<<종업원>>"
+  },
+  {
+   "ident": "Judoensamuso",
+   "term": "<<주된사무소>>"
+  },
+  {
+   "ident": "Judoensamusobunsamuso",
+   "term": "<<주된사무소분사무소>>"
+  },
+  {
+   "ident": "Judoensaeop",
+   "term": "<<주된사업>>"
+  },
+  {
+   "ident": "Juso",
+   "term": "<<주소>>"
+  },
+  {
+   "ident": "Junbigeum",
+   "term": "<<준비금>>"
+  },
+  {
+   "ident": "Junyong",
+   "term": "<<준용>>"
+  },
+  {
+   "ident": "Junyong1",
+   "term": "<<준용/1>>"
+  },
+  {
+   "ident": "Junyong105jo",
+   "term": "<<준용105조>>"
+  },
+  {
+   "ident": "Junyonggyujeong",
+   "term": "<<준용규정>>"
+  },
+  {
+   "ident": "Junyongdaesang",
+   "term": "<<준용대상>>"
+  },
+  {
+   "ident": "Junyongje6364jo",
+   "term": "<<준용제63·64조>>"
+  },
+  {
+   "ident": "Junyongjecheokgipihoepi",
+   "term": "<<준용제척기피회피>>"
+  },
+  {
+   "ident": "Jungdansayucheonggu",
+   "term": "<<중단사유청구>>"
+  },
+  {
+   "ident": "Jungsogieopsaeopju",
+   "term": "<<중소기업사업주>>"
+  },
+  {
+   "ident": "Jungjeungyoyangsangtae",
+   "term": "<<중증요양상태>>"
+  },
+  {
+   "ident": "Jungjeungyoyangsangtaedeunggeup",
+   "term": "<<중증요양상태등급>>"
+  },
+  {
+   "ident": "Jungjeungyoyangsangtaedeunggeupgijunchungjok",
+   "term": "<<중증요양상태등급기준충족>>"
+  },
+  {
+   "ident": "Jungjeungyoyangsangtaedeunggeupsangseung",
+   "term": "<<중증요양상태등급상승>>"
+  },
+  {
+   "ident": "Jungjeungyoyangsangtaedeunggeupjigeup",
+   "term": "<<중증요양상태등급지급>>"
+  },
+  {
+   "ident": "Jungjeungyoyangsangtaechungjok",
+   "term": "<<중증요양상태충족>>"
+  },
+  {
+   "ident": "Jungji",
+   "term": "<<중지>>"
+  },
+  {
+   "ident": "Jungjiganeung",
+   "term": "<<중지가능>>"
+  },
+  {
+   "ident": "Jungjisayu",
+   "term": "<<중지사유>>"
+  },
+  {
+   "ident": "Jeungmyeong",
+   "term": "<<증명>>"
+  },
+  {
+   "ident": "Jeungmyeongttoneunjaryojegong",
+   "term": "<<증명또는자료제공>>"
+  },
+  {
+   "ident": "Jeungmyeongyogu",
+   "term": "<<증명요구>>"
+  },
+  {
+   "ident": "Jeungsiksaeop",
+   "term": "<<증식사업>>"
+  },
+  {
+   "ident": "Jeungeonttoneungamjeong",
+   "term": "<<증언또는감정>>"
+  },
+  {
+   "ident": "Jigeup",
+   "term": "<<지급>>"
+  },
+  {
+   "ident": "Jigeup1",
+   "term": "<<지급/1>>"
+  },
+  {
+   "ident": "Jigeupganeung",
+   "term": "<<지급가능>>"
+  },
+  {
+   "ident": "Jigeupgyeoljeongil",
+   "term": "<<지급결정일>>"
+  },
+  {
+   "ident": "Jigeupgyeoljeongchwiso",
+   "term": "<<지급결정취소>>"
+  },
+  {
+   "ident": "Jigeupgigan",
+   "term": "<<지급기간>>"
+  },
+  {
+   "ident": "Jigeupgijunbangbeop",
+   "term": "<<지급기준방법>>"
+  },
+  {
+   "ident": "Jigeupgijunsanjeonggeumaek",
+   "term": "<<지급기준산정금액>>"
+  },
+  {
+   "ident": "Jigeupbateulgwonrisomyeol",
+   "term": "<<지급받을권리소멸>>"
+  },
+  {
+   "ident": "Jigeupbujigeupgyeoljeong",
+   "term": "<<지급부지급결정>>"
+  },
+  {
+   "ident": "Jigeupsayubalsaeng",
+   "term": "<<지급사유발생>>"
+  },
+  {
+   "ident": "Jigeupsayuhaedangyesang",
+   "term": "<<지급사유해당예상>>"
+  },
+  {
+   "ident": "Jigeupaekhahan",
+   "term": "<<지급액하한>>"
+  },
+  {
+   "ident": "Jigeupyogeon",
+   "term": "<<지급요건>>"
+  },
+  {
+   "ident": "Jigeupil",
+   "term": "<<지급일>>"
+  },
+  {
+   "ident": "Jigeupiljeonjigeup",
+   "term": "<<지급일전지급>>"
+  },
+  {
+   "ident": "Jigeupiljeonjigeup1",
+   "term": "<<지급일전지급/1>>"
+  },
+  {
+   "ident": "Jigeupjeolchabangbeopsahang",
+   "term": "<<지급절차방법사항>>"
+  },
+  {
+   "ident": "Jigeupjeolchasahang",
+   "term": "<<지급절차사항>>"
+  },
+  {
+   "ident": "Jigeupjeongji",
+   "term": "<<지급정지>>"
+  },
+  {
+   "ident": "Jigeupjeongjibangbeop",
+   "term": "<<지급정지방법>>"
+  },
+  {
+   "ident": "Jigeupjeongjisayu",
+   "term": "<<지급정지사유>>"
+  },
+  {
+   "ident": "Jigeupjeoe",
+   "term": "<<지급제외>>"
+  },
+  {
+   "ident": "Jigeupjehan",
+   "term": "<<지급제한>>"
+  },
+  {
+   "ident": "Jigeupjehangyeoljeong",
+   "term": "<<지급제한결정>>"
+  },
+  {
+   "ident": "Jigeuphajianiham",
+   "term": "<<지급하지아니함>>"
+  },
+  {
+   "ident": "Jigeuphalgeumaek",
+   "term": "<<지급할금액>>"
+  },
+  {
+   "ident": "Jigeupham",
+   "term": "<<지급함>>"
+  },
+  {
+   "ident": "Jimyeong",
+   "term": "<<지명>>"
+  },
+  {
+   "ident": "Jibangjachidanche",
+   "term": "<<지방자치단체>>"
+  },
+  {
+   "ident": "Jiwon",
+   "term": "<<지원>>"
+  },
+  {
+   "ident": "Jijeong",
+   "term": "<<지정>>"
+  },
+  {
+   "ident": "Jijeong1",
+   "term": "<<지정/1>>"
+  },
+  {
+   "ident": "Jijeonggijunsahang",
+   "term": "<<지정기준사항>>"
+  },
+  {
+   "ident": "Jijeongbateum",
+   "term": "<<지정받음>>"
+  },
+  {
+   "ident": "Jijeongbeopin",
+   "term": "<<지정법인>>"
+  },
+  {
+   "ident": "Jijeongboheomhoesa",
+   "term": "<<지정보험회사>>"
+  },
+  {
+   "ident": "Jijeongjogeonwiban",
+   "term": "<<지정조건위반>>"
+  },
+  {
+   "ident": "Jijeongjigeup",
+   "term": "<<지정지급>>"
+  },
+  {
+   "ident": "Jijeongjigeup1",
+   "term": "<<지정지급/1>>"
+  },
+  {
+   "ident": "Jijeongchwiso",
+   "term": "<<지정취소>>"
+  },
+  {
+   "ident": "Jijeongchwiso1",
+   "term": "<<지정취소/1>>"
+  },
+  {
+   "ident": "Jijeongchwisodeungjochi",
+   "term": "<<지정취소등조치>>"
+  },
+  {
+   "ident": "Jichulchogwa",
+   "term": "<<지출초과>>"
+  },
+  {
+   "ident": "Jichulchogwa1",
+   "term": "<<지출초과/1>>"
+  },
+  {
+   "ident": "Jikgwon",
+   "term": "<<직권>>"
+  },
+  {
+   "ident": "Jikmu",
+   "term": "<<직무>>"
+  },
+  {
+   "ident": "Jikmubiyongjigeup",
+   "term": "<<직무비용지급>>"
+  },
+  {
+   "ident": "Jikeopneungryeokpyeonggajochi",
+   "term": "<<직업능력평가조치>>"
+  },
+  {
+   "ident": "Jikeopjaehwalgeupyeo",
+   "term": "<<직업재활급여>>"
+  },
+  {
+   "ident": "Jikeophunryeongigwangyeyak",
+   "term": "<<직업훈련기관계약>>"
+  },
+  {
+   "ident": "Jikeophunryeondaesangchwieopbulneung",
+   "term": "<<직업훈련대상취업불능>>"
+  },
+  {
+   "ident": "Jikeophunryeonbiyong",
+   "term": "<<직업훈련비용>>"
+  },
+  {
+   "ident": "Jikeophunryeonbiyonggeumaek",
+   "term": "<<직업훈련비용금액>>"
+  },
+  {
+   "ident": "Jikeophunryeonbiyongjigeup",
+   "term": "<<직업훈련비용지급>>"
+  },
+  {
+   "ident": "Jikeophunryeonsudang",
+   "term": "<<직업훈련수당>>"
+  },
+  {
+   "ident": "Jikeophunryeonsudangjigeup",
+   "term": "<<직업훈련수당지급>>"
+  },
+  {
+   "ident": "Jikeophunryeonsudangjigeupdeungsahang",
+   "term": "<<직업훈련수당지급등사항>>"
+  },
+  {
+   "ident": "Jikeophunryeonsudanghaedanggeumaek",
+   "term": "<<직업훈련수당해당금액>>"
+  },
+  {
+   "ident": "Jikeophunryeonsilsi",
+   "term": "<<직업훈련실시>>"
+  },
+  {
+   "ident": "Jikeophunryeonpilyo",
+   "term": "<<직업훈련필요>>"
+  },
+  {
+   "ident": "Jikwon",
+   "term": "<<직원>>"
+  },
+  {
+   "ident": "Jikjangbokgwigyehoekseo",
+   "term": "<<직장복귀계획서>>"
+  },
+  {
+   "ident": "Jikjangbokgwigyehoekseojakseongyogu",
+   "term": "<<직장복귀계획서작성요구>>"
+  },
+  {
+   "ident": "Jikjangbokgwigyehoekseojakseongyogu1",
+   "term": "<<직장복귀계획서작성요구/1>>"
+  },
+  {
+   "ident": "Jikjangbokgwijeon",
+   "term": "<<직장복귀전>>"
+  },
+  {
+   "ident": "Jikjangbokgwijiwon",
+   "term": "<<직장복귀지원>>"
+  },
+  {
+   "ident": "Jikjangbokgwijiwon1",
+   "term": "<<직장복귀지원/1>>"
+  },
+  {
+   "ident": "Jikjangbokgwijiwongeum",
+   "term": "<<직장복귀지원금>>"
+  },
+  {
+   "ident": "Jikjangbokgwijiwongeumdeung",
+   "term": "<<직장복귀지원금등>>"
+  },
+  {
+   "ident": "Jikjangbokgwijiwonuiryogigwan",
+   "term": "<<직장복귀지원의료기관>>"
+  },
+  {
+   "ident": "Jikjangbokgwijiwonuiryogigwaninryeoksiseolgijun",
+   "term": "<<직장복귀지원의료기관인력시설기준>>"
+  },
+  {
+   "ident": "Jikjangbokgwijiwonuiryogigwanjijeong",
+   "term": "<<직장복귀지원의료기관지정>>"
+  },
+  {
+   "ident": "Jikjangbokgwijiwonuiryogigwanjijeong1",
+   "term": "<<직장복귀지원의료기관지정/1>>"
+  },
+  {
+   "ident": "Jikjangbokgwijiwonuiryogigwanjijeongjeolcha",
+   "term": "<<직장복귀지원의료기관지정절차>>"
+  },
+  {
+   "ident": "Jikjangjeokeunghunryeon",
+   "term": "<<직장적응훈련>>"
+  },
+  {
+   "ident": "Jikjangjeokeunghunryeonbi",
+   "term": "<<직장적응훈련비>>"
+  },
+  {
+   "ident": "Jikjeopnomujegongbateum",
+   "term": "<<직접노무제공받음>>"
+  },
+  {
+   "ident": "Jindangyeolgwa",
+   "term": "<<진단결과>>"
+  },
+  {
+   "ident": "Jindangyeolgwasimsa",
+   "term": "<<진단결과심사>>"
+  },
+  {
+   "ident": "Jindanmibateum",
+   "term": "<<진단미받음>>"
+  },
+  {
+   "ident": "Jindanjongryo",
+   "term": "<<진단종료>>"
+  },
+  {
+   "ident": "Jinryo",
+   "term": "<<진료>>"
+  },
+  {
+   "ident": "Jinryo3",
+   "term": "<<진료/3>>"
+  },
+  {
+   "ident": "Jinryogyehoek",
+   "term": "<<진료계획>>"
+  },
+  {
+   "ident": "Jinryogyehoekmijechul",
+   "term": "<<진료계획미제출>>"
+  },
+  {
+   "ident": "Jinryogyehoekbyeongyeongjochideung",
+   "term": "<<진료계획변경조치등>>"
+  },
+  {
+   "ident": "Jinryobi",
+   "term": "<<진료비>>"
+  },
+  {
+   "ident": "Jinryobisimsagyeoljeongjigeupjeolcha",
+   "term": "<<진료비심사결정지급절차>>"
+  },
+  {
+   "ident": "Jinryoseoryu",
+   "term": "<<진료서류>>"
+  },
+  {
+   "ident": "Jinryoyoyangsaeop",
+   "term": "<<진료요양사업>>"
+  },
+  {
+   "ident": "Jinryojehandeungjochi",
+   "term": "<<진료제한등조치>>"
+  },
+  {
+   "ident": "Jinryojehandeungjochi1",
+   "term": "<<진료제한등조치/1>>"
+  },
+  {
+   "ident": "Jinryojehansayu",
+   "term": "<<진료제한사유>>"
+  },
+  {
+   "ident": "Jinryojehanjochi",
+   "term": "<<진료제한조치>>"
+  },
+  {
+   "ident": "Jinsul",
+   "term": "<<진술>>"
+  },
+  {
+   "ident": "Jinchal",
+   "term": "<<진찰>>"
+  },
+  {
+   "ident": "Jinchalsuryeong",
+   "term": "<<진찰수령>>"
+  },
+  {
+   "ident": "Jinchalyogu",
+   "term": "<<진찰요구>>"
+  },
+  {
+   "ident": "Jinchalyogu1",
+   "term": "<<진찰요구/1>>"
+  },
+  {
+   "ident": "Jinpye",
+   "term": "<<진폐>>"
+  },
+  {
+   "ident": "Jinpyegeolrim",
+   "term": "<<진폐걸림>>"
+  },
+  {
+   "ident": "Jinpyegwanryeonsayusamang",
+   "term": "<<진폐관련사유사망>>"
+  },
+  {
+   "ident": "Jinpyegeunroja",
+   "term": "<<진폐근로자>>"
+  },
+  {
+   "ident": "Jinpyegeunrojasamang",
+   "term": "<<진폐근로자사망>>"
+  },
+  {
+   "ident": "Jinpyegeupyeogwonri",
+   "term": "<<진폐급여권리>>"
+  },
+  {
+   "ident": "Jinpyegichoyeongeumhapsan",
+   "term": "<<진폐기초연금합산>>"
+  },
+  {
+   "ident": "Jinpyebyeonghyeonggoryeo",
+   "term": "<<진폐병형고려>>"
+  },
+  {
+   "ident": "Jinpyebosangyeongeum",
+   "term": "<<진폐보상연금>>"
+  },
+  {
+   "ident": "Jinpyebosangyeongeum1",
+   "term": "<<진폐보상연금/1>>"
+  },
+  {
+   "ident": "Jinpyebosangyeongeumgyeoljeong",
+   "term": "<<진폐보상연금결정>>"
+  },
+  {
+   "ident": "Jinpyebosangyeongeumaek",
+   "term": "<<진폐보상연금액>>"
+  },
+  {
+   "ident": "Jinpyebosangyeongeumaeksanjeong",
+   "term": "<<진폐보상연금액산정>>"
+  },
+  {
+   "ident": "Jinpyesamang",
+   "term": "<<진폐사망>>"
+  },
+  {
+   "ident": "Jinpyesimsahoeui",
+   "term": "<<진폐심사회의>>"
+  },
+  {
+   "ident": "Jinpyeegeolrim",
+   "term": "<<진폐에걸림>>"
+  },
+  {
+   "ident": "Jinpyeyoyang",
+   "term": "<<진폐요양>>"
+  },
+  {
+   "ident": "Jinpyeyoyang3",
+   "term": "<<진폐요양/3>>"
+  },
+  {
+   "ident": "Jinpyeyoyanggeupyeo",
+   "term": "<<진폐요양급여>>"
+  },
+  {
+   "ident": "Jinpyeyoyanguiryogigwan",
+   "term": "<<진폐요양의료기관>>"
+  },
+  {
+   "ident": "Jinpyeuryeojakeop",
+   "term": "<<진폐우려작업>>"
+  },
+  {
+   "ident": "Jinpyeyujokyeongeum",
+   "term": "<<진폐유족연금>>"
+  },
+  {
+   "ident": "Jinpyeyujokyeongeumjigeup",
+   "term": "<<진폐유족연금지급>>"
+  },
+  {
+   "ident": "Jinpyejanghaedeunggeup",
+   "term": "<<진폐장해등급>>"
+  },
+  {
+   "ident": "Jinpyejanghaedeunggeupgijun",
+   "term": "<<진폐장해등급기준>>"
+  },
+  {
+   "ident": "Jinpyejanghaedeunggeupbyeongyeong",
+   "term": "<<진폐장해등급변경>>"
+  },
+  {
+   "ident": "Jinpyejanghaeyeongeum",
+   "term": "<<진폐장해연금>>"
+  },
+  {
+   "ident": "Jinpyejanghaeyeongeumsanjeong",
+   "term": "<<진폐장해연금산정>>"
+  },
+  {
+   "ident": "Jinpyepanjeonggyeolgwa",
+   "term": "<<진폐판정결과>>"
+  },
+  {
+   "ident": "Jinpyepanjeonggijun",
+   "term": "<<진폐판정기준>>"
+  },
+  {
+   "ident": "Jilmun",
+   "term": "<<질문>>"
+  },
+  {
+   "ident": "Jilmun1",
+   "term": "<<질문/1>>"
+  },
+  {
+   "ident": "Jiphaeng",
+   "term": "<<집행>>"
+  },
+  {
+   "ident": "Jingsu",
+   "term": "<<징수>>"
+  },
+  {
+   "ident": "JingsuE",
+   "term": "<<징수(e)>>"
+  },
+  {
+   "ident": "Jingsu1",
+   "term": "<<징수/1>>"
+  },
+  {
+   "ident": "Jingsudaesang",
+   "term": "<<징수대상>>"
+  },
+  {
+   "ident": "JingsubangbeopC",
+   "term": "<<징수방법(c)>>"
+  },
+  {
+   "ident": "Jingsueopmubiyul",
+   "term": "<<징수업무비율>>"
+  },
+  {
+   "ident": "Jingsuhalgeumaek",
+   "term": "<<징수할금액>>"
+  },
+  {
+   "ident": "Chaip",
+   "term": "<<차입>>"
+  },
+  {
+   "ident": "Chaip1",
+   "term": "<<차입/1>>"
+  },
+  {
+   "ident": "Chaipgeumsanghwan",
+   "term": "<<차입금상환>>"
+  },
+  {
+   "ident": "Chanseong",
+   "term": "<<찬성>>"
+  },
+  {
+   "ident": "Chaegwon",
+   "term": "<<채권>>"
+  },
+  {
+   "ident": "Chaemu",
+   "term": "<<채무>>"
+  },
+  {
+   "ident": "Chaekimjunbigeum",
+   "term": "<<책임준비금>>"
+  },
+  {
+   "ident": "Chaekimjunbigeumgeumaek",
+   "term": "<<책임준비금금액>>"
+  },
+  {
+   "ident": "Chaekimjunbigeumgijun",
+   "term": "<<책임준비금기준>>"
+  },
+  {
+   "ident": "Chaekimjunbigeumsanjeong",
+   "term": "<<책임준비금산정>>"
+  },
+  {
+   "ident": "Cheorigijun",
+   "term": "<<처리기준>>"
+  },
+  {
+   "ident": "Cheorigijun1",
+   "term": "<<처리기준/1>>"
+  },
+  {
+   "ident": "Cheobeoldaesang",
+   "term": "<<처벌대상>>"
+  },
+  {
+   "ident": "Cheobungwanyeo",
+   "term": "<<처분관여>>"
+  },
+  {
+   "ident": "Cheombu",
+   "term": "<<첨부>>"
+  },
+  {
+   "ident": "Cheonggu",
+   "term": "<<청구>>"
+  },
+  {
+   "ident": "Cheonggudaesangyakjebisimsagyeoljeongjigeupjeolcha",
+   "term": "<<청구대상약제비심사결정지급절차>>"
+  },
+  {
+   "ident": "Cheonggusayubalsaengyesang",
+   "term": "<<청구사유발생예상>>"
+  },
+  {
+   "ident": "Cheongguseoryu",
+   "term": "<<청구서류>>"
+  },
+  {
+   "ident": "Cheongguseosuryeong",
+   "term": "<<청구서수령>>"
+  },
+  {
+   "ident": "Cheonggujeolchagonran",
+   "term": "<<청구절차곤란>>"
+  },
+  {
+   "ident": "Cheongguham",
+   "term": "<<청구함>>"
+  },
+  {
+   "ident": "Cheongguham3",
+   "term": "<<청구함/3>>"
+  },
+  {
+   "ident": "Cheongmunsilsi",
+   "term": "<<청문실시>>"
+  },
+  {
+   "ident": "Cheongmunsilsi1",
+   "term": "<<청문실시/1>>"
+  },
+  {
+   "ident": "Chenapgiganjaehae",
+   "term": "<<체납기간재해>>"
+  },
+  {
+   "ident": "Chenapboheomgeupyeojehan",
+   "term": "<<체납보험급여제한>>"
+  },
+  {
+   "ident": "Chenapcheobun",
+   "term": "<<체납처분>>"
+  },
+  {
+   "ident": "Chesingwanseo",
+   "term": "<<체신관서>>"
+  },
+  {
+   "ident": "Chogwa",
+   "term": "<<초과>>"
+  },
+  {
+   "ident": "Chogwageumaek",
+   "term": "<<초과금액>>"
+  },
+  {
+   "ident": "Chogwageumaek4",
+   "term": "<<초과금액/4>>"
+  },
+  {
+   "ident": "Chogwaaek",
+   "term": "<<초과액>>"
+  },
+  {
+   "ident": "Chogwaaek3",
+   "term": "<<초과액/3>>"
+  },
+  {
+   "ident": "Chogwahyueopaek",
+   "term": "<<초과휴업액>>"
+  },
+  {
+   "ident": "Chonggwal",
+   "term": "<<총괄>>"
+  },
+  {
+   "ident": "Choejeogijunmiman",
+   "term": "<<최저기준미만>>"
+  },
+  {
+   "ident": "Choejeogijunchogwa",
+   "term": "<<최저기준초과>>"
+  },
+  {
+   "ident": "Choejeobosanggijungeumaek",
+   "term": "<<최저보상기준금액>>"
+  },
+  {
+   "ident": "Choejeoimgeum70bunui100",
+   "term": "<<최저임금70분의100>>"
+  },
+  {
+   "ident": "Choejeoimgeum70bunui1001",
+   "term": "<<최저임금70분의100/1>>"
+  },
+  {
+   "ident": "Choejeoimgeum70bunui100bodajeokeum",
+   "term": "<<최저임금70분의100보다적음>>"
+  },
+  {
+   "ident": "Choejeoimgeummidal",
+   "term": "<<최저임금미달>>"
+  },
+  {
+   "ident": "Choejeoimgeumaek",
+   "term": "<<최저임금액>>"
+  },
+  {
+   "ident": "Choejeoimgeumaekjigeup",
+   "term": "<<최저임금액지급>>"
+  },
+  {
+   "ident": "Choejeohyueopgeupyeobojanggamaek",
+   "term": "<<최저휴업급여보장감액>>"
+  },
+  {
+   "ident": "Choejeohyueopgeupyeobojangdaesang",
+   "term": "<<최저휴업급여보장대상>>"
+  },
+  {
+   "ident": "Choejeohyueopgeupyeobojangdaesangbosu",
+   "term": "<<최저휴업급여보장대상보수>>"
+  },
+  {
+   "ident": "Choejeohyueopgeupyeobojangaek",
+   "term": "<<최저휴업급여보장액>>"
+  },
+  {
+   "ident": "Choejeohyueopgeupyeobojangjeokyong",
+   "term": "<<최저휴업급여보장적용>>"
+  },
+  {
+   "ident": "Choechocheonggu",
+   "term": "<<최초청구>>"
+  },
+  {
+   "ident": "Chugabalgyeonyoyangpilyo",
+   "term": "<<추가발견요양필요>>"
+  },
+  {
+   "ident": "Chugasangbyeong",
+   "term": "<<추가상병>>"
+  },
+  {
+   "ident": "Chucheon",
+   "term": "<<추천>>"
+  },
+  {
+   "ident": "Chucheon1",
+   "term": "<<추천/1>>"
+  },
+  {
+   "ident": "Chulguk",
+   "term": "<<출국>>"
+  },
+  {
+   "ident": "Chulnapjeolcha",
+   "term": "<<출납절차>>"
+  },
+  {
+   "ident": "Chulsan",
+   "term": "<<출산>>"
+  },
+  {
+   "ident": "Chulseok",
+   "term": "<<출석>>"
+  },
+  {
+   "ident": "Chulseok3",
+   "term": "<<출석/3>>"
+  },
+  {
+   "ident": "Chulyeon",
+   "term": "<<출연>>"
+  },
+  {
+   "ident": "Chulyeongeum",
+   "term": "<<출연금>>"
+  },
+  {
+   "ident": "Chulja",
+   "term": "<<출자>>"
+  },
+  {
+   "ident": "Chuljachulyeonsahang",
+   "term": "<<출자출연사항>>"
+  },
+  {
+   "ident": "Chultoegeun",
+   "term": "<<출퇴근>>"
+  },
+  {
+   "ident": "Chungdangganeung",
+   "term": "<<충당가능>>"
+  },
+  {
+   "ident": "Chungdangganeung3",
+   "term": "<<충당가능/3>>"
+  },
+  {
+   "ident": "Chungdanghandojeolcha",
+   "term": "<<충당한도절차>>"
+  },
+  {
+   "ident": "Chwiso",
+   "term": "<<취소>>"
+  },
+  {
+   "ident": "Chwieopbulneung",
+   "term": "<<취업불능>>"
+  },
+  {
+   "ident": "Chwieopjung",
+   "term": "<<취업중>>"
+  },
+  {
+   "ident": "Chwijijeokhapsaeop",
+   "term": "<<취지적합사업>>"
+  },
+  {
+   "ident": "Chwijijeokhapsaeop1",
+   "term": "<<취지적합사업/1>>"
+  },
+  {
+   "ident": "Chiyuganeung",
+   "term": "<<치유가능>>"
+  },
+  {
+   "ident": "Chiyudoeda",
+   "term": "<<치유되다>>"
+  },
+  {
+   "ident": "Chiyudoensaram",
+   "term": "<<치유된사람>>"
+  },
+  {
+   "ident": "Chiyumidal",
+   "term": "<<치유미달>>"
+  },
+  {
+   "ident": "Chiyubanghae",
+   "term": "<<치유방해>>"
+  },
+  {
+   "ident": "Chiyusangtae",
+   "term": "<<치유상태>>"
+  },
+  {
+   "ident": "Chiyujeon",
+   "term": "<<치유전>>"
+  },
+  {
+   "ident": "Chiyujeon1",
+   "term": "<<치유전/1>>"
+  },
+  {
+   "ident": "Chiyuhu",
+   "term": "<<치유후>>"
+  },
+  {
+   "ident": "Chinjok",
+   "term": "<<친족>>"
+  },
+  {
+   "ident": "Chinjokgwangye",
+   "term": "<<친족관계>>"
+  },
+  {
+   "ident": "Taeachulsaeng",
+   "term": "<<태아출생>>"
+  },
+  {
+   "ident": "Tongbobateum",
+   "term": "<<통보받음>>"
+  },
+  {
+   "ident": "Tongji",
+   "term": "<<통지>>"
+  },
+  {
+   "ident": "Tongji1",
+   "term": "<<통지/1>>"
+  },
+  {
+   "ident": "Toejik",
+   "term": "<<퇴직>>"
+  },
+  {
+   "ident": "Pagyeongeunrojaganju",
+   "term": "<<파견근로자간주>>"
+  },
+  {
+   "ident": "Panjeong",
+   "term": "<<판정>>"
+  },
+  {
+   "ident": "Panjeong1",
+   "term": "<<판정/1>>"
+  },
+  {
+   "ident": "Panjeongwiwonhoe",
+   "term": "<<판정위원회>>"
+  },
+  {
+   "ident": "Panjeongwiwonhoesimui",
+   "term": "<<판정위원회심의>>"
+  },
+  {
+   "ident": "Panjeongwiwonhoesimui1",
+   "term": "<<판정위원회심의/1>>"
+  },
+  {
+   "ident": "Pyeongga",
+   "term": "<<평가>>"
+  },
+  {
+   "ident": "Pyeonggagyeolgwa",
+   "term": "<<평가결과>>"
+  },
+  {
+   "ident": "Pyeonggadaesanguiryogigwan",
+   "term": "<<평가대상의료기관>>"
+  },
+  {
+   "ident": "Pyeonggabangbeopgijun",
+   "term": "<<평가방법기준>>"
+  },
+  {
+   "ident": "Pyeonggawiwonhoe",
+   "term": "<<평가위원회>>"
+  },
+  {
+   "ident": "Pyeonggawiwonhoeguseongunyeong",
+   "term": "<<평가위원회구성운영>>"
+  },
+  {
+   "ident": "Pyeonggyunbosu",
+   "term": "<<평균보수>>"
+  },
+  {
+   "ident": "Pyeonggyunbosugosigeumaek",
+   "term": "<<평균보수고시금액>>"
+  },
+  {
+   "ident": "Pyeonggyunbosusanjeonggigan",
+   "term": "<<평균보수산정기간>>"
+  },
+  {
+   "ident": "Pyeonggyunbosusanjeonggiganimgeumjigeup",
+   "term": "<<평균보수산정기간임금지급>>"
+  },
+  {
+   "ident": "Pyeonggyunbosusanjeongdaesangbosueopeum",
+   "term": "<<평균보수산정대상보수없음>>"
+  },
+  {
+   "ident": "Pyeonggyunbosusanjeongsayubalsaengil",
+   "term": "<<평균보수산정사유발생일>>"
+  },
+  {
+   "ident": "Pyeonggyunbosuosanjeong",
+   "term": "<<평균보수오산정>>"
+  },
+  {
+   "ident": "Pyeonggyunbosuosanjeong1",
+   "term": "<<평균보수오산정/1>>"
+  },
+  {
+   "ident": "Pyeonggyunbosujeunggam",
+   "term": "<<평균보수증감>>"
+  },
+  {
+   "ident": "Pyeonggyunimgeum",
+   "term": "<<평균임금>>"
+  },
+  {
+   "ident": "Pyeonggyunimgeum70gijunaek",
+   "term": "<<평균임금70기준액>>"
+  },
+  {
+   "ident": "Pyeonggyunimgeum70peosenteu",
+   "term": "<<평균임금70퍼센트>>"
+  },
+  {
+   "ident": "Pyeonggyunimgeum90sangdang",
+   "term": "<<평균임금90상당>>"
+  },
+  {
+   "ident": "Pyeonggyunimgeumgosi",
+   "term": "<<평균임금고시>>"
+  },
+  {
+   "ident": "Pyeonggyunimgeumgosi1",
+   "term": "<<평균임금고시/1>>"
+  },
+  {
+   "ident": "Pyeonggyunimgeumgijun",
+   "term": "<<평균임금기준>>"
+  },
+  {
+   "ident": "Pyeonggyunimgeummidal",
+   "term": "<<평균임금미달>>"
+  },
+  {
+   "ident": "Pyeonggyunimgeumsanjeong",
+   "term": "<<평균임금산정>>"
+  },
+  {
+   "ident": "Pyeonggyunimgeumsanjeonggijun",
+   "term": "<<평균임금산정기준>>"
+  },
+  {
+   "ident": "Pyeonggyunimgeumsanjeongdaesangimgeumeopeum",
+   "term": "<<평균임금산정대상임금없음>>"
+  },
+  {
+   "ident": "Pyeonggyunimgeumsanjeongsayubalsaengil",
+   "term": "<<평균임금산정사유발생일>>"
+  },
+  {
+   "ident": "Pyeonggyunimgeumjeokyonggijun",
+   "term": "<<평균임금적용기준>>"
+  },
+  {
+   "ident": "Posanggeumjigeup",
+   "term": "<<포상금지급>>"
+  },
+  {
+   "ident": "Poham",
+   "term": "<<포함>>"
+  },
+  {
+   "ident": "Peulraetpomnomujegong",
+   "term": "<<플랫폼노무제공>>"
+  },
+  {
+   "ident": "Peulraetpomunyeongja",
+   "term": "<<플랫폼운영자>>"
+  },
+  {
+   "ident": "Peulraetpomiyongsaeopja",
+   "term": "<<플랫폼이용사업자>>"
+  },
+  {
+   "ident": "Peulraetpomjongsaja",
+   "term": "<<플랫폼종사자>>"
+  },
+  {
+   "ident": "Peulraetpomjongsajaboheomjeongbo",
+   "term": "<<플랫폼종사자보험정보>>"
+  },
+  {
+   "ident": "Peulraetpomjunggae",
+   "term": "<<플랫폼중개>>"
+  },
+  {
+   "ident": "Pilyosahang",
+   "term": "<<필요사항>>"
+  },
+  {
+   "ident": "Haksaengyeonguja",
+   "term": "<<학생연구자>>"
+  },
+  {
+   "ident": "Haksaengyeongujaboheomgeupyeojigeupsahang",
+   "term": "<<학생연구자보험급여지급사항>>"
+  },
+  {
+   "ident": "Haksaengyeongujapyeonggyunimgeum",
+   "term": "<<학생연구자평균임금>>"
+  },
+  {
+   "ident": "Hanguksaneopanjeonbogeongongdan",
+   "term": "<<한국산업안전보건공단>>"
+  },
+  {
+   "ident": "Hapbyeong",
+   "term": "<<합병>>"
+  },
+  {
+   "ident": "Hapbyeongjeung",
+   "term": "<<합병증>>"
+  },
+  {
+   "ident": "Hapsan",
+   "term": "<<합산>>"
+  },
+  {
+   "ident": "Hanggonggi",
+   "term": "<<항공기>>"
+  },
+  {
+   "ident": "Hanghaengjungtapseung",
+   "term": "<<항행중탑승>>"
+  },
+  {
+   "ident": "Haego",
+   "term": "<<해고>>"
+  },
+  {
+   "ident": "Haeoeboheomgaipseungin",
+   "term": "<<해외보험가입승인>>"
+  },
+  {
+   "ident": "Haeoepagyeongichoimgeumgosi",
+   "term": "<<해외파견기초임금고시>>"
+  },
+  {
+   "ident": "Haeoepagyeonboheomgeupyeojigeupsahang",
+   "term": "<<해외파견보험급여지급사항>>"
+  },
+  {
+   "ident": "Haeoepagyeonboheomryosahang",
+   "term": "<<해외파견보험료사항>>"
+  },
+  {
+   "ident": "Haeoepagyeonja",
+   "term": "<<해외파견자>>"
+  },
+  {
+   "ident": "Haeim",
+   "term": "<<해임>>"
+  },
+  {
+   "ident": "Haeimjeolcha",
+   "term": "<<해임절차>>"
+  },
+  {
+   "ident": "Haeji",
+   "term": "<<해지>>"
+  },
+  {
+   "ident": "Haengbangbulmyeong3gaewolisang",
+   "term": "<<행방불명3개월이상>>"
+  },
+  {
+   "ident": "Haengbangbulmyeongdeungsayu",
+   "term": "<<행방불명등사유>>"
+  },
+  {
+   "ident": "Haengwi",
+   "term": "<<행위>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Haengjeongsimpan",
+   "term": "<<행정심판>>"
+  },
+  {
+   "ident": "Haengjeongsimpanbeopjeokyong",
+   "term": "<<행정심판법적용>>"
+  },
+  {
+   "ident": "Haengjeongsimpanjaegyeol",
+   "term": "<<행정심판재결>>"
+  },
+  {
+   "ident": "Haengjeongsimpanjegi",
+   "term": "<<행정심판제기>>"
+  },
+  {
+   "ident": "Haengjeongcheong",
+   "term": "<<행정청>>"
+  },
+  {
+   "ident": "Heogabateum",
+   "term": "<<허가받음>>"
+  },
+  {
+   "ident": "Hyeongeumbujok",
+   "term": "<<현금부족>>"
+  },
+  {
+   "ident": "Hyeonjangsilseup",
+   "term": "<<현장실습>>"
+  },
+  {
+   "ident": "Hyeonjangsilseupsaeng",
+   "term": "<<현장실습생>>"
+  },
+  {
+   "ident": "Hyeong",
+   "term": "<<형>>"
+  },
+  {
+   "ident": "Hyeongbeopbeolchikjeokyong",
+   "term": "<<형법벌칙적용>>"
+  },
+  {
+   "ident": "Hyeongbeopjeokyong",
+   "term": "<<형법적용>>"
+  },
+  {
+   "ident": "Hojeonttoneunakhwa",
+   "term": "<<호전또는악화>>"
+  },
+  {
+   "ident": "Honin",
+   "term": "<<혼인>>"
+  },
+  {
+   "ident": "Hwakingyeolgwatongji",
+   "term": "<<확인결과통지>>"
+  },
+  {
+   "ident": "Hwakinyocheong",
+   "term": "<<확인요청>>"
+  },
+  {
+   "ident": "Hwakinyocheong1",
+   "term": "<<확인요청/1>>"
+  },
+  {
+   "ident": "Hwansangeumaek",
+   "term": "<<환산금액>>"
+  },
+  {
+   "ident": "Hoegye",
+   "term": "<<회계>>"
+  },
+  {
+   "ident": "Hoegyegubun",
+   "term": "<<회계구분>>"
+  },
+  {
+   "ident": "Hoegyegyujeong",
+   "term": "<<회계규정>>"
+  },
+  {
+   "ident": "Hoegyeyeondo",
+   "term": "<<회계연도>>"
+  },
+  {
+   "ident": "Hoegyeyeondonae",
+   "term": "<<회계연도내>>"
+  },
+  {
+   "ident": "Hoegyeyeondonae1",
+   "term": "<<회계연도내/1>>"
+  },
+  {
+   "ident": "Hoegyecheori",
+   "term": "<<회계처리>>"
+  },
+  {
+   "ident": "Hoesa",
+   "term": "<<회사>>"
+  },
+  {
+   "ident": "Hoepi",
+   "term": "<<회피>>"
+  },
+  {
+   "ident": "Hoepi1",
+   "term": "<<회피/1>>"
+  },
+  {
+   "ident": "Husunwi",
+   "term": "<<후순위>>"
+  },
+  {
+   "ident": "Hunryeongigan12gaewolinae",
+   "term": "<<훈련기간12개월이내>>"
+  },
+  {
+   "ident": "Hunryeondaesangja",
+   "term": "<<훈련대상자>>"
+  },
+  {
+   "ident": "Hunryeonsudangdeunggeumpum",
+   "term": "<<훈련수당등금품>>"
+  },
+  {
+   "ident": "Hyueopgeupyeo",
+   "term": "<<휴업급여>>"
+  },
+  {
+   "ident": "Hyueopgeupyeo1iljigeupaek",
+   "term": "<<휴업급여1일지급액>>"
+  },
+  {
+   "ident": "Hyueopgeupyeodaeche",
+   "term": "<<휴업급여대체>>"
+  },
+  {
+   "ident": "Hyueopgeupyeomidal",
+   "term": "<<휴업급여미달>>"
+  },
+  {
+   "ident": "Hyueopgeupyeosangbyeongbosangyeongeumsugeup",
+   "term": "<<휴업급여상병보상연금수급>>"
+  },
+  {
+   "ident": "Hyueopgeupyeosuryeong",
+   "term": "<<휴업급여수령>>"
+  },
+  {
+   "ident": "Hyueopgeupyeoaek",
+   "term": "<<휴업급여액>>"
+  },
+  {
+   "ident": "Hyueopgeupyeoililjigeupaek",
+   "term": "<<휴업급여일일지급액>>"
+  },
+  {
+   "ident": "Hyueopgeupyeojigeup",
+   "term": "<<휴업급여지급>>"
+  },
+  {
+   "ident": "Hyueopgeupyeojigeup2",
+   "term": "<<휴업급여지급/2>>"
+  },
+  {
+   "ident": "Hyueopgeupyeojigeupaek",
+   "term": "<<휴업급여지급액>>"
+  },
+  {
+   "ident": "Hyueopgeupyeojigeupaeksanjeong",
+   "term": "<<휴업급여지급액산정>>"
+  },
+  {
+   "ident": "Hyueopgeupyeochogwa",
+   "term": "<<휴업급여초과>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

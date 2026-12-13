@@ -1,0 +1,129 @@
+{
+ "decls": [
+  {
+   "article": "L015199.A1",
+   "fixes": {
+    "auto_declared": 2,
+    "shadow": 1
+   },
+   "human": {
+    "end": 141,
+    "file": "laws/L015199/lean/human.lean",
+    "start": 131
+   },
+   "name": "Lawlean.Sym.L015199.A1.N1",
+   "norm_id": "A1.N1",
+   "pure": {
+    "end": 134,
+    "file": "laws/L015199/lean/pure.lean",
+    "start": 129
+   }
+  },
+  {
+   "article": "L015199.A3",
+   "fixes": {
+    "arity_variant": 1,
+    "auto_declared": 2,
+    "constant_arg": 1
+   },
+   "human": {
+    "end": 153,
+    "file": "laws/L015199/lean/human.lean",
+    "start": 143
+   },
+   "name": "Lawlean.Sym.L015199.A3.N1",
+   "norm_id": "A3.N1",
+   "pure": {
+    "end": 141,
+    "file": "laws/L015199/lean/pure.lean",
+    "start": 136
+   }
+  },
+  {
+   "article": "L015199.A4",
+   "fixes": {
+    "arity_variant": 1,
+    "constant_arg": 1,
+    "shadow": 1
+   },
+   "human": {
+    "end": 165,
+    "file": "laws/L015199/lean/human.lean",
+    "start": 155
+   },
+   "name": "Lawlean.Sym.L015199.A4.N1",
+   "norm_id": "A4.N1",
+   "pure": {
+    "end": 148,
+    "file": "laws/L015199/lean/pure.lean",
+    "start": 143
+   }
+  },
+  {
+   "article": "L015199.A5",
+   "fixes": {
+    "arity_variant": 1,
+    "auto_declared": 1
+   },
+   "human": {
+    "end": 177,
+    "file": "laws/L015199/lean/human.lean",
+    "start": 167
+   },
+   "name": "Lawlean.Sym.L015199.A5.N1",
+   "norm_id": "A5.N1",
+   "pure": {
+    "end": 155,
+    "file": "laws/L015199/lean/pure.lean",
+    "start": 150
+   }
+  },
+  {
+   "article": "L015199.A6",
+   "fixes": {
+    "auto_declared": 1
+   },
+   "human": {
+    "end": 191,
+    "file": "laws/L015199/lean/human.lean",
+    "start": 179
+   },
+   "name": "Lawlean.Sym.L015199.A6.N1",
+   "norm_id": "A6.N1",
+   "pure": {
+    "end": 163,
+    "file": "laws/L015199/lean/pure.lean",
+    "start": 157
+   }
+  },
+  {
+   "article": "L015199.A2",
+   "human": {
+    "end": 129,
+    "file": "laws/L015199/lean/human.lean",
+    "start": 127
+   },
+   "name": "Lawlean.Sym.L015199.긴급조치피해자",
+   "pure": {
+    "end": 127,
+    "file": "laws/L015199/lean/pure.lean",
+    "start": 126
+   }
+  },
+  {
+   "article": "L015199.A2",
+   "human": {
+    "end": 125,
+    "file": "laws/L015199/lean/human.lean",
+    "start": 123
+   },
+   "name": "Lawlean.Sym.L015199.유신헌법",
+   "pure": {
+    "end": 124,
+    "file": "laws/L015199/lean/pure.lean",
+    "start": 123
+   }
+  }
+ ],
+ "schema": "lawlean.lean_index/v1"
+}

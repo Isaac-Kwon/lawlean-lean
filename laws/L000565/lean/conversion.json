@@ -1,0 +1,549 @@
+{
+ "entries": [
+  {
+   "ident": "T1nyeoninae",
+   "term": "<<1년이내>>"
+  },
+  {
+   "ident": "T3nyeon",
+   "term": "<<3년>>"
+  },
+  {
+   "ident": "T5nyeon",
+   "term": "<<5년>>"
+  },
+  {
+   "ident": "Gaeintujayonggukchae",
+   "term": "<<개인투자용국채>>"
+  },
+  {
+   "ident": "Gaeintujayonggukchaesamu",
+   "term": "<<개인투자용국채사무>>"
+  },
+  {
+   "ident": "Georaeso",
+   "term": "<<거래소>>"
+  },
+  {
+   "ident": "Gonggaesijangbalhaeng",
+   "term": "<<공개시장발행>>"
+  },
+  {
+   "ident": "Gonggoijayul",
+   "term": "<<공고이자율>>"
+  },
+  {
+   "ident": "Gonggongjageumgwanrigigeum",
+   "term": "<<공공자금관리기금>>"
+  },
+  {
+   "ident": "Gonggongjageumgwanrigigeumbudamgukchae",
+   "term": "<<공공자금관리기금부담국채>>"
+  },
+  {
+   "ident": "Gongje",
+   "term": "<<공제>>"
+  },
+  {
+   "ident": "Gongje3",
+   "term": "<<공제/3>>"
+  },
+  {
+   "ident": "Gongjeaek",
+   "term": "<<공제액>>"
+  },
+  {
+   "ident": "Gongjeaek1",
+   "term": "<<공제액/1>>"
+  },
+  {
+   "ident": "Gyohwan",
+   "term": "<<교환>>"
+  },
+  {
+   "ident": "Guchejeokbangbeopdeung",
+   "term": "<<구체적방법등>>"
+  },
+  {
+   "ident": "Guchejogeonwiim",
+   "term": "<<구체조건위임>>"
+  },
+  {
+   "ident": "Gukga",
+   "term": "<<국가>>"
+  },
+  {
+   "ident": "Gukgogeumchulnapbogwan",
+   "term": "<<국고금출납보관>>"
+  },
+  {
+   "ident": "Gukgochaegwon",
+   "term": "<<국고채권>>"
+  },
+  {
+   "ident": "Guknaeeseooeguktonghwaropyosihaneungukchaereulbalhaeng",
+   "term": "<<국내에서외국통화로표시하는국채를발행>>"
+  },
+  {
+   "ident": "Gukchae",
+   "term": "<<국채>>"
+  },
+  {
+   "ident": "Gukchaebalhaenggwanri",
+   "term": "<<국채발행관리>>"
+  },
+  {
+   "ident": "Gukchaebeopmokjeok",
+   "term": "<<국채법목적>>"
+  },
+  {
+   "ident": "Gukchaesamu",
+   "term": "<<국채사무>>"
+  },
+  {
+   "ident": "Gukchaesamugwangyegigwan",
+   "term": "<<국채사무관계기관>>"
+  },
+  {
+   "ident": "Gukchaesamucheori",
+   "term": "<<국채사무처리>>"
+  },
+  {
+   "ident": "Gukchaesamucheorigwonhanja",
+   "term": "<<국채사무처리권한자>>"
+  },
+  {
+   "ident": "Gukchaesijanggwanri",
+   "term": "<<국채시장관리>>"
+  },
+  {
+   "ident": "Gukchaeeopmuhyoyulsuhaeng",
+   "term": "<<국채업무효율수행>>"
+  },
+  {
+   "ident": "Gukchaewongeumsanghwan",
+   "term": "<<국채원금상환>>"
+  },
+  {
+   "ident": "Gukchaejaryo",
+   "term": "<<국채자료>>"
+  },
+  {
+   "ident": "Gukchaejeongchaekpilyo",
+   "term": "<<국채정책필요>>"
+  },
+  {
+   "ident": "Gukhoe",
+   "term": "<<국회>>"
+  },
+  {
+   "ident": "Gukhoeuigyeol",
+   "term": "<<국회의결>>"
+  },
+  {
+   "ident": "Gukhoeuigyeol2",
+   "term": "<<국회의결/2>>"
+  },
+  {
+   "ident": "Gwonri",
+   "term": "<<권리>>"
+  },
+  {
+   "ident": "Gwonrisomyeol",
+   "term": "<<권리소멸>>"
+  },
+  {
+   "ident": "Gigan",
+   "term": "<<기간>>"
+  },
+  {
+   "ident": "Gigannae",
+   "term": "<<기간내>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Gigeum",
+   "term": "<<기금>>"
+  },
+  {
+   "ident": "Giil",
+   "term": "<<기일>>"
+  },
+  {
+   "ident": "Gihan",
+   "term": "<<기한>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Dareungigeum",
+   "term": "<<다른기금>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Daetongryeongryeongwiim",
+   "term": "<<대통령령위임>>"
+  },
+  {
+   "ident": "Dongiljongmokchwigeup",
+   "term": "<<동일종목취급>>"
+  },
+  {
+   "ident": "Deungrok",
+   "term": "<<등록>>"
+  },
+  {
+   "ident": "Deungrok1",
+   "term": "<<등록/1>>"
+  },
+  {
+   "ident": "Deungrokbu",
+   "term": "<<등록부>>"
+  },
+  {
+   "ident": "Ttareum",
+   "term": "<<따름>>"
+  },
+  {
+   "ident": "Ttareum1",
+   "term": "<<따름/1>>"
+  },
+  {
+   "ident": "Malso",
+   "term": "<<말소>>"
+  },
+  {
+   "ident": "Malso1",
+   "term": "<<말소/1>>"
+  },
+  {
+   "ident": "Maeip",
+   "term": "<<매입>>"
+  },
+  {
+   "ident": "Maeipgyohwan",
+   "term": "<<매입교환>>"
+  },
+  {
+   "ident": "Maeipjagyeokgaeinjehan",
+   "term": "<<매입자격개인제한>>"
+  },
+  {
+   "ident": "Maeipjagyeokjehaneopeum",
+   "term": "<<매입자격제한없음>>"
+  },
+  {
+   "ident": "Mugimyeongjeunggwon",
+   "term": "<<무기명증권>>"
+  },
+  {
+   "ident": "Balhaeng",
+   "term": "<<발행>>"
+  },
+  {
+   "ident": "Balhaengmokjeokbuhap",
+   "term": "<<발행목적부합>>"
+  },
+  {
+   "ident": "Balhaengja",
+   "term": "<<발행자>>"
+  },
+  {
+   "ident": "Balhaengjaebalhaengjogeonbeomwi",
+   "term": "<<발행재발행조건범위>>"
+  },
+  {
+   "ident": "Balhaengjeonghanba",
+   "term": "<<발행정한바>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Bogo",
+   "term": "<<보고>>"
+  },
+  {
+   "ident": "Buryeong",
+   "term": "<<부령>>"
+  },
+  {
+   "ident": "Buhap",
+   "term": "<<부합>>"
+  },
+  {
+   "ident": "Sajeon",
+   "term": "<<사전>>"
+  },
+  {
+   "ident": "Sangdanggeumaek",
+   "term": "<<상당금액>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Sanghwan",
+   "term": "<<상환>>"
+  },
+  {
+   "ident": "Sanghwangiil",
+   "term": "<<상환기일>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Somyeol",
+   "term": "<<소멸>>"
+  },
+  {
+   "ident": "Sojiin",
+   "term": "<<소지인>>"
+  },
+  {
+   "ident": "Sihyosomyeol",
+   "term": "<<시효소멸>>"
+  },
+  {
+   "ident": "Sihyowanseong",
+   "term": "<<시효완성>>"
+  },
+  {
+   "ident": "Eopmusuhaeng",
+   "term": "<<업무수행>>"
+  },
+  {
+   "ident": "Oegukeseowonhwattoneunoeguktonghwaropyosihaneungukchaereulbalhaeng",
+   "term": "<<외국에서원화또는외국통화로표시하는국채를발행>>"
+  },
+  {
+   "ident": "Yocheong",
+   "term": "<<요청>>"
+  },
+  {
+   "ident": "Yocheong1",
+   "term": "<<요청/1>>"
+  },
+  {
+   "ident": "Wongeum",
+   "term": "<<원금>>"
+  },
+  {
+   "ident": "Wongeumbateulgwonri",
+   "term": "<<원금받을권리>>"
+  },
+  {
+   "ident": "Wongeumsanghwan",
+   "term": "<<원금상환>>"
+  },
+  {
+   "ident": "Wiimjeonghaneunja",
+   "term": "<<위임정하는자>>"
+  },
+  {
+   "ident": "Uigyeolbatda",
+   "term": "<<의결받다>>"
+  },
+  {
+   "ident": "Igwon",
+   "term": "<<이권>>"
+  },
+  {
+   "ident": "Ibeop",
+   "term": "<<이법>>"
+  },
+  {
+   "ident": "Ija",
+   "term": "<<이자>>"
+  },
+  {
+   "ident": "Ijabateulgwonri",
+   "term": "<<이자받을권리>>"
+  },
+  {
+   "ident": "Ijajigeup",
+   "term": "<<이자지급>>"
+  },
+  {
+   "ident": "Ilbanhoegye",
+   "term": "<<일반회계>>"
+  },
+  {
+   "ident": "Jaebalhaengganeung",
+   "term": "<<재발행가능>>"
+  },
+  {
+   "ident": "Jaejeonggyeongjeburyeong",
+   "term": "<<재정경제부령>>"
+  },
+  {
+   "ident": "Jaejeonggyeongjeburyeongbangsik",
+   "term": "<<재정경제부령방식>>"
+  },
+  {
+   "ident": "Jaejeonggyeongjeburyeongwiim",
+   "term": "<<재정경제부령위임>>"
+  },
+  {
+   "ident": "Jaejeonggyeongjeburyeongeurojeongham",
+   "term": "<<재정경제부령으로정함>>"
+  },
+  {
+   "ident": "Jaejeonggyeongjebujanggwan",
+   "term": "<<재정경제부장관>>"
+  },
+  {
+   "ident": "Jeonsandeungrok",
+   "term": "<<전산등록>>"
+  },
+  {
+   "ident": "Jeonjadeungrokgigwan",
+   "term": "<<전자등록기관>>"
+  },
+  {
+   "ident": "Jeonjadeungrokgigwanjang",
+   "term": "<<전자등록기관장>>"
+  },
+  {
+   "ident": "Jeonggiija",
+   "term": "<<정기이자>>"
+  },
+  {
+   "ident": "Jeongbu",
+   "term": "<<정부>>"
+  },
+  {
+   "ident": "Jeonghada",
+   "term": "<<정하다>>"
+  },
+  {
+   "ident": "Je5jobalhaeng",
+   "term": "<<제5조발행>>"
+  },
+  {
+   "ident": "Jogeon",
+   "term": "<<조건>>"
+  },
+  {
+   "ident": "Jongmokjeongham",
+   "term": "<<종목정함>>"
+  },
+  {
+   "ident": "Junyong",
+   "term": "<<준용>>"
+  },
+  {
+   "ident": "Junganghaengjeonggigwanjang",
+   "term": "<<중앙행정기관장>>"
+  },
+  {
+   "ident": "Jeunggwon",
+   "term": "<<증권>>"
+  },
+  {
+   "ident": "Jigeupcheonggu",
+   "term": "<<지급청구>>"
+  },
+  {
+   "ident": "Jigeupcheonggu3",
+   "term": "<<지급청구/3>>"
+  },
+  {
+   "ident": "Chaegwon",
+   "term": "<<채권>>"
+  },
+  {
+   "ident": "Cheori",
+   "term": "<<처리>>"
+  },
+  {
+   "ident": "Cheonggu",
+   "term": "<<청구>>"
+  },
+  {
+   "ident": "Tongjibulneungsayu",
+   "term": "<<통지불능사유>>"
+  },
+  {
+   "ident": "Tonghapbalhaengganeung",
+   "term": "<<통합발행가능>>"
+  },
+  {
+   "ident": "Teukbyeolgyujeongbudamgukchae",
+   "term": "<<특별규정부담국채>>"
+  },
+  {
+   "ident": "Teukbyeolgyujeongiteum",
+   "term": "<<특별규정있음>>"
+  },
+  {
+   "ident": "Teukbyeolhoegye",
+   "term": "<<특별회계>>"
+  },
+  {
+   "ident": "Teukjeongin",
+   "term": "<<특정인>>"
+  },
+  {
+   "ident": "Pilyo",
+   "term": "<<필요>>"
+  },
+  {
+   "ident": "Hangukeunhaeng",
+   "term": "<<한국은행>>"
+  },
+  {
+   "ident": "Hangukeunhaengchongjae",
+   "term": "<<한국은행총재>>"
+  },
+  {
+   "ident": "Haengsa",
+   "term": "<<행사>>"
+  },
+  {
+   "ident": "Haengsamiihaeng",
+   "term": "<<행사미이행>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Hyeongeumjigeup",
+   "term": "<<현금지급>>"
+  },
+  {
+   "ident": "Hyeopui",
+   "term": "<<협의>>"
+  },
+  {
+   "ident": "Hoegye",
+   "term": "<<회계>>"
+  },
+  {
+   "ident": "Heumgyeol",
+   "term": "<<흠결>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

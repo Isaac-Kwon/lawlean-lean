@@ -1,0 +1,925 @@
+{
+ "entries": [
+  {
+   "ident": "T7iljeon",
+   "term": "<<7일전>>"
+  },
+  {
+   "ident": "Gaipja",
+   "term": "<<가입자>>"
+  },
+  {
+   "ident": "Gaipja2",
+   "term": "<<가입자/2>>"
+  },
+  {
+   "ident": "Gaiphuimangja",
+   "term": "<<가입희망자>>"
+  },
+  {
+   "ident": "Gaeinjeongbopyegi",
+   "term": "<<개인정보폐기>>"
+  },
+  {
+   "ident": "Geojitbujeongseonjeong",
+   "term": "<<거짓부정선정>>"
+  },
+  {
+   "ident": "Geomsa",
+   "term": "<<검사>>"
+  },
+  {
+   "ident": "Geomsagyehoek",
+   "term": "<<검사계획>>"
+  },
+  {
+   "ident": "Geomsagyehoektongji",
+   "term": "<<검사계획통지>>"
+  },
+  {
+   "ident": "Geomsagyehoektongji1",
+   "term": "<<검사계획통지/1>>"
+  },
+  {
+   "ident": "Gesi",
+   "term": "<<게시>>"
+  },
+  {
+   "ident": "Gesi1",
+   "term": "<<게시/1>>"
+  },
+  {
+   "ident": "Gyeoljeong",
+   "term": "<<결정>>"
+  },
+  {
+   "ident": "Gyeolhap",
+   "term": "<<결합>>"
+  },
+  {
+   "ident": "Gosi",
+   "term": "<<고시>>"
+  },
+  {
+   "ident": "Gongmuwon",
+   "term": "<<공무원>>"
+  },
+  {
+   "ident": "Gwagibujanggwan",
+   "term": "<<과기부장관>>"
+  },
+  {
+   "ident": "Gwahakgisuljeongbotongsinbujanggwan",
+   "term": "<<과학기술정보통신부장관>>"
+  },
+  {
+   "ident": "Gwangyegongmuwon",
+   "term": "<<관계공무원>>"
+  },
+  {
+   "ident": "Gukga",
+   "term": "<<국가>>"
+  },
+  {
+   "ident": "Gukmin",
+   "term": "<<국민>>"
+  },
+  {
+   "ident": "Gukjetongyongpyeongga",
+   "term": "<<국제통용평가>>"
+  },
+  {
+   "ident": "Gigan",
+   "term": "<<기간>>"
+  },
+  {
+   "ident": "Giganjijeong",
+   "term": "<<기간지정>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Gibonsahangjeongham",
+   "term": "<<기본사항정함>>"
+  },
+  {
+   "ident": "Gisulgaebalbogeup",
+   "term": "<<기술개발보급>>"
+  },
+  {
+   "ident": "Gipi",
+   "term": "<<기피>>"
+  },
+  {
+   "ident": "Gihan",
+   "term": "<<기한>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Nugudeunji",
+   "term": "<<누구든지>>"
+  },
+  {
+   "ident": "Nuseol",
+   "term": "<<누설>>"
+  },
+  {
+   "ident": "Dayanghanjeonjaseomyeongsudan",
+   "term": "<<다양한전자서명수단>>"
+  },
+  {
+   "ident": "Dangsaja",
+   "term": "<<당사자>>"
+  },
+  {
+   "ident": "Daeri",
+   "term": "<<대리>>"
+  },
+  {
+   "ident": "Daeriin",
+   "term": "<<대리인>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daesangbunjaeng",
+   "term": "<<대상분쟁>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Daetongryeongryeongbalgeupgonggobangbeop",
+   "term": "<<대통령령발급공고방법>>"
+  },
+  {
+   "ident": "Daetongryeongryeongwiim",
+   "term": "<<대통령령위임>>"
+  },
+  {
+   "ident": "Daetongryeongryeongjeongham",
+   "term": "<<대통령령정함>>"
+  },
+  {
+   "ident": "Doyong",
+   "term": "<<도용>>"
+  },
+  {
+   "ident": "Doyongnuseol",
+   "term": "<<도용누설>>"
+  },
+  {
+   "ident": "Munseo",
+   "term": "<<문서>>"
+  },
+  {
+   "ident": "Mulgeon",
+   "term": "<<물건>>"
+  },
+  {
+   "ident": "Balgeupbatgehagi",
+   "term": "<<발급받게하기>>"
+  },
+  {
+   "ident": "Balgeupbatgi",
+   "term": "<<발급받기>>"
+  },
+  {
+   "ident": "Balgeupsageon",
+   "term": "<<발급사건>>"
+  },
+  {
+   "ident": "Balgeupsasilgonggo",
+   "term": "<<발급사실공고>>"
+  },
+  {
+   "ident": "Balgeupsasilgonggo1",
+   "term": "<<발급사실공고/1>>"
+  },
+  {
+   "ident": "Beolgeum",
+   "term": "<<벌금>>"
+  },
+  {
+   "ident": "Beolgeumhyeonggwa",
+   "term": "<<벌금형과>>"
+  },
+  {
+   "ident": "Beopryeong",
+   "term": "<<법령>>"
+  },
+  {
+   "ident": "Beopryeonggyujeong",
+   "term": "<<법령규정>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Beopin",
+   "term": "<<법인>>"
+  },
+  {
+   "ident": "Beopindaepyoja",
+   "term": "<<법인대표자>>"
+  },
+  {
+   "ident": "Byeongyeong",
+   "term": "<<변경>>"
+  },
+  {
+   "ident": "Boheommigaip",
+   "term": "<<보험미가입>>"
+  },
+  {
+   "ident": "Bohojochipoham",
+   "term": "<<보호조치포함>>"
+  },
+  {
+   "ident": "Buryeong",
+   "term": "<<부령>>"
+  },
+  {
+   "ident": "Buryeongjeongham",
+   "term": "<<부령정함>>"
+  },
+  {
+   "ident": "Bujeongbalgeup",
+   "term": "<<부정발급>>"
+  },
+  {
+   "ident": "Bujeongyangsudo",
+   "term": "<<부정양수도>>"
+  },
+  {
+   "ident": "Buhap",
+   "term": "<<부합>>"
+  },
+  {
+   "ident": "Bunjaengjojeongwiwonhoe",
+   "term": "<<분쟁조정위원회>>"
+  },
+  {
+   "ident": "Biyongjingsu",
+   "term": "<<비용징수>>"
+  },
+  {
+   "ident": "Biyongjingsu1",
+   "term": "<<비용징수/1>>"
+  },
+  {
+   "ident": "Saeopjageomsajiwon",
+   "term": "<<사업자검사지원>>"
+  },
+  {
+   "ident": "Sayongin",
+   "term": "<<사용인>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Sangho",
+   "term": "<<상호>>"
+  },
+  {
+   "ident": "Sanghoyeondongchokjin",
+   "term": "<<상호연동촉진>>"
+  },
+  {
+   "ident": "Saengseong",
+   "term": "<<생성>>"
+  },
+  {
+   "ident": "Seomyeongbangsik",
+   "term": "<<서명방식>>"
+  },
+  {
+   "ident": "Seomyeongsasil",
+   "term": "<<서명사실>>"
+  },
+  {
+   "ident": "Seomyeongjasinwon",
+   "term": "<<서명자신원>>"
+  },
+  {
+   "ident": "Seomyeonghyoryeok",
+   "term": "<<서명효력>>"
+  },
+  {
+   "ident": "Seonjeong",
+   "term": "<<선정>>"
+  },
+  {
+   "ident": "Seonjeonggijun",
+   "term": "<<선정기준>>"
+  },
+  {
+   "ident": "Seonjeonggijunbulchungjok",
+   "term": "<<선정기준불충족>>"
+  },
+  {
+   "ident": "Seonjeongchwiso",
+   "term": "<<선정취소>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Sudan",
+   "term": "<<수단>>"
+  },
+  {
+   "ident": "Susa",
+   "term": "<<수사>>"
+  },
+  {
+   "ident": "Suhaeng",
+   "term": "<<수행>>"
+  },
+  {
+   "ident": "Sibeomsaeop",
+   "term": "<<시범사업>>"
+  },
+  {
+   "ident": "Sijeomhwakin",
+   "term": "<<시점확인>>"
+  },
+  {
+   "ident": "Sijeomhwakin1",
+   "term": "<<시점확인/1>>"
+  },
+  {
+   "ident": "Sijeong",
+   "term": "<<시정>>"
+  },
+  {
+   "ident": "Sijeongmyeongryeongdaesang",
+   "term": "<<시정명령대상>>"
+  },
+  {
+   "ident": "Sichaekdaesang",
+   "term": "<<시책대상>>"
+  },
+  {
+   "ident": "Sichaeksurip",
+   "term": "<<시책수립>>"
+  },
+  {
+   "ident": "Sinroeseonghwakbo",
+   "term": "<<신뢰성확보>>"
+  },
+  {
+   "ident": "Sinwon",
+   "term": "<<신원>>"
+  },
+  {
+   "ident": "Sinwonhwakin",
+   "term": "<<신원확인>>"
+  },
+  {
+   "ident": "Sinwonhwakin1",
+   "term": "<<신원확인/1>>"
+  },
+  {
+   "ident": "Sinwonhwakinbangbeop",
+   "term": "<<신원확인방법>>"
+  },
+  {
+   "ident": "Sinwonhwakinwiban",
+   "term": "<<신원확인위반>>"
+  },
+  {
+   "ident": "Sincheong",
+   "term": "<<신청>>"
+  },
+  {
+   "ident": "Anjeonseonghwakbo",
+   "term": "<<안전성확보>>"
+  },
+  {
+   "ident": "Yakjeong",
+   "term": "<<약정>>"
+  },
+  {
+   "ident": "Yangdodaeyeo",
+   "term": "<<양도대여>>"
+  },
+  {
+   "ident": "Eopmu",
+   "term": "<<업무>>"
+  },
+  {
+   "ident": "Eopmugwanryeon",
+   "term": "<<업무관련>>"
+  },
+  {
+   "ident": "Eopmusuhaengbiyong",
+   "term": "<<업무수행비용>>"
+  },
+  {
+   "ident": "Eopmusuhaengwiban",
+   "term": "<<업무수행위반>>"
+  },
+  {
+   "ident": "Eopmujeongjimyeongryeong",
+   "term": "<<업무정지명령>>"
+  },
+  {
+   "ident": "Eopmujeongjijungpyeongga",
+   "term": "<<업무정지중평가>>"
+  },
+  {
+   "ident": "Yogeumbanhwan",
+   "term": "<<요금반환>>"
+  },
+  {
+   "ident": "Yocheong",
+   "term": "<<요청>>"
+  },
+  {
+   "ident": "Yocheong1",
+   "term": "<<요청/1>>"
+  },
+  {
+   "ident": "Unyeonggijunbuhapinjeong",
+   "term": "<<운영기준부합인정>>"
+  },
+  {
+   "ident": "Unyeonggijuninjeong",
+   "term": "<<운영기준인정>>"
+  },
+  {
+   "ident": "Unyeonggijunjunsusasilinjeong",
+   "term": "<<운영기준준수사실인정>>"
+  },
+  {
+   "ident": "Unyeonggijunjunsuinjeong",
+   "term": "<<운영기준준수인정>>"
+  },
+  {
+   "ident": "Wibanhaengwi",
+   "term": "<<위반행위>>"
+  },
+  {
+   "ident": "Witakganeung",
+   "term": "<<위탁가능>>"
+  },
+  {
+   "ident": "Witakbangbeop",
+   "term": "<<위탁방법>>"
+  },
+  {
+   "ident": "Yuilgwisok",
+   "term": "<<유일귀속>>"
+  },
+  {
+   "ident": "Iyong",
+   "term": "<<이용>>"
+  },
+  {
+   "ident": "Iyongja",
+   "term": "<<이용자>>"
+  },
+  {
+   "ident": "Iyongchokjin",
+   "term": "<<이용촉진>>"
+  },
+  {
+   "ident": "Iyongchokjinsahang",
+   "term": "<<이용촉진사항>>"
+  },
+  {
+   "ident": "Iyonghwalseonghwa",
+   "term": "<<이용활성화>>"
+  },
+  {
+   "ident": "Iyonghwalseonghwa2",
+   "term": "<<이용활성화/2>>"
+  },
+  {
+   "ident": "Injeong",
+   "term": "<<인정>>"
+  },
+  {
+   "ident": "Injeong1",
+   "term": "<<인정/1>>"
+  },
+  {
+   "ident": "Injeonggigwan",
+   "term": "<<인정기관>>"
+  },
+  {
+   "ident": "Injeonggigwansincheong",
+   "term": "<<인정기관신청>>"
+  },
+  {
+   "ident": "Injeonggigwansincheong1",
+   "term": "<<인정기관신청/1>>"
+  },
+  {
+   "ident": "Injeongyeobugyeoljeong",
+   "term": "<<인정여부결정>>"
+  },
+  {
+   "ident": "Injeongyeobugyeoljeong1",
+   "term": "<<인정여부결정/1>>"
+  },
+  {
+   "ident": "Injeongpyeonggaeopmu",
+   "term": "<<인정평가업무>>"
+  },
+  {
+   "ident": "Injeungsaeopja",
+   "term": "<<인증사업자>>"
+  },
+  {
+   "ident": "Injeungseo",
+   "term": "<<인증서>>"
+  },
+  {
+   "ident": "Injeungseobalgeupsaeopja",
+   "term": "<<인증서발급사업자>>"
+  },
+  {
+   "ident": "Injeungeopmujunchikwiban",
+   "term": "<<인증업무준칙위반>>"
+  },
+  {
+   "ident": "Imwongyeolgyeok",
+   "term": "<<임원결격>>"
+  },
+  {
+   "ident": "Ja",
+   "term": "<<자>>"
+  },
+  {
+   "ident": "Jagyeokchungjok",
+   "term": "<<자격충족>>"
+  },
+  {
+   "ident": "Jaryomijechulgeojit",
+   "term": "<<자료미제출거짓>>"
+  },
+  {
+   "ident": "Jaryojechul",
+   "term": "<<자료제출>>"
+  },
+  {
+   "ident": "Jaryojechul1",
+   "term": "<<자료제출/1>>"
+  },
+  {
+   "ident": "Jakseong",
+   "term": "<<작성>>"
+  },
+  {
+   "ident": "Jakseong1",
+   "term": "<<작성/1>>"
+  },
+  {
+   "ident": "Jangso",
+   "term": "<<장소>>"
+  },
+  {
+   "ident": "Jeonjamunseo",
+   "term": "<<전자문서>>"
+  },
+  {
+   "ident": "Jeonjaseomyeong",
+   "term": "<<전자서명>>"
+  },
+  {
+   "ident": "Jeonjaseomyeonggisulyeongu",
+   "term": "<<전자서명기술연구>>"
+  },
+  {
+   "ident": "Jeonjaseomyeongbaljeon",
+   "term": "<<전자서명발전>>"
+  },
+  {
+   "ident": "Jeonjaseomyeongbunjaeng",
+   "term": "<<전자서명분쟁>>"
+  },
+  {
+   "ident": "Jeonjaseomyeongsaengseongjeongbo",
+   "term": "<<전자서명생성정보>>"
+  },
+  {
+   "ident": "Jeonjaseomyeongsudan",
+   "term": "<<전자서명수단>>"
+  },
+  {
+   "ident": "Jeonjaseomyeonginryeokyangseong",
+   "term": "<<전자서명인력양성>>"
+  },
+  {
+   "ident": "Jeonjaseomyeonginjeung",
+   "term": "<<전자서명인증>>"
+  },
+  {
+   "ident": "Jeonjaseomyeonginjeungsaeopja",
+   "term": "<<전자서명인증사업자>>"
+  },
+  {
+   "ident": "Jeonjaseomyeonginjeungseobiseu",
+   "term": "<<전자서명인증서비스>>"
+  },
+  {
+   "ident": "Jeonjaseomyeonginjeungeopmu",
+   "term": "<<전자서명인증업무>>"
+  },
+  {
+   "ident": "Jeonjaseomyeonginjeungjunchik",
+   "term": "<<전자서명인증준칙>>"
+  },
+  {
+   "ident": "Jeonjajeokhyeongtae",
+   "term": "<<전자적형태>>"
+  },
+  {
+   "ident": "Jeongdang",
+   "term": "<<정당>>"
+  },
+  {
+   "ident": "Jeongbo",
+   "term": "<<정보>>"
+  },
+  {
+   "ident": "Jeongbocheorisiseutem",
+   "term": "<<정보처리시스템>>"
+  },
+  {
+   "ident": "Jeongbohwachokjin",
+   "term": "<<정보화촉진>>"
+  },
+  {
+   "ident": "Jeongbu",
+   "term": "<<정부>>"
+  },
+  {
+   "ident": "Jeongchaekjiwongita",
+   "term": "<<정책지원기타>>"
+  },
+  {
+   "ident": "Je1hangchulipgeomsa",
+   "term": "<<제1항출입검사>>"
+  },
+  {
+   "ident": "Jegong",
+   "term": "<<제공>>"
+  },
+  {
+   "ident": "Jedoyeongu",
+   "term": "<<제도연구>>"
+  },
+  {
+   "ident": "Jesi",
+   "term": "<<제시>>"
+  },
+  {
+   "ident": "Jehan",
+   "term": "<<제한>>"
+  },
+  {
+   "ident": "Jojeongsincheong",
+   "term": "<<조정신청>>"
+  },
+  {
+   "ident": "Jojeongsincheong1",
+   "term": "<<조정신청/1>>"
+  },
+  {
+   "ident": "Jojeongsincheongganeungjagyeok",
+   "term": "<<조정신청가능자격>>"
+  },
+  {
+   "ident": "Junsu",
+   "term": "<<준수>>"
+  },
+  {
+   "ident": "Junsupyeongga",
+   "term": "<<준수평가>>"
+  },
+  {
+   "ident": "Junchik",
+   "term": "<<준칙>>"
+  },
+  {
+   "ident": "Junchikgijae",
+   "term": "<<준칙기재>>"
+  },
+  {
+   "ident": "Junchikbangbeop",
+   "term": "<<준칙방법>>"
+  },
+  {
+   "ident": "Jeungmyeongseogijae",
+   "term": "<<증명서기재>>"
+  },
+  {
+   "ident": "Jeungmyeongseogijae1",
+   "term": "<<증명서기재/1>>"
+  },
+  {
+   "ident": "Jeungmyeongseobalgeup",
+   "term": "<<증명서발급>>"
+  },
+  {
+   "ident": "Jeungmyeongseobalgeup1",
+   "term": "<<증명서발급/1>>"
+  },
+  {
+   "ident": "Jeungpyojesi",
+   "term": "<<증표제시>>"
+  },
+  {
+   "ident": "Jeungpyojesi1",
+   "term": "<<증표제시/1>>"
+  },
+  {
+   "ident": "Jiwon",
+   "term": "<<지원>>"
+  },
+  {
+   "ident": "Jijeong",
+   "term": "<<지정>>"
+  },
+  {
+   "ident": "Jijeong1",
+   "term": "<<지정/1>>"
+  },
+  {
+   "ident": "Jingyeok",
+   "term": "<<징역>>"
+  },
+  {
+   "ident": "Cheongmun",
+   "term": "<<청문>>"
+  },
+  {
+   "ident": "Chulipgeomsa",
+   "term": "<<출입검사>>"
+  },
+  {
+   "ident": "Chulipgeomsa1",
+   "term": "<<출입검사/1>>"
+  },
+  {
+   "ident": "Chulipmunseogyobu",
+   "term": "<<출입문서교부>>"
+  },
+  {
+   "ident": "Chulipmunseogyobu1",
+   "term": "<<출입문서교부/1>>"
+  },
+  {
+   "ident": "Chwiso",
+   "term": "<<취소>>"
+  },
+  {
+   "ident": "Tain",
+   "term": "<<타인>>"
+  },
+  {
+   "ident": "Tainmyeongui",
+   "term": "<<타인명의>>"
+  },
+  {
+   "ident": "Tongbo",
+   "term": "<<통보>>"
+  },
+  {
+   "ident": "Tongbo2",
+   "term": "<<통보/2>>"
+  },
+  {
+   "ident": "Tongbogihan",
+   "term": "<<통보기한>>"
+  },
+  {
+   "ident": "Tongbogihan2",
+   "term": "<<통보기한/2>>"
+  },
+  {
+   "ident": "Teukjeonggyeongu",
+   "term": "<<특정경우>>"
+  },
+  {
+   "ident": "Teukjeongjeonjaseomyeongsudan",
+   "term": "<<특정전자서명수단>>"
+  },
+  {
+   "ident": "Pyeonikjeungjin",
+   "term": "<<편익증진>>"
+  },
+  {
+   "ident": "Pyeongga",
+   "term": "<<평가>>"
+  },
+  {
+   "ident": "Pyeonggagyeolgwajechul",
+   "term": "<<평가결과제출>>"
+  },
+  {
+   "ident": "Pyeonggagyeolgwajechul1",
+   "term": "<<평가결과제출/1>>"
+  },
+  {
+   "ident": "Pyeonggagigwan",
+   "term": "<<평가기관>>"
+  },
+  {
+   "ident": "Pyeonggabateum",
+   "term": "<<평가받음>>"
+  },
+  {
+   "ident": "Pyeonggaseonjeonggijundeung",
+   "term": "<<평가선정기준등>>"
+  },
+  {
+   "ident": "Pyeonggasincheong",
+   "term": "<<평가신청>>"
+  },
+  {
+   "ident": "Pyeonggasincheongsaeopja",
+   "term": "<<평가신청사업자>>"
+  },
+  {
+   "ident": "Pyeonggaeopmubulihaeng",
+   "term": "<<평가업무불이행>>"
+  },
+  {
+   "ident": "Pyeji",
+   "term": "<<폐지>>"
+  },
+  {
+   "ident": "Pyosiwiban",
+   "term": "<<표시위반>>"
+  },
+  {
+   "ident": "Pilsuchwisosayu",
+   "term": "<<필수취소사유>>"
+  },
+  {
+   "ident": "Pilyo",
+   "term": "<<필요>>"
+  },
+  {
+   "ident": "Hangukinteonetjinheungwon",
+   "term": "<<한국인터넷진흥원>>"
+  },
+  {
+   "ident": "Haengwi",
+   "term": "<<행위>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Haengham",
+   "term": "<<행함>>"
+  },
+  {
+   "ident": "Hyeong",
+   "term": "<<형>>"
+  },
+  {
+   "ident": "Hwakinjeungmyeong",
+   "term": "<<확인증명>>"
+  },
+  {
+   "ident": "Hyoryeokbuin",
+   "term": "<<효력부인>>"
+  },
+  {
+   "ident": "Hyuji",
+   "term": "<<휴지>>"
+  },
+  {
+   "ident": "Hyujigigan",
+   "term": "<<휴지기간>>"
+  },
+  {
+   "ident": "Hyujipyejiwiban",
+   "term": "<<휴지폐지위반>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

@@ -1,0 +1,933 @@
+{
+ "entries": [
+  {
+   "ident": "T2nyeoninae",
+   "term": "<<2년이내>>"
+  },
+  {
+   "ident": "T6gaewolinae",
+   "term": "<<6개월이내>>"
+  },
+  {
+   "ident": "Gaeinjeongbo",
+   "term": "<<개인정보>>"
+  },
+  {
+   "ident": "Geojitpanjeong",
+   "term": "<<거짓판정>>"
+  },
+  {
+   "ident": "Geonganggeomjin",
+   "term": "<<건강검진>>"
+  },
+  {
+   "ident": "Geonganggeomjingyeolgwabalgyeon",
+   "term": "<<건강검진결과발견>>"
+  },
+  {
+   "ident": "Geonganggeomjinbogeonuiryoin",
+   "term": "<<건강검진보건의료인>>"
+  },
+  {
+   "ident": "Geonganggeomjinsilsi",
+   "term": "<<건강검진실시>>"
+  },
+  {
+   "ident": "Geonganggeomjinjaryo",
+   "term": "<<건강검진자료>>"
+  },
+  {
+   "ident": "Geonganggeomjinjonghapgyehoeksuripsahang",
+   "term": "<<건강검진종합계획수립사항>>"
+  },
+  {
+   "ident": "Geongangsangtaejilbyeongtonggye",
+   "term": "<<건강상태질병통계>>"
+  },
+  {
+   "ident": "Geongangwiheom",
+   "term": "<<건강위험>>"
+  },
+  {
+   "ident": "Geongangwiheomyoin",
+   "term": "<<건강위험요인>>"
+  },
+  {
+   "ident": "Geongangjeongchaeksuriptonggyejakseong",
+   "term": "<<건강정책수립통계작성>>"
+  },
+  {
+   "ident": "Geonganghansamyeongwi",
+   "term": "<<건강한삶영위>>"
+  },
+  {
+   "ident": "Geomsa",
+   "term": "<<검사>>"
+  },
+  {
+   "ident": "Geomsahangmokgeomjinjugipyeongga",
+   "term": "<<검사항목검진주기평가>>"
+  },
+  {
+   "ident": "Geomjingigwan",
+   "term": "<<검진기관>>"
+  },
+  {
+   "ident": "Geomjingigwanjang",
+   "term": "<<검진기관장>>"
+  },
+  {
+   "ident": "Geomjingigwanjijeong",
+   "term": "<<검진기관지정>>"
+  },
+  {
+   "ident": "Geomjingigwanjijeonggijunsahang",
+   "term": "<<검진기관지정기준사항>>"
+  },
+  {
+   "ident": "Geomjingigwanjijeongchwiso",
+   "term": "<<검진기관지정취소>>"
+  },
+  {
+   "ident": "Geomjingigwanpyeongga",
+   "term": "<<검진기관평가>>"
+  },
+  {
+   "ident": "Geomjingigwanpyeongga1",
+   "term": "<<검진기관평가/1>>"
+  },
+  {
+   "ident": "Geomjingijunjilgwanriban",
+   "term": "<<검진기준질관리반>>"
+  },
+  {
+   "ident": "Geomjindaesangbeomwigeomsahangmokjugibangbeopsahang",
+   "term": "<<검진대상범위검사항목주기방법사항>>"
+  },
+  {
+   "ident": "Geomjinbiyong",
+   "term": "<<검진비용>>"
+  },
+  {
+   "ident": "Geomjinjaryo",
+   "term": "<<검진자료>>"
+  },
+  {
+   "ident": "Geomjinjaryohwalyong",
+   "term": "<<검진자료활용>>"
+  },
+  {
+   "ident": "Geomjintonggyesahang",
+   "term": "<<검진통계사항>>"
+  },
+  {
+   "ident": "Geomjinpyeonggagaeseonsahang",
+   "term": "<<검진평가개선사항>>"
+  },
+  {
+   "ident": "Geomtodaesang",
+   "term": "<<검토대상>>"
+  },
+  {
+   "ident": "Geomtodaesang2",
+   "term": "<<검토대상/2>>"
+  },
+  {
+   "ident": "Gyeoljeong",
+   "term": "<<결정>>"
+  },
+  {
+   "ident": "Gyeoljeonggwonhan",
+   "term": "<<결정권한>>"
+  },
+  {
+   "ident": "Gosi",
+   "term": "<<고시>>"
+  },
+  {
+   "ident": "Gonggae",
+   "term": "<<공개>>"
+  },
+  {
+   "ident": "Gonggongbogeonuiryogigwan",
+   "term": "<<공공보건의료기관>>"
+  },
+  {
+   "ident": "Gongdongyeongusaeop",
+   "term": "<<공동연구사업>>"
+  },
+  {
+   "ident": "Gongmuwon",
+   "term": "<<공무원>>"
+  },
+  {
+   "ident": "Gwangye",
+   "term": "<<관계>>"
+  },
+  {
+   "ident": "Gwangyehaengjeonggigwanjang",
+   "term": "<<관계행정기관장>>"
+  },
+  {
+   "ident": "Gwanryeonbeopryeong",
+   "term": "<<관련법령>>"
+  },
+  {
+   "ident": "Guseongwon",
+   "term": "<<구성원>>"
+  },
+  {
+   "ident": "Gukga",
+   "term": "<<국가>>"
+  },
+  {
+   "ident": "Gukgageonganggeomjin",
+   "term": "<<국가건강검진>>"
+  },
+  {
+   "ident": "Gukgageonganggeomjingyehoek",
+   "term": "<<국가건강검진계획>>"
+  },
+  {
+   "ident": "Gukgageonganggeomjinsuhaeng",
+   "term": "<<국가건강검진수행>>"
+  },
+  {
+   "ident": "Gukgageonganggeomjinsuhaengbeopindanche",
+   "term": "<<국가건강검진수행법인단체>>"
+  },
+  {
+   "ident": "Gukgageonganggeomjinsihaeng",
+   "term": "<<국가건강검진시행>>"
+  },
+  {
+   "ident": "Gukgageonganggeomjinsilsi",
+   "term": "<<국가건강검진실시>>"
+  },
+  {
+   "ident": "Gukgageonganggeomjineopmujeongji",
+   "term": "<<국가건강검진업무정지>>"
+  },
+  {
+   "ident": "Gukgageonganggeomjineopmujongsaja",
+   "term": "<<국가건강검진업무종사자>>"
+  },
+  {
+   "ident": "Gukmin",
+   "term": "<<국민>>"
+  },
+  {
+   "ident": "Gukmingeongangboheomgongdan",
+   "term": "<<국민건강보험공단>>"
+  },
+  {
+   "ident": "Gukmingeongangboheomsuga",
+   "term": "<<국민건강보험수가>>"
+  },
+  {
+   "ident": "Gukmingeongangboho",
+   "term": "<<국민건강보호>>"
+  },
+  {
+   "ident": "Gukmingeongangjeungjin",
+   "term": "<<국민건강증진>>"
+  },
+  {
+   "ident": "Gukhoe",
+   "term": "<<국회>>"
+  },
+  {
+   "ident": "Gwonri",
+   "term": "<<권리>>"
+  },
+  {
+   "ident": "Gyujeongiteum",
+   "term": "<<규정있음>>"
+  },
+  {
+   "ident": "Gigan",
+   "term": "<<기간>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Giboninyeom",
+   "term": "<<기본이념>>"
+  },
+  {
+   "ident": "Gijunmidal",
+   "term": "<<기준미달>>"
+  },
+  {
+   "ident": "Naebusahang",
+   "term": "<<내부사항>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Nuseol",
+   "term": "<<누설>>"
+  },
+  {
+   "ident": "Nuseol1",
+   "term": "<<누설/1>>"
+  },
+  {
+   "ident": "Dareunbeopryuljeongham",
+   "term": "<<다른법률정함>>"
+  },
+  {
+   "ident": "Danche",
+   "term": "<<단체>>"
+  },
+  {
+   "ident": "Dangsaja",
+   "term": "<<당사자>>"
+  },
+  {
+   "ident": "Dangsaja1",
+   "term": "<<당사자/1>>"
+  },
+  {
+   "ident": "Dangsajajegong",
+   "term": "<<당사자제공>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daesangja",
+   "term": "<<대상자>>"
+  },
+  {
+   "ident": "Daesangja1",
+   "term": "<<대상자/1>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Daetongryeongryeongsayu",
+   "term": "<<대통령령사유>>"
+  },
+  {
+   "ident": "Daetongryeongryeongwiimsahang",
+   "term": "<<대통령령위임사항>>"
+  },
+  {
+   "ident": "Dulsuiteum",
+   "term": "<<둘수있음>>"
+  },
+  {
+   "ident": "Ttareuda",
+   "term": "<<따르다>>"
+  },
+  {
+   "ident": "Ttareum",
+   "term": "<<따름>>"
+  },
+  {
+   "ident": "Manseongjilhwangwanrijiwon",
+   "term": "<<만성질환관리지원>>"
+  },
+  {
+   "ident": "Modeungukmin",
+   "term": "<<모든국민>>"
+  },
+  {
+   "ident": "Mokjeok",
+   "term": "<<목적>>"
+  },
+  {
+   "ident": "Mokjeok2",
+   "term": "<<목적/2>>"
+  },
+  {
+   "ident": "Mokjeokoesayong",
+   "term": "<<목적외사용>>"
+  },
+  {
+   "ident": "Mokjeokoesayong1",
+   "term": "<<목적외사용/1>>"
+  },
+  {
+   "ident": "Mokpyochujinbanghyang",
+   "term": "<<목표추진방향>>"
+  },
+  {
+   "ident": "Mujeokgyeoksilsi",
+   "term": "<<무적격실시>>"
+  },
+  {
+   "ident": "Munseo",
+   "term": "<<문서>>"
+  },
+  {
+   "ident": "Minganbogeonuiryogigwan",
+   "term": "<<민간보건의료기관>>"
+  },
+  {
+   "ident": "Beopryeong",
+   "term": "<<법령>>"
+  },
+  {
+   "ident": "Beopryeongejeonghaejim",
+   "term": "<<법령에정해짐>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Beopin",
+   "term": "<<법인>>"
+  },
+  {
+   "ident": "Bogeonbokjiburyeong",
+   "term": "<<보건복지부령>>"
+  },
+  {
+   "ident": "Bogeonbokjiburyeongjeonghaneunsahang",
+   "term": "<<보건복지부령정하는사항>>"
+  },
+  {
+   "ident": "Bogeonbokjibujanggwan",
+   "term": "<<보건복지부장관>>"
+  },
+  {
+   "ident": "Bogeonbokjibujanggwangwonhan",
+   "term": "<<보건복지부장관권한>>"
+  },
+  {
+   "ident": "Bogeonbokjibuchagwan",
+   "term": "<<보건복지부차관>>"
+  },
+  {
+   "ident": "Bogeonso",
+   "term": "<<보건소>>"
+  },
+  {
+   "ident": "Bogeonuiryoin",
+   "term": "<<보건의료인>>"
+  },
+  {
+   "ident": "Bogeonuiryojawongwanrisahang",
+   "term": "<<보건의료자원관리사항>>"
+  },
+  {
+   "ident": "Bogo",
+   "term": "<<보고>>"
+  },
+  {
+   "ident": "Boho",
+   "term": "<<보호>>"
+  },
+  {
+   "ident": "Boho1",
+   "term": "<<보호/1>>"
+  },
+  {
+   "ident": "Buryeong",
+   "term": "<<부령>>"
+  },
+  {
+   "ident": "Buuisahang",
+   "term": "<<부의사항>>"
+  },
+  {
+   "ident": "Bujeongjijeong",
+   "term": "<<부정지정>>"
+  },
+  {
+   "ident": "Bujeongjijeong1",
+   "term": "<<부정지정/1>>"
+  },
+  {
+   "ident": "Buhap",
+   "term": "<<부합>>"
+  },
+  {
+   "ident": "Bungwajeonmunwiwonhoe",
+   "term": "<<분과전문위원회>>"
+  },
+  {
+   "ident": "Bimil",
+   "term": "<<비밀>>"
+  },
+  {
+   "ident": "Biyongjiwon",
+   "term": "<<비용지원>>"
+  },
+  {
+   "ident": "Biyongjiwon4",
+   "term": "<<비용지원/4>>"
+  },
+  {
+   "ident": "Sasaenghwalbimil",
+   "term": "<<사생활비밀>>"
+  },
+  {
+   "ident": "Sahangwibaneopmu",
+   "term": "<<사항위반업무>>"
+  },
+  {
+   "ident": "Sahugwanri",
+   "term": "<<사후관리>>"
+  },
+  {
+   "ident": "Sahugwanrisahang",
+   "term": "<<사후관리사항>>"
+  },
+  {
+   "ident": "Sahujochi",
+   "term": "<<사후조치>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Sangimwiwonhoe",
+   "term": "<<상임위원회>>"
+  },
+  {
+   "ident": "Sangho",
+   "term": "<<상호>>"
+  },
+  {
+   "ident": "Seolchi",
+   "term": "<<설치>>"
+  },
+  {
+   "ident": "Sebusahang",
+   "term": "<<세부사항>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Sosok",
+   "term": "<<소속>>"
+  },
+  {
+   "ident": "Sosokgigwanjang",
+   "term": "<<소속기관장>>"
+  },
+  {
+   "ident": "Sugeom",
+   "term": "<<수검>>"
+  },
+  {
+   "ident": "Sugeomja",
+   "term": "<<수검자>>"
+  },
+  {
+   "ident": "Sugeomja1",
+   "term": "<<수검자/1>>"
+  },
+  {
+   "ident": "Surip",
+   "term": "<<수립>>"
+  },
+  {
+   "ident": "Suhaeng",
+   "term": "<<수행>>"
+  },
+  {
+   "ident": "Suhaeng1",
+   "term": "<<수행/1>>"
+  },
+  {
+   "ident": "Sidosigungucheongjang",
+   "term": "<<시도시군구청장>>"
+  },
+  {
+   "ident": "Sidojisa",
+   "term": "<<시도지사>>"
+  },
+  {
+   "ident": "Sihaeng",
+   "term": "<<시행>>"
+  },
+  {
+   "ident": "Sihaeng1",
+   "term": "<<시행/1>>"
+  },
+  {
+   "ident": "Simui",
+   "term": "<<심의>>"
+  },
+  {
+   "ident": "Eoteum",
+   "term": "<<얻음>>"
+  },
+  {
+   "ident": "Eopmu",
+   "term": "<<업무>>"
+  },
+  {
+   "ident": "Eopmusanginji",
+   "term": "<<업무상인지>>"
+  },
+  {
+   "ident": "Eopmujeongji",
+   "term": "<<업무정지>>"
+  },
+  {
+   "ident": "Yesan",
+   "term": "<<예산>>"
+  },
+  {
+   "ident": "Yocheong",
+   "term": "<<요청>>"
+  },
+  {
+   "ident": "Yocheong1",
+   "term": "<<요청/1>>"
+  },
+  {
+   "ident": "Usugeomjingigwan",
+   "term": "<<우수검진기관>>"
+  },
+  {
+   "ident": "Unyeongsahang",
+   "term": "<<운영사항>>"
+  },
+  {
+   "ident": "Wiwonjang",
+   "term": "<<위원장>>"
+  },
+  {
+   "ident": "Wiwonhoe",
+   "term": "<<위원회>>"
+  },
+  {
+   "ident": "Wiwonhoegeonui",
+   "term": "<<위원회건의>>"
+  },
+  {
+   "ident": "Wiwonhoegeonui1",
+   "term": "<<위원회건의/1>>"
+  },
+  {
+   "ident": "Wiwonhoeeopmu",
+   "term": "<<위원회업무>>"
+  },
+  {
+   "ident": "Wiim",
+   "term": "<<위임>>"
+  },
+  {
+   "ident": "Wiimgwonhan",
+   "term": "<<위임권한>>"
+  },
+  {
+   "ident": "Witak",
+   "term": "<<위탁>>"
+  },
+  {
+   "ident": "Witakeopmu",
+   "term": "<<위탁업무>>"
+  },
+  {
+   "ident": "Witakeopmujongsa",
+   "term": "<<위탁업무종사>>"
+  },
+  {
+   "ident": "Eunghada",
+   "term": "<<응하다>>"
+  },
+  {
+   "ident": "Uiryogigwan",
+   "term": "<<의료기관>>"
+  },
+  {
+   "ident": "Uimu",
+   "term": "<<의무>>"
+  },
+  {
+   "ident": "Ingandaunsaenghwalbojang",
+   "term": "<<인간다운생활보장>>"
+  },
+  {
+   "ident": "Ilbu",
+   "term": "<<일부>>"
+  },
+  {
+   "ident": "Immyeongwichok",
+   "term": "<<임명위촉>>"
+  },
+  {
+   "ident": "Jaryo",
+   "term": "<<자료>>"
+  },
+  {
+   "ident": "Jawonjodalgwanri",
+   "term": "<<자원조달관리>>"
+  },
+  {
+   "ident": "Jeonmunga",
+   "term": "<<전문가>>"
+  },
+  {
+   "ident": "Jeonmungigwandanche",
+   "term": "<<전문기관단체>>"
+  },
+  {
+   "ident": "Jeonmunjeoksahang",
+   "term": "<<전문적사항>>"
+  },
+  {
+   "ident": "Jeongdang",
+   "term": "<<정당>>"
+  },
+  {
+   "ident": "Jeongham",
+   "term": "<<정함>>"
+  },
+  {
+   "ident": "Jeongham1",
+   "term": "<<정함/1>>"
+  },
+  {
+   "ident": "Jegongbateum",
+   "term": "<<제공받음>>"
+  },
+  {
+   "ident": "Jegongyocheongbatda",
+   "term": "<<제공요청받다>>"
+  },
+  {
+   "ident": "Jedogaeseonyeongu",
+   "term": "<<제도개선연구>>"
+  },
+  {
+   "ident": "Jejeonggaejeong",
+   "term": "<<제정개정>>"
+  },
+  {
+   "ident": "Jejeonggaejeong1",
+   "term": "<<제정개정/1>>"
+  },
+  {
+   "ident": "Jogibalgyeon",
+   "term": "<<조기발견>>"
+  },
+  {
+   "ident": "Josayeongusaeop",
+   "term": "<<조사연구사업>>"
+  },
+  {
+   "ident": "Jonghapgyehoek",
+   "term": "<<종합계획>>"
+  },
+  {
+   "ident": "Junganghaengjeonggigwanjang",
+   "term": "<<중앙행정기관장>>"
+  },
+  {
+   "ident": "Jungyosahang",
+   "term": "<<중요사항>>"
+  },
+  {
+   "ident": "Jibangjachidanche",
+   "term": "<<지방자치단체>>"
+  },
+  {
+   "ident": "Jiyeoksahoegeongangjeungjin",
+   "term": "<<지역사회건강증진>>"
+  },
+  {
+   "ident": "Jiwon",
+   "term": "<<지원>>"
+  },
+  {
+   "ident": "Jiwon1",
+   "term": "<<지원/1>>"
+  },
+  {
+   "ident": "Jiwonganeung",
+   "term": "<<지원가능>>"
+  },
+  {
+   "ident": "Jijeong",
+   "term": "<<지정>>"
+  },
+  {
+   "ident": "Jijeong1",
+   "term": "<<지정/1>>"
+  },
+  {
+   "ident": "Jijeonggijunjeolcha",
+   "term": "<<지정기준절차>>"
+  },
+  {
+   "ident": "Jijeongbateulsueopeum",
+   "term": "<<지정받을수없음>>"
+  },
+  {
+   "ident": "Jijeongchwiso",
+   "term": "<<지정취소>>"
+  },
+  {
+   "ident": "Jijeongchwisodoengeomjingigwan",
+   "term": "<<지정취소된검진기관>>"
+  },
+  {
+   "ident": "Jikmusuhaengpilyo",
+   "term": "<<직무수행필요>>"
+  },
+  {
+   "ident": "Jilgwanrisahugwanrisahang",
+   "term": "<<질관리사후관리사항>>"
+  },
+  {
+   "ident": "Jilbyeong",
+   "term": "<<질병>>"
+  },
+  {
+   "ident": "Jilbyeonggwanricheongjang",
+   "term": "<<질병관리청장>>"
+  },
+  {
+   "ident": "Jilbyeongjogibalgyeon",
+   "term": "<<질병조기발견>>"
+  },
+  {
+   "ident": "Chamseok",
+   "term": "<<참석>>"
+  },
+  {
+   "ident": "Cheobunhagoja",
+   "term": "<<처분하고자>>"
+  },
+  {
+   "ident": "Cheonggu",
+   "term": "<<청구>>"
+  },
+  {
+   "ident": "Cheonggusimsajigeupsahang",
+   "term": "<<청구심사지급사항>>"
+  },
+  {
+   "ident": "Cheongmun",
+   "term": "<<청문>>"
+  },
+  {
+   "ident": "Cheongmunsilsi",
+   "term": "<<청문실시>>"
+  },
+  {
+   "ident": "Choesohanyocheong",
+   "term": "<<최소한요청>>"
+  },
+  {
+   "ident": "Choesohanyocheong1",
+   "term": "<<최소한요청/1>>"
+  },
+  {
+   "ident": "Chujingyehoekbangbeop",
+   "term": "<<추진계획방법>>"
+  },
+  {
+   "ident": "Chwiso",
+   "term": "<<취소>>"
+  },
+  {
+   "ident": "Chwisonal",
+   "term": "<<취소날>>"
+  },
+  {
+   "ident": "Chimhae",
+   "term": "<<침해>>"
+  },
+  {
+   "ident": "Tonggyebalpyo",
+   "term": "<<통계발표>>"
+  },
+  {
+   "ident": "Tonggyesaengsan",
+   "term": "<<통계생산>>"
+  },
+  {
+   "ident": "Pyeonggagyeolgwa",
+   "term": "<<평가결과>>"
+  },
+  {
+   "ident": "Pyeonggaeopmu",
+   "term": "<<평가업무>>"
+  },
+  {
+   "ident": "Pyeonggajeolcha",
+   "term": "<<평가절차>>"
+  },
+  {
+   "ident": "Pyeonggahangmok",
+   "term": "<<평가항목>>"
+  },
+  {
+   "ident": "Poham",
+   "term": "<<포함>>"
+  },
+  {
+   "ident": "Pilyobiyong",
+   "term": "<<필요비용>>"
+  },
+  {
+   "ident": "Pilyosahang",
+   "term": "<<필요사항>>"
+  },
+  {
+   "ident": "Haedang",
+   "term": "<<해당>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Hyeopryeok",
+   "term": "<<협력>>"
+  },
+  {
+   "ident": "Hyeopryeok1",
+   "term": "<<협력/1>>"
+  },
+  {
+   "ident": "Hyeopui",
+   "term": "<<협의>>"
+  },
+  {
+   "ident": "Hyeong",
+   "term": "<<형>>"
+  },
+  {
+   "ident": "Hyeongbeopjeokyongdaesang",
+   "term": "<<형법적용대상>>"
+  },
+  {
+   "ident": "Hwalyong",
+   "term": "<<활용>>"
+  },
+  {
+   "ident": "Hwalyong1",
+   "term": "<<활용/1>>"
+  },
+  {
+   "ident": "Hyogwajego",
+   "term": "<<효과제고>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

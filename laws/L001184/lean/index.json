@@ -1,0 +1,114 @@
+{
+ "decls": [
+  {
+   "article": "L001184.A1",
+   "human": {
+    "end": 91,
+    "file": "laws/L001184/lean/human.lean",
+    "start": 81
+   },
+   "name": "Lawlean.Sym.L001184.A1.N1",
+   "norm_id": "A1.N1",
+   "pure": {
+    "end": 86,
+    "file": "laws/L001184/lean/pure.lean",
+    "start": 81
+   }
+  },
+  {
+   "article": "L001184.A2",
+   "fixes": {
+    "auto_declared": 2,
+    "implicit_exists": 3
+   },
+   "human": {
+    "end": 105,
+    "file": "laws/L001184/lean/human.lean",
+    "start": 93
+   },
+   "name": "Lawlean.Sym.L001184.A2.N1",
+   "norm_id": "A2.N1",
+   "pure": {
+    "end": 94,
+    "file": "laws/L001184/lean/pure.lean",
+    "start": 88
+   }
+  },
+  {
+   "article": "L001184.A3",
+   "human": {
+    "end": 117,
+    "file": "laws/L001184/lean/human.lean",
+    "start": 107
+   },
+   "name": "Lawlean.Sym.L001184.A3.N1",
+   "norm_id": "A3.N1",
+   "pure": {
+    "end": 101,
+    "file": "laws/L001184/lean/pure.lean",
+    "start": 96
+   }
+  },
+  {
+   "article": "L001184.A3",
+   "human": {
+    "end": 128,
+    "file": "laws/L001184/lean/human.lean",
+    "start": 119
+   },
+   "name": "Lawlean.Sym.L001184.A3.N2",
+   "norm_id": "A3.N2",
+   "pure": {
+    "end": 108,
+    "file": "laws/L001184/lean/pure.lean",
+    "start": 103
+   }
+  },
+  {
+   "article": "L001184.A3",
+   "human": {
+    "end": 140,
+    "file": "laws/L001184/lean/human.lean",
+    "start": 130
+   },
+   "name": "Lawlean.Sym.L001184.A3.N3",
+   "norm_id": "A3.N3",
+   "pure": {
+    "end": 115,
+    "file": "laws/L001184/lean/pure.lean",
+    "start": 110
+   }
+  },
+  {
+   "article": "L001184.A3_2",
+   "human": {
+    "end": 152,
+    "file": "laws/L001184/lean/human.lean",
+    "start": 142
+   },
+   "name": "Lawlean.Sym.L001184.A3_2.N1",
+   "norm_id": "A3_2.N1",
+   "pure": {
+    "end": 122,
+    "file": "laws/L001184/lean/pure.lean",
+    "start": 117
+   }
+  },
+  {
+   "article": "L001184.A3_2",
+   "human": {
+    "end": 164,
+    "file": "laws/L001184/lean/human.lean",
+    "start": 154
+   },
+   "name": "Lawlean.Sym.L001184.A3_2.N2",
+   "norm_id": "A3_2.N2",
+   "pure": {
+    "end": 129,
+    "file": "laws/L001184/lean/pure.lean",
+    "start": 124
+   }
+  }
+ ],
+ "schema": "lawlean.lean_index/v1"
+}

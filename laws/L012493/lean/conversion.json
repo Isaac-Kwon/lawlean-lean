@@ -1,0 +1,653 @@
+{
+ "entries": [
+  {
+   "ident": "T2nyeon",
+   "term": "<<2년>>"
+  },
+  {
+   "ident": "T3nyeon",
+   "term": "<<3년>>"
+  },
+  {
+   "ident": "Gamsa",
+   "term": "<<감사>>"
+  },
+  {
+   "ident": "Gamsa1",
+   "term": "<<감사/1>>"
+  },
+  {
+   "ident": "Geomsa",
+   "term": "<<검사>>"
+  },
+  {
+   "ident": "Geomsa2",
+   "term": "<<검사/2>>"
+  },
+  {
+   "ident": "Gyeolsanseo",
+   "term": "<<결산서>>"
+  },
+  {
+   "ident": "Gyeongbi",
+   "term": "<<경비>>"
+  },
+  {
+   "ident": "Goui",
+   "term": "<<고의>>"
+  },
+  {
+   "ident": "Gonggobangbeopgijae",
+   "term": "<<공고방법기재>>"
+  },
+  {
+   "ident": "Gongmuwon",
+   "term": "<<공무원>>"
+  },
+  {
+   "ident": "Gwataeryo",
+   "term": "<<과태료>>"
+  },
+  {
+   "ident": "Gwataeryobugwadaesang",
+   "term": "<<과태료부과대상>>"
+  },
+  {
+   "ident": "Gwataeryosihaengbangbeop",
+   "term": "<<과태료시행방법>>"
+  },
+  {
+   "ident": "Gwanryeonsaeop",
+   "term": "<<관련사업>>"
+  },
+  {
+   "ident": "Gukmin",
+   "term": "<<국민>>"
+  },
+  {
+   "ident": "Gukminbogeonjeungjin",
+   "term": "<<국민보건증진>>"
+  },
+  {
+   "ident": "Gigan",
+   "term": "<<기간>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Gisuljiwon",
+   "term": "<<기술지원>>"
+  },
+  {
+   "ident": "Naebugyujeonggijae",
+   "term": "<<내부규정기재>>"
+  },
+  {
+   "ident": "Naebugyujeongsahang",
+   "term": "<<내부규정사항>>"
+  },
+  {
+   "ident": "Nuseol",
+   "term": "<<누설>>"
+  },
+  {
+   "ident": "Nuseol1",
+   "term": "<<누설/1>>"
+  },
+  {
+   "ident": "Danwi1nyeon",
+   "term": "<<단위1년>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Doyong",
+   "term": "<<도용>>"
+  },
+  {
+   "ident": "Ttareunda",
+   "term": "<<따른다>>"
+  },
+  {
+   "ident": "Myeongryeong",
+   "term": "<<명령>>"
+  },
+  {
+   "ident": "Myeongryeong2",
+   "term": "<<명령/2>>"
+  },
+  {
+   "ident": "Myeongchinggijae",
+   "term": "<<명칭기재>>"
+  },
+  {
+   "ident": "Myeongchingsayong",
+   "term": "<<명칭사용>>"
+  },
+  {
+   "ident": "Myeongchingsayong1",
+   "term": "<<명칭사용/1>>"
+  },
+  {
+   "ident": "Myeongchingsayongwiban",
+   "term": "<<명칭사용위반>>"
+  },
+  {
+   "ident": "Mokjeokgijae",
+   "term": "<<목적기재>>"
+  },
+  {
+   "ident": "Beopryeong",
+   "term": "<<법령>>"
+  },
+  {
+   "ident": "Beopryeongsuhaengsaeop",
+   "term": "<<법령수행사업>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Beopin",
+   "term": "<<법인>>"
+  },
+  {
+   "ident": "Beopineuroseongrip",
+   "term": "<<법인으로성립>>"
+  },
+  {
+   "ident": "Byeongyeonghada",
+   "term": "<<변경하다>>"
+  },
+  {
+   "ident": "Bogo",
+   "term": "<<보고>>"
+  },
+  {
+   "ident": "Bogobateum",
+   "term": "<<보고받음>>"
+  },
+  {
+   "ident": "Boyeojum",
+   "term": "<<보여줌>>"
+  },
+  {
+   "ident": "Bojo",
+   "term": "<<보조>>"
+  },
+  {
+   "ident": "Bojogeum",
+   "term": "<<보조금>>"
+  },
+  {
+   "ident": "Bugwajingsu",
+   "term": "<<부과징수>>"
+  },
+  {
+   "ident": "Budeukisayu",
+   "term": "<<부득이사유>>"
+  },
+  {
+   "ident": "Busokgigwan",
+   "term": "<<부속기관>>"
+  },
+  {
+   "ident": "Bimil",
+   "term": "<<비밀>>"
+  },
+  {
+   "ident": "Bimilnuseol",
+   "term": "<<비밀누설>>"
+  },
+  {
+   "ident": "Saram",
+   "term": "<<사람>>"
+  },
+  {
+   "ident": "Saeop",
+   "term": "<<사업>>"
+  },
+  {
+   "ident": "Saeopgyehoekseo",
+   "term": "<<사업계획서>>"
+  },
+  {
+   "ident": "Saeopsuhaeng",
+   "term": "<<사업수행>>"
+  },
+  {
+   "ident": "Saeopsiljeok",
+   "term": "<<사업실적>>"
+  },
+  {
+   "ident": "Saeopyeondo",
+   "term": "<<사업연도>>"
+  },
+  {
+   "ident": "Saeopyesangyeolsansahang",
+   "term": "<<사업예산결산사항>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Sangimimwon",
+   "term": "<<상임임원>>"
+  },
+  {
+   "ident": "Sangimimwonsu",
+   "term": "<<상임임원수>>"
+  },
+  {
+   "ident": "Seonimdeungsahang",
+   "term": "<<선임등사항>>"
+  },
+  {
+   "ident": "Seolrip",
+   "term": "<<설립>>"
+  },
+  {
+   "ident": "Seolrip1",
+   "term": "<<설립/1>>"
+  },
+  {
+   "ident": "Seolchi",
+   "term": "<<설치>>"
+  },
+  {
+   "ident": "Sebusahang",
+   "term": "<<세부사항>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Soyu",
+   "term": "<<소유>>"
+  },
+  {
+   "ident": "Sojaejigijae",
+   "term": "<<소재지기재>>"
+  },
+  {
+   "ident": "Sojip",
+   "term": "<<소집>>"
+  },
+  {
+   "ident": "Su4",
+   "term": "<<수4>>"
+  },
+  {
+   "ident": "Suipgeum",
+   "term": "<<수입금>>"
+  },
+  {
+   "ident": "Suhaeng",
+   "term": "<<수행>>"
+  },
+  {
+   "ident": "Seungin",
+   "term": "<<승인>>"
+  },
+  {
+   "ident": "Seunginbatda",
+   "term": "<<승인받다>>"
+  },
+  {
+   "ident": "Sijeongmyeongryeong",
+   "term": "<<시정명령>>"
+  },
+  {
+   "ident": "Siheomjosayeongu",
+   "term": "<<시험조사연구>>"
+  },
+  {
+   "ident": "Sikpum",
+   "term": "<<식품>>"
+  },
+  {
+   "ident": "Sikpumanjeongwanriinjeung",
+   "term": "<<식품안전관리인증>>"
+  },
+  {
+   "ident": "Sikpumuiyakpumanjeoncheojang",
+   "term": "<<식품의약품안전처장>>"
+  },
+  {
+   "ident": "Sikpumuiyakpumanjeoncheojangjeongham",
+   "term": "<<식품의약품안전처장정함>>"
+  },
+  {
+   "ident": "Sikpumjeopgaekwisaengdeunggeupjijeong",
+   "term": "<<식품접객위생등급지정>>"
+  },
+  {
+   "ident": "Sikpumchuksanmulinjeungsaeop",
+   "term": "<<식품축산물인증사업>>"
+  },
+  {
+   "ident": "Anjeongwanriinjeungjakeopjanginjeung",
+   "term": "<<안전관리인증작업장인증>>"
+  },
+  {
+   "ident": "Anjeongwanrijiwonsaeop",
+   "term": "<<안전관리지원사업>>"
+  },
+  {
+   "ident": "Eopmujiphaenggijae",
+   "term": "<<업무집행기재>>"
+  },
+  {
+   "ident": "Yeonim",
+   "term": "<<연임>>"
+  },
+  {
+   "ident": "Yesanseo",
+   "term": "<<예산서>>"
+  },
+  {
+   "ident": "Unyeong",
+   "term": "<<운영>>"
+  },
+  {
+   "ident": "Unyeongsahanggijae",
+   "term": "<<운영사항기재>>"
+  },
+  {
+   "ident": "Wonjang",
+   "term": "<<원장>>"
+  },
+  {
+   "ident": "Wonjangyocheongsahang",
+   "term": "<<원장요청사항>>"
+  },
+  {
+   "ident": "Wibeopbudangsasil",
+   "term": "<<위법부당사실>>"
+  },
+  {
+   "ident": "Wiimdoenjeolcha",
+   "term": "<<위임된절차>>"
+  },
+  {
+   "ident": "Witaksaeop",
+   "term": "<<위탁사업>>"
+  },
+  {
+   "ident": "Inae",
+   "term": "<<이내>>"
+  },
+  {
+   "ident": "Isa",
+   "term": "<<이사>>"
+  },
+  {
+   "ident": "Isa1",
+   "term": "<<이사/1>>"
+  },
+  {
+   "ident": "Isahoe",
+   "term": "<<이사회>>"
+  },
+  {
+   "ident": "Isahoe1",
+   "term": "<<이사회/1>>"
+  },
+  {
+   "ident": "Isahoegijae",
+   "term": "<<이사회기재>>"
+  },
+  {
+   "ident": "Inga",
+   "term": "<<인가>>"
+  },
+  {
+   "ident": "Inryeokyangseonggyoyuk",
+   "term": "<<인력양성교육>>"
+  },
+  {
+   "ident": "Injeungwon",
+   "term": "<<인증원>>"
+  },
+  {
+   "ident": "Injeungwonmyeongching",
+   "term": "<<인증원명칭>>"
+  },
+  {
+   "ident": "Injeungwonsaeop",
+   "term": "<<인증원사업>>"
+  },
+  {
+   "ident": "Injeungwonimjikwon",
+   "term": "<<인증원임직원>>"
+  },
+  {
+   "ident": "Injeungwonjikwon",
+   "term": "<<인증원직원>>"
+  },
+  {
+   "ident": "Imgi",
+   "term": "<<임기>>"
+  },
+  {
+   "ident": "Immyeon",
+   "term": "<<임면>>"
+  },
+  {
+   "ident": "Imwon",
+   "term": "<<임원>>"
+  },
+  {
+   "ident": "Imwonseonimhaeimsahang",
+   "term": "<<임원선임해임사항>>"
+  },
+  {
+   "ident": "Imwonsu",
+   "term": "<<임원수>>"
+  },
+  {
+   "ident": "Imjikwon",
+   "term": "<<임직원>>"
+  },
+  {
+   "ident": "Imjikwongijae",
+   "term": "<<임직원기재>>"
+  },
+  {
+   "ident": "Jakseong",
+   "term": "<<작성>>"
+  },
+  {
+   "ident": "Jangso",
+   "term": "<<장소>>"
+  },
+  {
+   "ident": "Jaedanbeopin",
+   "term": "<<재단법인>>"
+  },
+  {
+   "ident": "Jaedanbeopingyujeongjunyong",
+   "term": "<<재단법인규정준용>>"
+  },
+  {
+   "ident": "Jaesancheobunsahang",
+   "term": "<<재산처분사항>>"
+  },
+  {
+   "ident": "Jaesanhoegyegijae",
+   "term": "<<재산회계기재>>"
+  },
+  {
+   "ident": "Jeonggwan",
+   "term": "<<정관>>"
+  },
+  {
+   "ident": "Jeonggwan1",
+   "term": "<<정관/1>>"
+  },
+  {
+   "ident": "Jeonggwanbyeongyeong",
+   "term": "<<정관변경>>"
+  },
+  {
+   "ident": "Jeonggwanbyeongyeonggijae",
+   "term": "<<정관변경기재>>"
+  },
+  {
+   "ident": "Jeonggwanbyeongyeongsahang",
+   "term": "<<정관변경사항>>"
+  },
+  {
+   "ident": "Jeonggwansaeop",
+   "term": "<<정관사업>>"
+  },
+  {
+   "ident": "Jeonggwaneurojeongham",
+   "term": "<<정관으로정함>>"
+  },
+  {
+   "ident": "Jeonggwanjeonghaneunba",
+   "term": "<<정관정하는바>>"
+  },
+  {
+   "ident": "Jeonggwanjeongham",
+   "term": "<<정관정함>>"
+  },
+  {
+   "ident": "Jeonggwanpohamsahang",
+   "term": "<<정관포함사항>>"
+  },
+  {
+   "ident": "Jeongbojegonghongbo",
+   "term": "<<정보제공홍보>>"
+  },
+  {
+   "ident": "Jeongbu",
+   "term": "<<정부>>"
+  },
+  {
+   "ident": "Jeonghada",
+   "term": "<<정하다>>"
+  },
+  {
+   "ident": "Je1hangettara",
+   "term": "<<제1항에따라>>"
+  },
+  {
+   "ident": "Judoensamusosojaeji",
+   "term": "<<주된사무소소재지>>"
+  },
+  {
+   "ident": "Jungyounyeongsahang",
+   "term": "<<중요운영사항>>"
+  },
+  {
+   "ident": "Jeungpyo",
+   "term": "<<증표>>"
+  },
+  {
+   "ident": "Jibangjachidanche",
+   "term": "<<지방자치단체>>"
+  },
+  {
+   "ident": "Jiwon",
+   "term": "<<지원>>"
+  },
+  {
+   "ident": "Jiwonsaeop",
+   "term": "<<지원사업>>"
+  },
+  {
+   "ident": "Jijachewitaksaeop",
+   "term": "<<지자체위탁사업>>"
+  },
+  {
+   "ident": "Jikmudaehaeng",
+   "term": "<<직무대행>>"
+  },
+  {
+   "ident": "Jikmusangalgedoem",
+   "term": "<<직무상알게됨>>"
+  },
+  {
+   "ident": "Jikmusuhaengganeung",
+   "term": "<<직무수행가능>>"
+  },
+  {
+   "ident": "Jiphaeng",
+   "term": "<<집행>>"
+  },
+  {
+   "ident": "Cheojangseungin",
+   "term": "<<처장승인>>"
+  },
+  {
+   "ident": "Chuksanmul",
+   "term": "<<축산물>>"
+  },
+  {
+   "ident": "Chulseok",
+   "term": "<<출석>>"
+  },
+  {
+   "ident": "Chulip",
+   "term": "<<출입>>"
+  },
+  {
+   "ident": "Chulipgeomsa",
+   "term": "<<출입검사>>"
+  },
+  {
+   "ident": "Chulipgeomsajung",
+   "term": "<<출입검사중>>"
+  },
+  {
+   "ident": "Chuljangso",
+   "term": "<<출장소>>"
+  },
+  {
+   "ident": "Tonggyeiryeokgwanri",
+   "term": "<<통계이력관리>>"
+  },
+  {
+   "ident": "Hanguksikpumanjeongwanriinjeungwon",
+   "term": "<<한국식품안전관리인증원>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Hyeonjisilsasaeop",
+   "term": "<<현지실사사업>>"
+  },
+  {
+   "ident": "Hyeong",
+   "term": "<<형>>"
+  },
+  {
+   "ident": "Hyeongbeopjeokyongdaesang",
+   "term": "<<형법적용대상>>"
+  },
+  {
+   "ident": "Hoegyeyeondo",
+   "term": "<<회계연도>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

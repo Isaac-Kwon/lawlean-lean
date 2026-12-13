@@ -1,0 +1,981 @@
+{
+ "entries": [
+  {
+   "ident": "T30ilinae",
+   "term": "<<30일이내>>"
+  },
+  {
+   "ident": "T3nyeon",
+   "term": "<<3년>>"
+  },
+  {
+   "ident": "T6gaewolinae",
+   "term": "<<6개월이내>>"
+  },
+  {
+   "ident": "Gakhohaedangja",
+   "term": "<<각호해당자>>"
+  },
+  {
+   "ident": "Gaengsin",
+   "term": "<<갱신>>"
+  },
+  {
+   "ident": "Gaengsin1",
+   "term": "<<갱신/1>>"
+  },
+  {
+   "ident": "Geojitbujeongjijeong",
+   "term": "<<거짓부정지정>>"
+  },
+  {
+   "ident": "Geomsa",
+   "term": "<<검사>>"
+  },
+  {
+   "ident": "Gyeongmihansahangbyeongyeong",
+   "term": "<<경미한사항변경>>"
+  },
+  {
+   "ident": "Gyeongbijiwon",
+   "term": "<<경비지원>>"
+  },
+  {
+   "ident": "Gyeongu",
+   "term": "<<경우>>"
+  },
+  {
+   "ident": "Gyesok",
+   "term": "<<계속>>"
+  },
+  {
+   "ident": "Gyeyak",
+   "term": "<<계약>>"
+  },
+  {
+   "ident": "Gosi",
+   "term": "<<고시>>"
+  },
+  {
+   "ident": "Goui",
+   "term": "<<고의>>"
+  },
+  {
+   "ident": "Gonggonggigwan",
+   "term": "<<공공기관>>"
+  },
+  {
+   "ident": "Gongmuwon",
+   "term": "<<공무원>>"
+  },
+  {
+   "ident": "Gongyu",
+   "term": "<<공유>>"
+  },
+  {
+   "ident": "Gongyugongdonghwalyonggeorae",
+   "term": "<<공유공동활용거래>>"
+  },
+  {
+   "ident": "Gongpyo",
+   "term": "<<공표>>"
+  },
+  {
+   "ident": "Gongpyo1",
+   "term": "<<공표/1>>"
+  },
+  {
+   "ident": "Gongpyobangbeop",
+   "term": "<<공표방법>>"
+  },
+  {
+   "ident": "Gwataeryo",
+   "term": "<<과태료>>"
+  },
+  {
+   "ident": "Gwangyegigwan",
+   "term": "<<관계기관>>"
+  },
+  {
+   "ident": "Gwangyein",
+   "term": "<<관계인>>"
+  },
+  {
+   "ident": "Gwangyejunganghaengjeonggigwanuijangdeung",
+   "term": "<<관계중앙행정기관의장등>>"
+  },
+  {
+   "ident": "Gwangyejunganghaengjeonggigwanjang",
+   "term": "<<관계중앙행정기관장>>"
+  },
+  {
+   "ident": "Gwangyejunganghaengjeonggigwanjangdeung",
+   "term": "<<관계중앙행정기관장등>>"
+  },
+  {
+   "ident": "Gwanryeonjaehwaseobiseu",
+   "term": "<<관련재화서비스>>"
+  },
+  {
+   "ident": "Gwanhal",
+   "term": "<<관할>>"
+  },
+  {
+   "ident": "Gyoyukhunryeon",
+   "term": "<<교육훈련>>"
+  },
+  {
+   "ident": "Gyoyukhunryeonbulihaeng",
+   "term": "<<교육훈련불이행>>"
+  },
+  {
+   "ident": "Gyoyukhunryeonsilsi",
+   "term": "<<교육훈련실시>>"
+  },
+  {
+   "ident": "Gyoyukhunryeonsilsi1",
+   "term": "<<교육훈련실시/1>>"
+  },
+  {
+   "ident": "Gumaenoryeok",
+   "term": "<<구매노력>>"
+  },
+  {
+   "ident": "Gumaenoryeok1",
+   "term": "<<구매노력/1>>"
+  },
+  {
+   "ident": "Gumaechokjinjochiyocheong",
+   "term": "<<구매촉진조치요청>>"
+  },
+  {
+   "ident": "Gumaechokjinjochiyocheong1",
+   "term": "<<구매촉진조치요청/1>>"
+  },
+  {
+   "ident": "Gucheongjang",
+   "term": "<<구청장>>"
+  },
+  {
+   "ident": "Gukga",
+   "term": "<<국가>>"
+  },
+  {
+   "ident": "Gukgadeiteocheojang",
+   "term": "<<국가데이터처장>>"
+  },
+  {
+   "ident": "Gukgadeiteocheohyeopui",
+   "term": "<<국가데이터처협의>>"
+  },
+  {
+   "ident": "Gukmin",
+   "term": "<<국민>>"
+  },
+  {
+   "ident": "Gwonhanjeungpyo",
+   "term": "<<권한증표>>"
+  },
+  {
+   "ident": "Geurinbaio",
+   "term": "<<그린바이오>>"
+  },
+  {
+   "ident": "Geurinbaiogieop",
+   "term": "<<그린바이오기업>>"
+  },
+  {
+   "ident": "Geurinbaiogieopjiwon",
+   "term": "<<그린바이오기업지원>>"
+  },
+  {
+   "ident": "Geurinbaiobunyajeonmuninryeok",
+   "term": "<<그린바이오분야전문인력>>"
+  },
+  {
+   "ident": "Geurinbaiosaneop",
+   "term": "<<그린바이오산업>>"
+  },
+  {
+   "ident": "Geurinbaiosaneopgwanryeondeiteo",
+   "term": "<<그린바이오산업관련데이터>>"
+  },
+  {
+   "ident": "Geurinbaiosaneopgwanryeonbencheogieop",
+   "term": "<<그린바이오산업관련벤처기업>>"
+  },
+  {
+   "ident": "Geurinbaiosaneopgwanryeonchangeop",
+   "term": "<<그린바이오산업관련창업>>"
+  },
+  {
+   "ident": "Geurinbaiosaneopyeongwigieop",
+   "term": "<<그린바이오산업영위기업>>"
+  },
+  {
+   "ident": "Geurinbaiosaneopyeongwija",
+   "term": "<<그린바이오산업영위자>>"
+  },
+  {
+   "ident": "Geurinbaiosaneopyukseong",
+   "term": "<<그린바이오산업육성>>"
+  },
+  {
+   "ident": "Geurinbaiosaneopyukseongteukbyeolgyujeong",
+   "term": "<<그린바이오산업육성특별규정>>"
+  },
+  {
+   "ident": "Geurinbaiosojae",
+   "term": "<<그린바이오소재>>"
+  },
+  {
+   "ident": "Geurinbaiojepum",
+   "term": "<<그린바이오제품>>"
+  },
+  {
+   "ident": "Geurinbaiojepumsiljeung",
+   "term": "<<그린바이오제품실증>>"
+  },
+  {
+   "ident": "Geurinbaiojepumpanrojiwon",
+   "term": "<<그린바이오제품판로지원>>"
+  },
+  {
+   "ident": "Gigan",
+   "term": "<<기간>>"
+  },
+  {
+   "ident": "Gigan2",
+   "term": "<<기간/2>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Gibongyehoek",
+   "term": "<<기본계획>>"
+  },
+  {
+   "ident": "Gisulgaebalchokjin",
+   "term": "<<기술개발촉진>>"
+  },
+  {
+   "ident": "Gipi",
+   "term": "<<기피>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Noryeok",
+   "term": "<<노력>>"
+  },
+  {
+   "ident": "Noryeok1",
+   "term": "<<노력/1>>"
+  },
+  {
+   "ident": "Nongrimchuksansikpumbujanggwan",
+   "term": "<<농림축산식품부장관>>"
+  },
+  {
+   "ident": "Nongrimchuksansikpumbujanggwanjijeongsahang",
+   "term": "<<농림축산식품부장관지정사항>>"
+  },
+  {
+   "ident": "Nongeop",
+   "term": "<<농업>>"
+  },
+  {
+   "ident": "Nongeopsaengmyeongjawon",
+   "term": "<<농업생명자원>>"
+  },
+  {
+   "ident": "Nongeopsaengmyeongjawonyujeonchejeongbo",
+   "term": "<<농업생명자원유전체정보>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daesanggubun",
+   "term": "<<대상구분>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Daetongryeongryeongwiim",
+   "term": "<<대통령령위임>>"
+  },
+  {
+   "ident": "Daetongryeongryeongjeonguigeot",
+   "term": "<<대통령령정의것>>"
+  },
+  {
+   "ident": "Dijiteoljeonhwanjiwonsahang",
+   "term": "<<디지털전환지원사항>>"
+  },
+  {
+   "ident": "Manryo",
+   "term": "<<만료>>"
+  },
+  {
+   "ident": "Baljeongiyeo",
+   "term": "<<발전기여>>"
+  },
+  {
+   "ident": "Beolchikjeokyonggongmuwonuije",
+   "term": "<<벌칙적용공무원의제>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Beopin",
+   "term": "<<법인>>"
+  },
+  {
+   "ident": "Byeongyeongsingo",
+   "term": "<<변경신고>>"
+  },
+  {
+   "ident": "Byeongyeongsingo1",
+   "term": "<<변경신고/1>>"
+  },
+  {
+   "ident": "Bogogeojitgeobu",
+   "term": "<<보고거짓거부>>"
+  },
+  {
+   "ident": "Bogogeojitgeomsageobu",
+   "term": "<<보고거짓검사거부>>"
+  },
+  {
+   "ident": "Bogojaryojechulmyeongryeong",
+   "term": "<<보고자료제출명령>>"
+  },
+  {
+   "ident": "Bugagachijeungdae",
+   "term": "<<부가가치증대>>"
+  },
+  {
+   "ident": "Bugagachichangchul",
+   "term": "<<부가가치창출>>"
+  },
+  {
+   "ident": "Buryeong",
+   "term": "<<부령>>"
+  },
+  {
+   "ident": "Buryeongjeongham",
+   "term": "<<부령정함>>"
+  },
+  {
+   "ident": "Bujeongsingo",
+   "term": "<<부정신고>>"
+  },
+  {
+   "ident": "Bujeongjijeong",
+   "term": "<<부정지정>>"
+  },
+  {
+   "ident": "Bunmalaeksangdeunggagonghyeongtae",
+   "term": "<<분말액상등가공형태>>"
+  },
+  {
+   "ident": "Biyong",
+   "term": "<<비용>>"
+  },
+  {
+   "ident": "Saram",
+   "term": "<<사람>>"
+  },
+  {
+   "ident": "Saeop",
+   "term": "<<사업>>"
+  },
+  {
+   "ident": "Saneopgyoyukgigwan",
+   "term": "<<산업교육기관>>"
+  },
+  {
+   "ident": "Samuijilhyangsanggiyeo",
+   "term": "<<삶의질향상기여>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Saengmyeonggonghakgisuljeokyong",
+   "term": "<<생명공학기술적용>>"
+  },
+  {
+   "ident": "Saengsanjadanche",
+   "term": "<<생산자단체>>"
+  },
+  {
+   "ident": "Saengseongsujipbojonjeonsong",
+   "term": "<<생성수집보존전송>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Sojae",
+   "term": "<<소재>>"
+  },
+  {
+   "ident": "Suriganju",
+   "term": "<<수리간주>>"
+  },
+  {
+   "ident": "Surip",
+   "term": "<<수립>>"
+  },
+  {
+   "ident": "Surip1",
+   "term": "<<수립/1>>"
+  },
+  {
+   "ident": "Suripttoneunbyeongyeong",
+   "term": "<<수립또는변경>>"
+  },
+  {
+   "ident": "Suuidaebu",
+   "term": "<<수의대부>>"
+  },
+  {
+   "ident": "Suuisayongheoga",
+   "term": "<<수의사용허가>>"
+  },
+  {
+   "ident": "Suhaenghageham",
+   "term": "<<수행하게함>>"
+  },
+  {
+   "ident": "Suhaenghageham1",
+   "term": "<<수행하게함/1>>"
+  },
+  {
+   "ident": "Sidojisa",
+   "term": "<<시도지사>>"
+  },
+  {
+   "ident": "Sichaek",
+   "term": "<<시책>>"
+  },
+  {
+   "ident": "Sichaek2",
+   "term": "<<시책/2>>"
+  },
+  {
+   "ident": "Sihaeng",
+   "term": "<<시행>>"
+  },
+  {
+   "ident": "Sihaenggyehoek",
+   "term": "<<시행계획>>"
+  },
+  {
+   "ident": "Singo",
+   "term": "<<신고>>"
+  },
+  {
+   "ident": "Singo1",
+   "term": "<<신고/1>>"
+  },
+  {
+   "ident": "Singodoem",
+   "term": "<<신고됨>>"
+  },
+  {
+   "ident": "Singosuri",
+   "term": "<<신고수리>>"
+  },
+  {
+   "ident": "Singosuriyeobu",
+   "term": "<<신고수리여부>>"
+  },
+  {
+   "ident": "Singoyogeon",
+   "term": "<<신고요건>>"
+  },
+  {
+   "ident": "Singoin",
+   "term": "<<신고인>>"
+  },
+  {
+   "ident": "Sincheong",
+   "term": "<<신청>>"
+  },
+  {
+   "ident": "Siltaejosasebusahang",
+   "term": "<<실태조사세부사항>>"
+  },
+  {
+   "ident": "Siltaejosasilsi",
+   "term": "<<실태조사실시>>"
+  },
+  {
+   "ident": "Silhyeonbulga",
+   "term": "<<실현불가>>"
+  },
+  {
+   "ident": "Alrim",
+   "term": "<<알림>>"
+  },
+  {
+   "ident": "Yangseong",
+   "term": "<<양성>>"
+  },
+  {
+   "ident": "Yangseong1",
+   "term": "<<양성/1>>"
+  },
+  {
+   "ident": "Yangseongeopmu",
+   "term": "<<양성업무>>"
+  },
+  {
+   "ident": "Eopmusuhaeng",
+   "term": "<<업무수행>>"
+  },
+  {
+   "ident": "Eopmusuhaenggyeongbi",
+   "term": "<<업무수행경비>>"
+  },
+  {
+   "ident": "Eopmujeongji",
+   "term": "<<업무정지>>"
+  },
+  {
+   "ident": "Eopmujeongji1",
+   "term": "<<업무정지/1>>"
+  },
+  {
+   "ident": "Eopmujeongji3",
+   "term": "<<업무정지/3>>"
+  },
+  {
+   "ident": "Yeongugaebalsuhaeng",
+   "term": "<<연구개발수행>>"
+  },
+  {
+   "ident": "Yeongugaebalsuhaeng2",
+   "term": "<<연구개발수행/2>>"
+  },
+  {
+   "ident": "Yeongudanche",
+   "term": "<<연구단체>>"
+  },
+  {
+   "ident": "Yeongwi",
+   "term": "<<영위>>"
+  },
+  {
+   "ident": "Yesan",
+   "term": "<<예산>>"
+  },
+  {
+   "ident": "Yogeonjeolcha",
+   "term": "<<요건절차>>"
+  },
+  {
+   "ident": "Yocheong",
+   "term": "<<요청>>"
+  },
+  {
+   "ident": "Yocheong1",
+   "term": "<<요청/1>>"
+  },
+  {
+   "ident": "Useongumaedaesangbeomwi",
+   "term": "<<우선구매대상범위>>"
+  },
+  {
+   "ident": "Useongumaesahang",
+   "term": "<<우선구매사항>>"
+  },
+  {
+   "ident": "Witakeopmujongsaja",
+   "term": "<<위탁업무종사자>>"
+  },
+  {
+   "ident": "Yuhyogigan",
+   "term": "<<유효기간>>"
+  },
+  {
+   "ident": "Yuhyogigan2",
+   "term": "<<유효기간/2>>"
+  },
+  {
+   "ident": "Yuhyogiganmanryo",
+   "term": "<<유효기간만료>>"
+  },
+  {
+   "ident": "Yukseong",
+   "term": "<<육성>>"
+  },
+  {
+   "ident": "Yukseong1",
+   "term": "<<육성/1>>"
+  },
+  {
+   "ident": "Yukseongsahang",
+   "term": "<<육성사항>>"
+  },
+  {
+   "ident": "Yukseongjigu",
+   "term": "<<육성지구>>"
+  },
+  {
+   "ident": "Yukseongjigunaesiseol",
+   "term": "<<육성지구내시설>>"
+  },
+  {
+   "ident": "Ibeopjeonghamttareum",
+   "term": "<<이법정함따름>>"
+  },
+  {
+   "ident": "Ihaeng",
+   "term": "<<이행>>"
+  },
+  {
+   "ident": "Jaryojegong",
+   "term": "<<자료제공>>"
+  },
+  {
+   "ident": "Jaryojegongyocheong",
+   "term": "<<자료제공요청>>"
+  },
+  {
+   "ident": "Jang",
+   "term": "<<장>>"
+  },
+  {
+   "ident": "Jaejijeong",
+   "term": "<<재지정>>"
+  },
+  {
+   "ident": "Jaejijeong1",
+   "term": "<<재지정/1>>"
+  },
+  {
+   "ident": "Jeondamgigwan",
+   "term": "<<전담기관>>"
+  },
+  {
+   "ident": "Jeondamgigwanimjikwon",
+   "term": "<<전담기관임직원>>"
+  },
+  {
+   "ident": "Jeonmuninryeokyangseong",
+   "term": "<<전문인력양성>>"
+  },
+  {
+   "ident": "Jeonmuninryeokyangseonggigwan",
+   "term": "<<전문인력양성기관>>"
+  },
+  {
+   "ident": "Jeonmuninryeokyangseonggigwanimjikwon",
+   "term": "<<전문인력양성기관임직원>>"
+  },
+  {
+   "ident": "Jeolchabangbeop",
+   "term": "<<절차방법>>"
+  },
+  {
+   "ident": "Jeopsu",
+   "term": "<<접수>>"
+  },
+  {
+   "ident": "Jeongdang",
+   "term": "<<정당>>"
+  },
+  {
+   "ident": "Jegong",
+   "term": "<<제공>>"
+  },
+  {
+   "ident": "Jegong1",
+   "term": "<<제공/1>>"
+  },
+  {
+   "ident": "Jejosayong",
+   "term": "<<제조사용>>"
+  },
+  {
+   "ident": "Jechul",
+   "term": "<<제출>>"
+  },
+  {
+   "ident": "Jechul1",
+   "term": "<<제출/1>>"
+  },
+  {
+   "ident": "Joseonggyehoek",
+   "term": "<<조성계획>>"
+  },
+  {
+   "ident": "Joseonggyehoeksurip",
+   "term": "<<조성계획수립>>"
+  },
+  {
+   "ident": "Jungyosahangbyeongyeong",
+   "term": "<<중요사항변경>>"
+  },
+  {
+   "ident": "Jeungpyojesi",
+   "term": "<<증표제시>>"
+  },
+  {
+   "ident": "Jibangjachidanche",
+   "term": "<<지방자치단체>>"
+  },
+  {
+   "ident": "Jibangjachidancheui",
+   "term": "<<지방자치단체의>>"
+  },
+  {
+   "ident": "Jibangjachidancheuijang",
+   "term": "<<지방자치단체의장>>"
+  },
+  {
+   "ident": "Jibangjachidanchejang",
+   "term": "<<지방자치단체장>>"
+  },
+  {
+   "ident": "Jiwon",
+   "term": "<<지원>>"
+  },
+  {
+   "ident": "Jiwon1",
+   "term": "<<지원/1>>"
+  },
+  {
+   "ident": "Jiwonbateuryeoneunja",
+   "term": "<<지원받으려는자>>"
+  },
+  {
+   "ident": "Jiwonja",
+   "term": "<<지원자>>"
+  },
+  {
+   "ident": "Jiwonhangmok",
+   "term": "<<지원항목>>"
+  },
+  {
+   "ident": "Jijeong",
+   "term": "<<지정>>"
+  },
+  {
+   "ident": "Jijeong1",
+   "term": "<<지정/1>>"
+  },
+  {
+   "ident": "Jijeonggwonja",
+   "term": "<<지정권자>>"
+  },
+  {
+   "ident": "Jijeonggwonja1",
+   "term": "<<지정권자/1>>"
+  },
+  {
+   "ident": "Jijeonggijunbujeokhap",
+   "term": "<<지정기준부적합>>"
+  },
+  {
+   "ident": "Jijeonggijunjeolcha",
+   "term": "<<지정기준절차>>"
+  },
+  {
+   "ident": "Jijeongdoem",
+   "term": "<<지정됨>>"
+  },
+  {
+   "ident": "Jijeongmokjeokdalseongbulneung",
+   "term": "<<지정목적달성불능>>"
+  },
+  {
+   "ident": "Jijeongchwiso",
+   "term": "<<지정취소>>"
+  },
+  {
+   "ident": "Jijeongchwiso1",
+   "term": "<<지정취소/1>>"
+  },
+  {
+   "ident": "Jijeongchwisopanjeong",
+   "term": "<<지정취소판정>>"
+  },
+  {
+   "ident": "Jijeonghaeje",
+   "term": "<<지정해제>>"
+  },
+  {
+   "ident": "Changeopsangdamjiwon",
+   "term": "<<창업상담지원>>"
+  },
+  {
+   "ident": "Changeopsiseolimdae",
+   "term": "<<창업시설임대>>"
+  },
+  {
+   "ident": "Changeopjageumjiwon",
+   "term": "<<창업자금지원>>"
+  },
+  {
+   "ident": "Cheobun",
+   "term": "<<처분>>"
+  },
+  {
+   "ident": "Cheobunsahang",
+   "term": "<<처분사항>>"
+  },
+  {
+   "ident": "Cheobunharyeoneun",
+   "term": "<<처분하려는>>"
+  },
+  {
+   "ident": "Cheongmun",
+   "term": "<<청문>>"
+  },
+  {
+   "ident": "Cheongmun1",
+   "term": "<<청문/1>>"
+  },
+  {
+   "ident": "Cheongmunsilsi",
+   "term": "<<청문실시>>"
+  },
+  {
+   "ident": "Chegyechujin",
+   "term": "<<체계추진>>"
+  },
+  {
+   "ident": "Chulipgeomsa",
+   "term": "<<출입검사>>"
+  },
+  {
+   "ident": "Chulipgeomsaja",
+   "term": "<<출입검사자>>"
+  },
+  {
+   "ident": "Chwiso",
+   "term": "<<취소>>"
+  },
+  {
+   "ident": "Tadangseonggeomto",
+   "term": "<<타당성검토>>"
+  },
+  {
+   "ident": "Tadangseonggeomto1",
+   "term": "<<타당성검토/1>>"
+  },
+  {
+   "ident": "Tonggyejakseonggwanri",
+   "term": "<<통계작성관리>>"
+  },
+  {
+   "ident": "Tonggyejakseongpilyo",
+   "term": "<<통계작성필요>>"
+  },
+  {
+   "ident": "Tongbo",
+   "term": "<<통보>>"
+  },
+  {
+   "ident": "Tongbo1",
+   "term": "<<통보/1>>"
+  },
+  {
+   "ident": "Teukbyeoljachisijangdojisa",
+   "term": "<<특별자치시장도지사>>"
+  },
+  {
+   "ident": "Poham",
+   "term": "<<포함>>"
+  },
+  {
+   "ident": "Pyojunhwa",
+   "term": "<<표준화>>"
+  },
+  {
+   "ident": "Peulraetpomgongdonghwalyonggibanguchuk",
+   "term": "<<플랫폼공동활용기반구축>>"
+  },
+  {
+   "ident": "Pilyogyeongbi",
+   "term": "<<필요경비>>"
+  },
+  {
+   "ident": "Pilyosahang",
+   "term": "<<필요사항>>"
+  },
+  {
+   "ident": "Pilyosichaeksurip",
+   "term": "<<필요시책수립>>"
+  },
+  {
+   "ident": "Pilyojaryo",
+   "term": "<<필요자료>>"
+  },
+  {
+   "ident": "Pilyojochi",
+   "term": "<<필요조치>>"
+  },
+  {
+   "ident": "Pilyohan",
+   "term": "<<필요한>>"
+  },
+  {
+   "ident": "Haeje",
+   "term": "<<해제>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Hyeopui",
+   "term": "<<협의>>"
+  },
+  {
+   "ident": "Hyeopui1",
+   "term": "<<협의/1>>"
+  },
+  {
+   "ident": "Hyeopuijeongham",
+   "term": "<<협의정함>>"
+  },
+  {
+   "ident": "Hyeong",
+   "term": "<<형>>"
+  },
+  {
+   "ident": "Hwalseonghwajiwon",
+   "term": "<<활성화지원>>"
+  },
+  {
+   "ident": "Hwalyong",
+   "term": "<<활용>>"
+  },
+  {
+   "ident": "Hwalyongsaengsan",
+   "term": "<<활용생산>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

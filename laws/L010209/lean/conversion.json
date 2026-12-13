@@ -1,0 +1,961 @@
+{
+ "entries": [
+  {
+   "ident": "T1sedae1jutaekgigan",
+   "term": "<<1세대1주택기간>>"
+  },
+  {
+   "ident": "T1sedae1jutaekja",
+   "term": "<<1세대1주택자>>"
+  },
+  {
+   "ident": "T1sedae1jutaekjajeungmyeongseoryu",
+   "term": "<<1세대1주택자증명서류>>"
+  },
+  {
+   "ident": "T2chanapbuuimuja",
+   "term": "<<2차납부의무자>>"
+  },
+  {
+   "ident": "Gamgyeonggeumaek",
+   "term": "<<감경금액>>"
+  },
+  {
+   "ident": "Gamgyeonggijun",
+   "term": "<<감경기준>>"
+  },
+  {
+   "ident": "Gamgyeongdaesang",
+   "term": "<<감경대상>>"
+  },
+  {
+   "ident": "Gamgyeongbateunjohapwon",
+   "term": "<<감경받은조합원>>"
+  },
+  {
+   "ident": "Gamgyeongbiyul",
+   "term": "<<감경비율>>"
+  },
+  {
+   "ident": "Gaebalbiyong",
+   "term": "<<개발비용>>"
+  },
+  {
+   "ident": "Gaebalbiyongsanjeongnaeyeok",
+   "term": "<<개발비용산정내역>>"
+  },
+  {
+   "ident": "Gaesisijeombugwadaesangjutaek",
+   "term": "<<개시시점부과대상주택>>"
+  },
+  {
+   "ident": "Gaesisijeomjutaekgaaek",
+   "term": "<<개시시점주택가액>>"
+  },
+  {
+   "ident": "Geojumokjeokboyu",
+   "term": "<<거주목적보유>>"
+  },
+  {
+   "ident": "Geojumokjeokjutaek",
+   "term": "<<거주목적주택>>"
+  },
+  {
+   "ident": "Geomjeung",
+   "term": "<<검증>>"
+  },
+  {
+   "ident": "Geomjeunguiroe",
+   "term": "<<검증의뢰>>"
+  },
+  {
+   "ident": "Gyeoljeong",
+   "term": "<<결정>>"
+  },
+  {
+   "ident": "Gyeyak",
+   "term": "<<계약>>"
+  },
+  {
+   "ident": "Gyeyakchegyeol",
+   "term": "<<계약체결>>"
+  },
+  {
+   "ident": "Gyejwasahang",
+   "term": "<<계좌사항>>"
+  },
+  {
+   "ident": "Gosi",
+   "term": "<<고시>>"
+  },
+  {
+   "ident": "Gojijeonsimsacheonggu",
+   "term": "<<고지전심사청구>>"
+  },
+  {
+   "ident": "Gophada",
+   "term": "<<곱하다>>"
+  },
+  {
+   "ident": "Gonggongsihaengja",
+   "term": "<<공공시행자>>"
+  },
+  {
+   "ident": "Gongsabi",
+   "term": "<<공사비>>"
+  },
+  {
+   "ident": "Gongjegeumaek",
+   "term": "<<공제금액>>"
+  },
+  {
+   "ident": "Gwanricheobungyehoek",
+   "term": "<<관리처분계획>>"
+  },
+  {
+   "ident": "Gwanricheobungyehoekingasincheong",
+   "term": "<<관리처분계획인가신청>>"
+  },
+  {
+   "ident": "Gwangyeokjiyeokjutaekgagyeoksangseungryul",
+   "term": "<<광역지역주택가격상승률>>"
+  },
+  {
+   "ident": "Gukga",
+   "term": "<<국가>>"
+  },
+  {
+   "ident": "Guksecheongjang",
+   "term": "<<국세청장>>"
+  },
+  {
+   "ident": "Guktogyotongburyeong",
+   "term": "<<국토교통부령>>"
+  },
+  {
+   "ident": "Guktogyotongburyeongettareunbangsik",
+   "term": "<<국토교통부령에따른방식>>"
+  },
+  {
+   "ident": "Guktogyotongbujanggwan",
+   "term": "<<국토교통부장관>>"
+  },
+  {
+   "ident": "Gigan",
+   "term": "<<기간>>"
+  },
+  {
+   "ident": "Gigannae",
+   "term": "<<기간내>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Gijaedaesangsahang",
+   "term": "<<기재대상사항>>"
+  },
+  {
+   "ident": "Gijunsigabyeondongryul",
+   "term": "<<기준시가변동률>>"
+  },
+  {
+   "ident": "Gihan",
+   "term": "<<기한>>"
+  },
+  {
+   "ident": "Gihangyeonggwa",
+   "term": "<<기한경과>>"
+  },
+  {
+   "ident": "Gihannae",
+   "term": "<<기한내>>"
+  },
+  {
+   "ident": "Napmuuimuja",
+   "term": "<<납무의무자>>"
+  },
+  {
+   "ident": "Napbugojiseo",
+   "term": "<<납부고지서>>"
+  },
+  {
+   "ident": "Napbuuimuja",
+   "term": "<<납부의무자>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Dareunjutaek",
+   "term": "<<다른주택>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Daetongryeongryeongsahang",
+   "term": "<<대통령령사항>>"
+  },
+  {
+   "ident": "Daetongryeongryeongwiim",
+   "term": "<<대통령령위임>>"
+  },
+  {
+   "ident": "Daetongryeongryeongjeongham",
+   "term": "<<대통령령정함>>"
+  },
+  {
+   "ident": "Dosijeongbibeopjungonginga",
+   "term": "<<도시정비법준공인가>>"
+  },
+  {
+   "ident": "Dongsan",
+   "term": "<<동산>>"
+  },
+  {
+   "ident": "Maenyeontongji",
+   "term": "<<매년통지>>"
+  },
+  {
+   "ident": "Myeonje",
+   "term": "<<면제>>"
+  },
+  {
+   "ident": "Myeongsi",
+   "term": "<<명시>>"
+  },
+  {
+   "ident": "Mokjeok",
+   "term": "<<목적>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Boyu",
+   "term": "<<보유>>"
+  },
+  {
+   "ident": "Bugwagaesiihuyangdo",
+   "term": "<<부과개시이후양도>>"
+  },
+  {
+   "ident": "Bugwagijun",
+   "term": "<<부과기준>>"
+  },
+  {
+   "ident": "Bugwagijuntongji",
+   "term": "<<부과기준통지>>"
+  },
+  {
+   "ident": "Bugwayejeong",
+   "term": "<<부과예정>>"
+  },
+  {
+   "ident": "Bugwayulgugan",
+   "term": "<<부과율구간>>"
+  },
+  {
+   "ident": "Bugwajongryosayu",
+   "term": "<<부과종료사유>>"
+  },
+  {
+   "ident": "Bugwajongryosijeom",
+   "term": "<<부과종료시점>>"
+  },
+  {
+   "ident": "Bugwajongryojeon",
+   "term": "<<부과종료전>>"
+  },
+  {
+   "ident": "Budamgeumgamgyeong",
+   "term": "<<부담금감경>>"
+  },
+  {
+   "ident": "Budamgeumgongjenaeyeok",
+   "term": "<<부담금공제내역>>"
+  },
+  {
+   "ident": "Budamgeumbugwadaesangsaeop",
+   "term": "<<부담금부과대상사업>>"
+  },
+  {
+   "ident": "Budamgeumaek",
+   "term": "<<부담금액>>"
+  },
+  {
+   "ident": "Budongsan",
+   "term": "<<부동산>>"
+  },
+  {
+   "ident": "Budeukisayuboyu",
+   "term": "<<부득이사유보유>>"
+  },
+  {
+   "ident": "Budeukisayujutaek",
+   "term": "<<부득이사유주택>>"
+  },
+  {
+   "ident": "Buryeong",
+   "term": "<<부령>>"
+  },
+  {
+   "ident": "Bundambiyuljeokyongaek",
+   "term": "<<분담비율적용액>>"
+  },
+  {
+   "ident": "Sagi",
+   "term": "<<사기>>"
+  },
+  {
+   "ident": "Saeopsihaenggyehoekingasincheong",
+   "term": "<<사업시행계획인가신청>>"
+  },
+  {
+   "ident": "Saeopjangsojaeji",
+   "term": "<<사업장소재지>>"
+  },
+  {
+   "ident": "Sajeonjingsu",
+   "term": "<<사전징수>>"
+  },
+  {
+   "ident": "Sajeonjingsu1",
+   "term": "<<사전징수/1>>"
+  },
+  {
+   "ident": "Sajeontongjibateunnal",
+   "term": "<<사전통지받은날>>"
+  },
+  {
+   "ident": "Sanjeong",
+   "term": "<<산정>>"
+  },
+  {
+   "ident": "Sanjeongbangbeop",
+   "term": "<<산정방법>>"
+  },
+  {
+   "ident": "Sanjeongbangbeopwiim",
+   "term": "<<산정방법위임>>"
+  },
+  {
+   "ident": "Sanchul",
+   "term": "<<산출>>"
+  },
+  {
+   "ident": "Sanchulgeungeopoham",
+   "term": "<<산출근거포함>>"
+  },
+  {
+   "ident": "Sanchulgeungeopoham1",
+   "term": "<<산출근거포함/1>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Sangsok",
+   "term": "<<상속>>"
+  },
+  {
+   "ident": "Segeumgonggwageum",
+   "term": "<<세금공과금>>"
+  },
+  {
+   "ident": "Sedaeguseongwon",
+   "term": "<<세대구성원>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Sogyumojaegeonchuksaeop",
+   "term": "<<소규모재건축사업>>"
+  },
+  {
+   "ident": "Sogyumoteukryebeopjungonginga",
+   "term": "<<소규모특례법준공인가>>"
+  },
+  {
+   "ident": "Su50",
+   "term": "<<수50>>"
+  },
+  {
+   "ident": "Su6",
+   "term": "<<수6>>"
+  },
+  {
+   "ident": "Su60",
+   "term": "<<수60>>"
+  },
+  {
+   "ident": "Sijeomgyeonggwa",
+   "term": "<<시점경과>>"
+  },
+  {
+   "ident": "Sihaeng",
+   "term": "<<시행>>"
+  },
+  {
+   "ident": "Sihaengingagosi",
+   "term": "<<시행인가고시>>"
+  },
+  {
+   "ident": "Sincheong",
+   "term": "<<신청>>"
+  },
+  {
+   "ident": "Sintakeopja",
+   "term": "<<신탁업자>>"
+  },
+  {
+   "ident": "Sintakjaesanbeomwi",
+   "term": "<<신탁재산범위>>"
+  },
+  {
+   "ident": "Sintakjongryo",
+   "term": "<<신탁종료>>"
+  },
+  {
+   "ident": "Simsa",
+   "term": "<<심사>>"
+  },
+  {
+   "ident": "Simsagyeolgwaseomyeontongji",
+   "term": "<<심사결과서면통지>>"
+  },
+  {
+   "ident": "Simsagyeolgwatongji",
+   "term": "<<심사결과통지>>"
+  },
+  {
+   "ident": "Simsagyeolgwatongji1",
+   "term": "<<심사결과통지/1>>"
+  },
+  {
+   "ident": "Simsagigan",
+   "term": "<<심사기간>>"
+  },
+  {
+   "ident": "Simsagiganyeonjang",
+   "term": "<<심사기간연장>>"
+  },
+  {
+   "ident": "Simsagiganyeonjang1",
+   "term": "<<심사기간연장/1>>"
+  },
+  {
+   "ident": "Simsayogeonsahang",
+   "term": "<<심사요건사항>>"
+  },
+  {
+   "ident": "Simsacheongguil",
+   "term": "<<심사청구일>>"
+  },
+  {
+   "ident": "Simui",
+   "term": "<<심의>>"
+  },
+  {
+   "ident": "Simui1",
+   "term": "<<심의/1>>"
+  },
+  {
+   "ident": "Simuigyeoljeong",
+   "term": "<<심의결정>>"
+  },
+  {
+   "ident": "Yangdoseaekgyesang",
+   "term": "<<양도세액계상>>"
+  },
+  {
+   "ident": "Yangdoseaekgyesang1",
+   "term": "<<양도세액계상/1>>"
+  },
+  {
+   "ident": "Yangdosodeuksebugwa",
+   "term": "<<양도소득세부과>>"
+  },
+  {
+   "ident": "Yeolgeojutaek",
+   "term": "<<열거주택>>"
+  },
+  {
+   "ident": "Yejeongaek",
+   "term": "<<예정액>>"
+  },
+  {
+   "ident": "Yejeongaektongji",
+   "term": "<<예정액통지>>"
+  },
+  {
+   "ident": "Yejeongaektongjiwanryo",
+   "term": "<<예정액통지완료>>"
+  },
+  {
+   "ident": "Yechi",
+   "term": "<<예치>>"
+  },
+  {
+   "ident": "Yechi1",
+   "term": "<<예치/1>>"
+  },
+  {
+   "ident": "Yechigeumija",
+   "term": "<<예치금이자>>"
+  },
+  {
+   "ident": "Yechigeumija1",
+   "term": "<<예치금이자/1>>"
+  },
+  {
+   "ident": "Yongjeokryulwanhwa",
+   "term": "<<용적률완화>>"
+  },
+  {
+   "ident": "Wiwonhoe",
+   "term": "<<위원회>>"
+  },
+  {
+   "ident": "Witakbateunja",
+   "term": "<<위탁받은자>>"
+  },
+  {
+   "ident": "Uiroe",
+   "term": "<<의뢰>>"
+  },
+  {
+   "ident": "Uimu",
+   "term": "<<의무>>"
+  },
+  {
+   "ident": "Ibeopsihaengiljeon",
+   "term": "<<이법시행일전>>"
+  },
+  {
+   "ident": "Iuiiteum",
+   "term": "<<이의있음>>"
+  },
+  {
+   "ident": "Ija",
+   "term": "<<이자>>"
+  },
+  {
+   "ident": "Ijagasan",
+   "term": "<<이자가산>>"
+  },
+  {
+   "ident": "Ijagyesan",
+   "term": "<<이자계산>>"
+  },
+  {
+   "ident": "Ichanapbuuimujohapwon",
+   "term": "<<이차납부의무조합원>>"
+  },
+  {
+   "ident": "Ingadeung",
+   "term": "<<인가등>>"
+  },
+  {
+   "ident": "Jaryojechul",
+   "term": "<<자료제출>>"
+  },
+  {
+   "ident": "Jaryojechulil",
+   "term": "<<자료제출일>>"
+  },
+  {
+   "ident": "Jaegeonchukdaesangjutaek",
+   "term": "<<재건축대상주택>>"
+  },
+  {
+   "ident": "Jaegeonchukdaesangjutaekoejutaekboyu",
+   "term": "<<재건축대상주택외주택보유>>"
+  },
+  {
+   "ident": "Jaegeonchukbudamgeum",
+   "term": "<<재건축부담금>>"
+  },
+  {
+   "ident": "Jaegeonchukbudamgeum2",
+   "term": "<<재건축부담금/2>>"
+  },
+  {
+   "ident": "Jaegeonchukbudamgeumgyeoljeong",
+   "term": "<<재건축부담금결정>>"
+  },
+  {
+   "ident": "Jaegeonchukbudamgeumnapbu",
+   "term": "<<재건축부담금납부>>"
+  },
+  {
+   "ident": "Jaegeonchukbudamgeumnapbujingsugyujeong",
+   "term": "<<재건축부담금납부징수규정>>"
+  },
+  {
+   "ident": "Jaegeonchukbudamgeummyeonje",
+   "term": "<<재건축부담금면제>>"
+  },
+  {
+   "ident": "Jaegeonchukbudamgeumbugwa",
+   "term": "<<재건축부담금부과>>"
+  },
+  {
+   "ident": "Jaegeonchukbudamgeumbugwa3",
+   "term": "<<재건축부담금부과/3>>"
+  },
+  {
+   "ident": "Jaegeonchukbudamgeumbugwadaesang",
+   "term": "<<재건축부담금부과대상>>"
+  },
+  {
+   "ident": "Jaegeonchukbudamgeumsanjeongjaryo",
+   "term": "<<재건축부담금산정자료>>"
+  },
+  {
+   "ident": "Jaegeonchukbudamgeumyejeongaek",
+   "term": "<<재건축부담금예정액>>"
+  },
+  {
+   "ident": "Jaegeonchukbudamgeumjeolchawiim",
+   "term": "<<재건축부담금절차위임>>"
+  },
+  {
+   "ident": "Jaegeonchukbudamgeumtongji",
+   "term": "<<재건축부담금통지>>"
+  },
+  {
+   "ident": "Jaegeonchuksaeop",
+   "term": "<<재건축사업>>"
+  },
+  {
+   "ident": "Jaegeonchuksaeopsihaeng",
+   "term": "<<재건축사업시행>>"
+  },
+  {
+   "ident": "Jaegeonchuksaeopjang",
+   "term": "<<재건축사업장>>"
+  },
+  {
+   "ident": "Jaegeonchukchogwaiik",
+   "term": "<<재건축초과이익>>"
+  },
+  {
+   "ident": "Jaegeonchukchogwaiiksanjeong",
+   "term": "<<재건축초과이익산정>>"
+  },
+  {
+   "ident": "Jaesan",
+   "term": "<<재산>>"
+  },
+  {
+   "ident": "Jaesanjeong",
+   "term": "<<재산정>>"
+  },
+  {
+   "ident": "Jaesanchungdangbujok",
+   "term": "<<재산충당부족>>"
+  },
+  {
+   "ident": "Jeogajutaek",
+   "term": "<<저가주택>>"
+  },
+  {
+   "ident": "Jeokyong",
+   "term": "<<적용>>"
+  },
+  {
+   "ident": "Jeonmungigwan",
+   "term": "<<전문기관>>"
+  },
+  {
+   "ident": "Jeonggiyegeumijayul",
+   "term": "<<정기예금이자율>>"
+  },
+  {
+   "ident": "Jeongsangjutaekgagyeoksangseungbun",
+   "term": "<<정상주택가격상승분>>"
+  },
+  {
+   "ident": "Je11jojeokyong",
+   "term": "<<제11조적용>>"
+  },
+  {
+   "ident": "Jegonggibu",
+   "term": "<<제공기부>>"
+  },
+  {
+   "ident": "Jechul",
+   "term": "<<제출>>"
+  },
+  {
+   "ident": "Jechulnaeyeokseo",
+   "term": "<<제출내역서>>"
+  },
+  {
+   "ident": "Jechulnaeyeokseo1",
+   "term": "<<제출내역서/1>>"
+  },
+  {
+   "ident": "Jechuldaesangsahang",
+   "term": "<<제출대상사항>>"
+  },
+  {
+   "ident": "Josasanjeong",
+   "term": "<<조사산정>>"
+  },
+  {
+   "ident": "Josasanjeong2",
+   "term": "<<조사산정/2>>"
+  },
+  {
+   "ident": "Johap",
+   "term": "<<조합>>"
+  },
+  {
+   "ident": "Johapdeung",
+   "term": "<<조합등>>"
+  },
+  {
+   "ident": "Johapwon",
+   "term": "<<조합원>>"
+  },
+  {
+   "ident": "Johapwon1",
+   "term": "<<조합원/1>>"
+  },
+  {
+   "ident": "Johapwonbyeolbundamgijun",
+   "term": "<<조합원별분담기준>>"
+  },
+  {
+   "ident": "Johapwonsu",
+   "term": "<<조합원수>>"
+  },
+  {
+   "ident": "Johaphaesan",
+   "term": "<<조합해산>>"
+  },
+  {
+   "ident": "Jongryosijeomjohapwon",
+   "term": "<<종료시점조합원>>"
+  },
+  {
+   "ident": "Jongryosijeomjutaekgaaek",
+   "term": "<<종료시점주택가액>>"
+  },
+  {
+   "ident": "Juminhapuiche",
+   "term": "<<주민합의체>>"
+  },
+  {
+   "ident": "Juminhapuichehaesan",
+   "term": "<<주민합의체해산>>"
+  },
+  {
+   "ident": "Jutaekgagyeoktonggye",
+   "term": "<<주택가격통계>>"
+  },
+  {
+   "ident": "Jutaeksoyuhyeonhwanghwakinseoryu",
+   "term": "<<주택소유현황확인서류>>"
+  },
+  {
+   "ident": "Jungonginga",
+   "term": "<<준공인가>>"
+  },
+  {
+   "ident": "Junyong",
+   "term": "<<준용>>"
+  },
+  {
+   "ident": "Junyonggyujeong",
+   "term": "<<준용규정>>"
+  },
+  {
+   "ident": "Junyongdaesang",
+   "term": "<<준용대상>>"
+  },
+  {
+   "ident": "Jibangjachidanche",
+   "term": "<<지방자치단체>>"
+  },
+  {
+   "ident": "Jijeonggyejwa",
+   "term": "<<지정계좌>>"
+  },
+  {
+   "ident": "Jichul",
+   "term": "<<지출>>"
+  },
+  {
+   "ident": "Jichul1",
+   "term": "<<지출/1>>"
+  },
+  {
+   "ident": "Jingsu",
+   "term": "<<징수>>"
+  },
+  {
+   "ident": "Jingsu1",
+   "term": "<<징수/1>>"
+  },
+  {
+   "ident": "Jingsu3",
+   "term": "<<징수/3>>"
+  },
+  {
+   "ident": "Jingsuganeung",
+   "term": "<<징수가능>>"
+  },
+  {
+   "ident": "Chagambugwa",
+   "term": "<<차감부과>>"
+  },
+  {
+   "ident": "Chagambugwa1",
+   "term": "<<차감부과/1>>"
+  },
+  {
+   "ident": "Cheobun",
+   "term": "<<처분>>"
+  },
+  {
+   "ident": "Cheobun1",
+   "term": "<<처분/1>>"
+  },
+  {
+   "ident": "Cheobungigan",
+   "term": "<<처분기간>>"
+  },
+  {
+   "ident": "Cheobungihanwiban",
+   "term": "<<처분기한위반>>"
+  },
+  {
+   "ident": "Cheobungihantongji",
+   "term": "<<처분기한통지>>"
+  },
+  {
+   "ident": "Cheobungihantongji1",
+   "term": "<<처분기한통지/1>>"
+  },
+  {
+   "ident": "Cheonggu",
+   "term": "<<청구>>"
+  },
+  {
+   "ident": "Cheongguilbuteo",
+   "term": "<<청구일부터>>"
+  },
+  {
+   "ident": "Chogwaiik",
+   "term": "<<초과이익>>"
+  },
+  {
+   "ident": "Toji",
+   "term": "<<토지>>"
+  },
+  {
+   "ident": "Tonggyesaengsanijeon",
+   "term": "<<통계생산이전>>"
+  },
+  {
+   "ident": "Tonggyejakseong",
+   "term": "<<통계작성>>"
+  },
+  {
+   "ident": "Tonggyejakseong2",
+   "term": "<<통계작성/2>>"
+  },
+  {
+   "ident": "Tongbo",
+   "term": "<<통보>>"
+  },
+  {
+   "ident": "Tongbo1",
+   "term": "<<통보/1>>"
+  },
+  {
+   "ident": "Tongbosasil",
+   "term": "<<통보사실>>"
+  },
+  {
+   "ident": "Tongbosahang",
+   "term": "<<통보사항>>"
+  },
+  {
+   "ident": "Tongji",
+   "term": "<<통지>>"
+  },
+  {
+   "ident": "Tongjigaleumjochi",
+   "term": "<<통지갈음조치>>"
+  },
+  {
+   "ident": "Tongjibateum",
+   "term": "<<통지받음>>"
+  },
+  {
+   "ident": "Tongjisahang",
+   "term": "<<통지사항>>"
+  },
+  {
+   "ident": "Pyeonggyuniik",
+   "term": "<<평균이익>>"
+  },
+  {
+   "ident": "Pyeonggyunjutaekgagyeoksangseungryul",
+   "term": "<<평균주택가격상승률>>"
+  },
+  {
+   "ident": "Hapsan",
+   "term": "<<합산>>"
+  },
+  {
+   "ident": "Haesan",
+   "term": "<<해산>>"
+  },
+  {
+   "ident": "Haengwi",
+   "term": "<<행위>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Haengjeongcheong",
+   "term": "<<행정청>>"
+  },
+  {
+   "ident": "Hyeong",
+   "term": "<<형>>"
+  },
+  {
+   "ident": "Honin",
+   "term": "<<혼인>>"
+  },
+  {
+   "ident": "Hwansu",
+   "term": "<<환수>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

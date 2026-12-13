@@ -1,0 +1,789 @@
+{
+ "entries": [
+  {
+   "ident": "T1cha",
+   "term": "<<1차>>"
+  },
+  {
+   "ident": "T3nyeon",
+   "term": "<<3년>>"
+  },
+  {
+   "ident": "Gamsa",
+   "term": "<<감사>>"
+  },
+  {
+   "ident": "Gamsa1",
+   "term": "<<감사/1>>"
+  },
+  {
+   "ident": "Gaebaldosanggukga",
+   "term": "<<개발도상국가>>"
+  },
+  {
+   "ident": "Geonui",
+   "term": "<<건의>>"
+  },
+  {
+   "ident": "Geonui4",
+   "term": "<<건의/4>>"
+  },
+  {
+   "ident": "Geomsa",
+   "term": "<<검사>>"
+  },
+  {
+   "ident": "Geomsasilsi",
+   "term": "<<검사실시>>"
+  },
+  {
+   "ident": "Gyeolgyeoksayu",
+   "term": "<<결격사유>>"
+  },
+  {
+   "ident": "Gyeolsanseo",
+   "term": "<<결산서>>"
+  },
+  {
+   "ident": "Gyeomjik",
+   "term": "<<겸직>>"
+  },
+  {
+   "ident": "Goui",
+   "term": "<<고의>>"
+  },
+  {
+   "ident": "Gonggo",
+   "term": "<<공고>>"
+  },
+  {
+   "ident": "Gongmuwon",
+   "term": "<<공무원>>"
+  },
+  {
+   "ident": "Gongmuwonpagyeon",
+   "term": "<<공무원파견>>"
+  },
+  {
+   "ident": "Gongmuwonpagyeon1",
+   "term": "<<공무원파견/1>>"
+  },
+  {
+   "ident": "Gwasil",
+   "term": "<<과실>>"
+  },
+  {
+   "ident": "Gwataeryo",
+   "term": "<<과태료>>"
+  },
+  {
+   "ident": "Gwataeryobugwa",
+   "term": "<<과태료부과>>"
+  },
+  {
+   "ident": "Gwangyein",
+   "term": "<<관계인>>"
+  },
+  {
+   "ident": "Gwangyehaengjeonggigwanjang",
+   "term": "<<관계행정기관장>>"
+  },
+  {
+   "ident": "Gukga",
+   "term": "<<국가>>"
+  },
+  {
+   "ident": "Guknaesaeopjanggeunro",
+   "term": "<<국내사업장근로>>"
+  },
+  {
+   "ident": "Gukyujaesan",
+   "term": "<<국유재산>>"
+  },
+  {
+   "ident": "Gukjeokeopeum",
+   "term": "<<국적없음>>"
+  },
+  {
+   "ident": "Gunsabungyeseonibukjiyeok",
+   "term": "<<군사분계선이북지역>>"
+  },
+  {
+   "ident": "Gwonhanjeungpyo",
+   "term": "<<권한증표>>"
+  },
+  {
+   "ident": "Geubakuija",
+   "term": "<<그밖의자>>"
+  },
+  {
+   "ident": "Gigan",
+   "term": "<<기간>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Gigwanuijang",
+   "term": "<<기관의장>>"
+  },
+  {
+   "ident": "Gigu",
+   "term": "<<기구>>"
+  },
+  {
+   "ident": "Gibugeumpum",
+   "term": "<<기부금품>>"
+  },
+  {
+   "ident": "Gibugeumpumjeopsujeolcha",
+   "term": "<<기부금품접수절차>>"
+  },
+  {
+   "ident": "Giyeo",
+   "term": "<<기여>>"
+  },
+  {
+   "ident": "Gitakgeumpum",
+   "term": "<<기탁금품>>"
+  },
+  {
+   "ident": "Naebugyujeong",
+   "term": "<<내부규정>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Nuseol",
+   "term": "<<누설>>"
+  },
+  {
+   "ident": "Dangyeonjikisa",
+   "term": "<<당연직이사>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Daetongryeongryeongjeongham",
+   "term": "<<대통령령정함>>"
+  },
+  {
+   "ident": "Dongui",
+   "term": "<<동의>>"
+  },
+  {
+   "ident": "Ttareum",
+   "term": "<<따름>>"
+  },
+  {
+   "ident": "Myeongryeong",
+   "term": "<<명령>>"
+  },
+  {
+   "ident": "Myeongryeongbulihaeng",
+   "term": "<<명령불이행>>"
+  },
+  {
+   "ident": "Myeongching",
+   "term": "<<명칭>>"
+  },
+  {
+   "ident": "Myeongchingsayong",
+   "term": "<<명칭사용>>"
+  },
+  {
+   "ident": "Mokjeok",
+   "term": "<<목적>>"
+  },
+  {
+   "ident": "Musangdaebu",
+   "term": "<<무상대부>>"
+  },
+  {
+   "ident": "Musangdaebu1",
+   "term": "<<무상대부/1>>"
+  },
+  {
+   "ident": "Musangsayongsuik",
+   "term": "<<무상사용수익>>"
+  },
+  {
+   "ident": "Musangsayongsuik1",
+   "term": "<<무상사용수익/1>>"
+  },
+  {
+   "ident": "Musangyangyeo",
+   "term": "<<무상양여>>"
+  },
+  {
+   "ident": "Musangyangyeo1",
+   "term": "<<무상양여/1>>"
+  },
+  {
+   "ident": "Mulgeon",
+   "term": "<<물건>>"
+  },
+  {
+   "ident": "Mulpum",
+   "term": "<<물품>>"
+  },
+  {
+   "ident": "Beop",
+   "term": "<<법>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Beopin",
+   "term": "<<법인>>"
+  },
+  {
+   "ident": "Byeongyeong",
+   "term": "<<변경>>"
+  },
+  {
+   "ident": "Byeongyeonguisa",
+   "term": "<<변경의사>>"
+  },
+  {
+   "ident": "Bogeonbokjibujanggwan",
+   "term": "<<보건복지부장관>>"
+  },
+  {
+   "ident": "Bogeonuiryojiwonsaeop",
+   "term": "<<보건의료지원사업>>"
+  },
+  {
+   "ident": "Bogodaesangsahang",
+   "term": "<<보고대상사항>>"
+  },
+  {
+   "ident": "Bojogeum",
+   "term": "<<보조금>>"
+  },
+  {
+   "ident": "Buhap",
+   "term": "<<부합>>"
+  },
+  {
+   "ident": "Bukhan",
+   "term": "<<북한>>"
+  },
+  {
+   "ident": "Bulbeophaengwi",
+   "term": "<<불법행위>>"
+  },
+  {
+   "ident": "Bimil",
+   "term": "<<비밀>>"
+  },
+  {
+   "ident": "Bisanggeun",
+   "term": "<<비상근>>"
+  },
+  {
+   "ident": "Samusosojaeji",
+   "term": "<<사무소소재지>>"
+  },
+  {
+   "ident": "Samuchongjang",
+   "term": "<<사무총장>>"
+  },
+  {
+   "ident": "Saeop",
+   "term": "<<사업>>"
+  },
+  {
+   "ident": "Saeopgyehoekyesanan",
+   "term": "<<사업계획예산안>>"
+  },
+  {
+   "ident": "Saeopgyehoekyesananjakseong",
+   "term": "<<사업계획예산안작성>>"
+  },
+  {
+   "ident": "Saeopmokjeok",
+   "term": "<<사업목적>>"
+  },
+  {
+   "ident": "Saeopseonggwabogoseo",
+   "term": "<<사업성과보고서>>"
+  },
+  {
+   "ident": "Saeopsuhaeng",
+   "term": "<<사업수행>>"
+  },
+  {
+   "ident": "Saeopyeondo",
+   "term": "<<사업연도>>"
+  },
+  {
+   "ident": "Saeopyeondo1",
+   "term": "<<사업연도/1>>"
+  },
+  {
+   "ident": "Sajeonhyeopui",
+   "term": "<<사전협의>>"
+  },
+  {
+   "ident": "Sahang",
+   "term": "<<사항>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Seolchi",
+   "term": "<<설치>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Sosok",
+   "term": "<<소속>>"
+  },
+  {
+   "ident": "Sosokgongmuwon",
+   "term": "<<소속공무원>>"
+  },
+  {
+   "ident": "Sosokgongmuwon1",
+   "term": "<<소속공무원/1>>"
+  },
+  {
+   "ident": "Sonhae",
+   "term": "<<손해>>"
+  },
+  {
+   "ident": "Suipgeum",
+   "term": "<<수입금>>"
+  },
+  {
+   "ident": "Suhaeng",
+   "term": "<<수행>>"
+  },
+  {
+   "ident": "Seungin",
+   "term": "<<승인>>"
+  },
+  {
+   "ident": "Seungindoensaeopgyehoekyesanan",
+   "term": "<<승인된사업계획예산안>>"
+  },
+  {
+   "ident": "Seunginttoneunbyeongyeong",
+   "term": "<<승인또는변경>>"
+  },
+  {
+   "ident": "Sijeongjochi",
+   "term": "<<시정조치>>"
+  },
+  {
+   "ident": "Sijeongjochi1",
+   "term": "<<시정조치/1>>"
+  },
+  {
+   "ident": "Yeonim",
+   "term": "<<연임>>"
+  },
+  {
+   "ident": "Yeongrieopmu",
+   "term": "<<영리업무>>"
+  },
+  {
+   "ident": "Yesanan",
+   "term": "<<예산안>>"
+  },
+  {
+   "ident": "Oeguk",
+   "term": "<<외국>>"
+  },
+  {
+   "ident": "Oegukin",
+   "term": "<<외국인>>"
+  },
+  {
+   "ident": "Oegukingeunrojadeung",
+   "term": "<<외국인근로자등>>"
+  },
+  {
+   "ident": "Wibanja",
+   "term": "<<위반자>>"
+  },
+  {
+   "ident": "I",
+   "term": "<<이>>"
+  },
+  {
+   "ident": "Isa",
+   "term": "<<이사>>"
+  },
+  {
+   "ident": "Isa1",
+   "term": "<<이사/1>>"
+  },
+  {
+   "ident": "Isajang",
+   "term": "<<이사장>>"
+  },
+  {
+   "ident": "Isahoe",
+   "term": "<<이사회>>"
+  },
+  {
+   "ident": "Isahoe1",
+   "term": "<<이사회/1>>"
+  },
+  {
+   "ident": "Ihaeng",
+   "term": "<<이행>>"
+  },
+  {
+   "ident": "Inga",
+   "term": "<<인가>>"
+  },
+  {
+   "ident": "Indo",
+   "term": "<<인도>>"
+  },
+  {
+   "ident": "Immyeon",
+   "term": "<<임면>>"
+  },
+  {
+   "ident": "Immyeong",
+   "term": "<<임명>>"
+  },
+  {
+   "ident": "Imwon",
+   "term": "<<임원>>"
+  },
+  {
+   "ident": "Imwonjikwon",
+   "term": "<<임원직원>>"
+  },
+  {
+   "ident": "Jageum",
+   "term": "<<자금>>"
+  },
+  {
+   "ident": "Jaryojechul",
+   "term": "<<자료제출>>"
+  },
+  {
+   "ident": "Jaryojechul1",
+   "term": "<<자료제출/1>>"
+  },
+  {
+   "ident": "Jakseong",
+   "term": "<<작성>>"
+  },
+  {
+   "ident": "Jangbuseoryumulgeon",
+   "term": "<<장부서류물건>>"
+  },
+  {
+   "ident": "Jaedan",
+   "term": "<<재단>>"
+  },
+  {
+   "ident": "Jaedanmyeongyehweson",
+   "term": "<<재단명예훼손>>"
+  },
+  {
+   "ident": "Jaedansaeop",
+   "term": "<<재단사업>>"
+  },
+  {
+   "ident": "Jaedanseolrip",
+   "term": "<<재단설립>>"
+  },
+  {
+   "ident": "Jaedanseolripunyeonggyeongbi",
+   "term": "<<재단설립운영경비>>"
+  },
+  {
+   "ident": "Jaedanseolchi",
+   "term": "<<재단설치>>"
+  },
+  {
+   "ident": "Jaedananim",
+   "term": "<<재단아님>>"
+  },
+  {
+   "ident": "Jaedaneopmu",
+   "term": "<<재단업무>>"
+  },
+  {
+   "ident": "Jaedanisa",
+   "term": "<<재단이사>>"
+  },
+  {
+   "ident": "Jaedanimwon",
+   "term": "<<재단임원>>"
+  },
+  {
+   "ident": "Jaedanimwonjikwon",
+   "term": "<<재단임원직원>>"
+  },
+  {
+   "ident": "Jaedanimjikwon",
+   "term": "<<재단임직원>>"
+  },
+  {
+   "ident": "Jaedanjikwon",
+   "term": "<<재단직원>>"
+  },
+  {
+   "ident": "Jaedancheori",
+   "term": "<<재단처리>>"
+  },
+  {
+   "ident": "Jaesansangsonhae",
+   "term": "<<재산상손해>>"
+  },
+  {
+   "ident": "Jaesanhoegye",
+   "term": "<<재산회계>>"
+  },
+  {
+   "ident": "Jaeoedongpo",
+   "term": "<<재외동포>>"
+  },
+  {
+   "ident": "Jaeoedongpojeongui",
+   "term": "<<재외동포정의>>"
+  },
+  {
+   "ident": "Jaewonunyeong",
+   "term": "<<재원운영>>"
+  },
+  {
+   "ident": "Jeopsu",
+   "term": "<<접수>>"
+  },
+  {
+   "ident": "Jeonggwan",
+   "term": "<<정관>>"
+  },
+  {
+   "ident": "Jeonggwan1",
+   "term": "<<정관/1>>"
+  },
+  {
+   "ident": "Jeonggwangyujeong",
+   "term": "<<정관규정>>"
+  },
+  {
+   "ident": "Jeonggwangijae",
+   "term": "<<정관기재>>"
+  },
+  {
+   "ident": "Jeonggwanbyeongyeong",
+   "term": "<<정관변경>>"
+  },
+  {
+   "ident": "Jeonggwanbyeongyeongsahang",
+   "term": "<<정관변경사항>>"
+  },
+  {
+   "ident": "Jeonggwaneurojeongham",
+   "term": "<<정관으로정함>>"
+  },
+  {
+   "ident": "Jeonggwanijeonghaneunbaettareum",
+   "term": "<<정관이정하는바에따름>>"
+  },
+  {
+   "ident": "Jeongdang",
+   "term": "<<정당>>"
+  },
+  {
+   "ident": "Jeongbu",
+   "term": "<<정부>>"
+  },
+  {
+   "ident": "Je26jowiban",
+   "term": "<<제26조위반>>"
+  },
+  {
+   "ident": "Je2hanghaedang",
+   "term": "<<제2항해당>>"
+  },
+  {
+   "ident": "Jecheong",
+   "term": "<<제청>>"
+  },
+  {
+   "ident": "Jechul",
+   "term": "<<제출>>"
+  },
+  {
+   "ident": "Jongsa",
+   "term": "<<종사>>"
+  },
+  {
+   "ident": "Judoensamusomitjibu",
+   "term": "<<주된사무소및지부>>"
+  },
+  {
+   "ident": "Junganghaengjeonggigwanjang",
+   "term": "<<중앙행정기관장>>"
+  },
+  {
+   "ident": "Jidogamdok",
+   "term": "<<지도감독>>"
+  },
+  {
+   "ident": "Jidogamdok1",
+   "term": "<<지도감독/1>>"
+  },
+  {
+   "ident": "Jibu",
+   "term": "<<지부>>"
+  },
+  {
+   "ident": "Jikmu",
+   "term": "<<직무>>"
+  },
+  {
+   "ident": "Jikmusangalgedoem",
+   "term": "<<직무상알게됨>>"
+  },
+  {
+   "ident": "Jikwon",
+   "term": "<<직원>>"
+  },
+  {
+   "ident": "Chaip",
+   "term": "<<차입>>"
+  },
+  {
+   "ident": "Chaip1",
+   "term": "<<차입/1>>"
+  },
+  {
+   "ident": "Chaipgeum",
+   "term": "<<차입금>>"
+  },
+  {
+   "ident": "Chucheon",
+   "term": "<<추천>>"
+  },
+  {
+   "ident": "Chulyeon",
+   "term": "<<출연>>"
+  },
+  {
+   "ident": "Chulyeon1",
+   "term": "<<출연/1>>"
+  },
+  {
+   "ident": "Chulyeongeum",
+   "term": "<<출연금>>"
+  },
+  {
+   "ident": "Chulyeongeumgyobusayong",
+   "term": "<<출연금교부사용>>"
+  },
+  {
+   "ident": "Chulyeongeumgyobusayongsahang",
+   "term": "<<출연금교부사용사항>>"
+  },
+  {
+   "ident": "Toeim",
+   "term": "<<퇴임>>"
+  },
+  {
+   "ident": "Pagyeon",
+   "term": "<<파견>>"
+  },
+  {
+   "ident": "Pagyeon1",
+   "term": "<<파견/1>>"
+  },
+  {
+   "ident": "Pagyeonyocheong",
+   "term": "<<파견요청>>"
+  },
+  {
+   "ident": "Pagyeonyocheong1",
+   "term": "<<파견요청/1>>"
+  },
+  {
+   "ident": "Pagyeonyocheongbateum",
+   "term": "<<파견요청받음>>"
+  },
+  {
+   "ident": "Pagyeoninryeok",
+   "term": "<<파견인력>>"
+  },
+  {
+   "ident": "Hangukgukjebogeonuiryojaedan",
+   "term": "<<한국국제보건의료재단>>"
+  },
+  {
+   "ident": "Haeim",
+   "term": "<<해임>>"
+  },
+  {
+   "ident": "Haengwi",
+   "term": "<<행위>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Heoga",
+   "term": "<<허가>>"
+  },
+  {
+   "ident": "Heowibogo",
+   "term": "<<허위보고>>"
+  },
+  {
+   "ident": "Heowijaryojechul",
+   "term": "<<허위자료제출>>"
+  },
+  {
+   "ident": "Hyeopui",
+   "term": "<<협의>>"
+  },
+  {
+   "ident": "Hyeopui1",
+   "term": "<<협의/1>>"
+  },
+  {
+   "ident": "Hyeong",
+   "term": "<<형>>"
+  },
+  {
+   "ident": "Hyeongbeopjeokyongdaesanggongmuwonuije",
+   "term": "<<형법적용대상공무원의제>>"
+  },
+  {
+   "ident": "Hoegyeyeondo",
+   "term": "<<회계연도>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

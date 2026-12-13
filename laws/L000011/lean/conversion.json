@@ -1,0 +1,597 @@
+{
+ "entries": [
+  {
+   "ident": "Gamsa",
+   "term": "<<감사>>"
+  },
+  {
+   "ident": "Gamsa1",
+   "term": "<<감사/1>>"
+  },
+  {
+   "ident": "Gamsawon",
+   "term": "<<감사원>>"
+  },
+  {
+   "ident": "Gyeolgyeoksayu",
+   "term": "<<결격사유>>"
+  },
+  {
+   "ident": "Gyeolsanseo",
+   "term": "<<결산서>>"
+  },
+  {
+   "ident": "Gyeolsanseojakseong",
+   "term": "<<결산서작성>>"
+  },
+  {
+   "ident": "Gyeongbichungdangmokjeok",
+   "term": "<<경비충당목적>>"
+  },
+  {
+   "ident": "Gongmuwon",
+   "term": "<<공무원>>"
+  },
+  {
+   "ident": "Gongmuwongyeolgyeok",
+   "term": "<<공무원결격>>"
+  },
+  {
+   "ident": "Gwataeryogijun",
+   "term": "<<과태료기준>>"
+  },
+  {
+   "ident": "Gwataeryobugwa",
+   "term": "<<과태료부과>>"
+  },
+  {
+   "ident": "Gwataeryobugwagwonja",
+   "term": "<<과태료부과권자>>"
+  },
+  {
+   "ident": "Gwanriunyong",
+   "term": "<<관리운용>>"
+  },
+  {
+   "ident": "Gyoryusaeopsihaeng",
+   "term": "<<교류사업시행>>"
+  },
+  {
+   "ident": "Guseongwon",
+   "term": "<<구성원>>"
+  },
+  {
+   "ident": "Gukga",
+   "term": "<<국가>>"
+  },
+  {
+   "ident": "Gukoehangukyeongu",
+   "term": "<<국외한국연구>>"
+  },
+  {
+   "ident": "Gukyujaesan",
+   "term": "<<국유재산>>"
+  },
+  {
+   "ident": "Gukjegyoryugiyeogeum",
+   "term": "<<국제교류기여금>>"
+  },
+  {
+   "ident": "Gukjegyoryuhaengsa",
+   "term": "<<국제교류행사>>"
+  },
+  {
+   "ident": "Gukjeuhojeungjin",
+   "term": "<<국제우호증진>>"
+  },
+  {
+   "ident": "Geubakuisuipgeum",
+   "term": "<<그밖의수입금>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Gigeum",
+   "term": "<<기금>>"
+  },
+  {
+   "ident": "Gigeumunyongsimuihoe",
+   "term": "<<기금운용심의회>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Nuseol",
+   "term": "<<누설>>"
+  },
+  {
+   "ident": "Dareunjikmu",
+   "term": "<<다른직무>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "DaetongryeongryeongeTtareun",
+   "term": "<<대통령령에_따른>>"
+  },
+  {
+   "ident": "Daepyo",
+   "term": "<<대표>>"
+  },
+  {
+   "ident": "Myeongching",
+   "term": "<<명칭>>"
+  },
+  {
+   "ident": "Myeongchingsayong",
+   "term": "<<명칭사용>>"
+  },
+  {
+   "ident": "Musangdaebu",
+   "term": "<<무상대부>>"
+  },
+  {
+   "ident": "Musangdaebu1",
+   "term": "<<무상대부/1>>"
+  },
+  {
+   "ident": "Beopin",
+   "term": "<<법인>>"
+  },
+  {
+   "ident": "Byeongyeong",
+   "term": "<<변경>>"
+  },
+  {
+   "ident": "Byeongyeong1",
+   "term": "<<변경/1>>"
+  },
+  {
+   "ident": "ByeongyeongUisa",
+   "term": "<<변경_의사>>"
+  },
+  {
+   "ident": "Busoksaeop",
+   "term": "<<부속사업>>"
+  },
+  {
+   "ident": "Bimil",
+   "term": "<<비밀>>"
+  },
+  {
+   "ident": "Bisanggeun",
+   "term": "<<비상근>>"
+  },
+  {
+   "ident": "Saram",
+   "term": "<<사람>>"
+  },
+  {
+   "ident": "Samubunjang",
+   "term": "<<사무분장>>"
+  },
+  {
+   "ident": "Saeop",
+   "term": "<<사업>>"
+  },
+  {
+   "ident": "Saeopgyehoek",
+   "term": "<<사업계획>>"
+  },
+  {
+   "ident": "Saeopgyehoekjakseong",
+   "term": "<<사업계획작성>>"
+  },
+  {
+   "ident": "Saeopgyehoekjakseong1",
+   "term": "<<사업계획작성/1>>"
+  },
+  {
+   "ident": "Saeopyeondo",
+   "term": "<<사업연도>>"
+  },
+  {
+   "ident": "Saeoppilyo",
+   "term": "<<사업필요>>"
+  },
+  {
+   "ident": "Sayong",
+   "term": "<<사용>>"
+  },
+  {
+   "ident": "Sayongsuikheoga",
+   "term": "<<사용수익허가>>"
+  },
+  {
+   "ident": "Sayongsuikheoga1",
+   "term": "<<사용수익허가/1>>"
+  },
+  {
+   "ident": "Sahang",
+   "term": "<<사항>>"
+  },
+  {
+   "ident": "Sanggeunisa",
+   "term": "<<상근이사>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Seonui",
+   "term": "<<선의>>"
+  },
+  {
+   "ident": "Seolchi",
+   "term": "<<설치>>"
+  },
+  {
+   "ident": "Seolchi3",
+   "term": "<<설치/3>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Sojip",
+   "term": "<<소집>>"
+  },
+  {
+   "ident": "Su2",
+   "term": "<<수2>>"
+  },
+  {
+   "ident": "Su3",
+   "term": "<<수3>>"
+  },
+  {
+   "ident": "Suiksaeop",
+   "term": "<<수익사업>>"
+  },
+  {
+   "ident": "Seungin",
+   "term": "<<승인>>"
+  },
+  {
+   "ident": "Seungin1",
+   "term": "<<승인/1>>"
+  },
+  {
+   "ident": "Seunginbateum",
+   "term": "<<승인받음>>"
+  },
+  {
+   "ident": "Seunginbateum1",
+   "term": "<<승인받음/1>>"
+  },
+  {
+   "ident": "Simui",
+   "term": "<<심의>>"
+  },
+  {
+   "ident": "Eopmu",
+   "term": "<<업무>>"
+  },
+  {
+   "ident": "Eopmu2",
+   "term": "<<업무/2>>"
+  },
+  {
+   "ident": "Yeonim",
+   "term": "<<연임>>"
+  },
+  {
+   "ident": "Yeongrieopmu",
+   "term": "<<영리업무>>"
+  },
+  {
+   "ident": "Yesanan",
+   "term": "<<예산안>>"
+  },
+  {
+   "ident": "Yesananjakseong",
+   "term": "<<예산안작성>>"
+  },
+  {
+   "ident": "Oegyobujanggwan",
+   "term": "<<외교부장관>>"
+  },
+  {
+   "ident": "Oegyobujanggwanseungin",
+   "term": "<<외교부장관승인>>"
+  },
+  {
+   "ident": "Oegyobujanggwaninga",
+   "term": "<<외교부장관인가>>"
+  },
+  {
+   "ident": "Oegyobujanggwaninga1",
+   "term": "<<외교부장관인가/1>>"
+  },
+  {
+   "ident": "Oegyobujanggwanheoga",
+   "term": "<<외교부장관허가>>"
+  },
+  {
+   "ident": "Oegukin",
+   "term": "<<외국인>>"
+  },
+  {
+   "ident": "Uhochinseonjeungjin",
+   "term": "<<우호친선증진>>"
+  },
+  {
+   "ident": "Unyonggwanri",
+   "term": "<<운용관리>>"
+  },
+  {
+   "ident": "Unyonggwanripilyosahang",
+   "term": "<<운용관리필요사항>>"
+  },
+  {
+   "ident": "Unyongsuikgeum",
+   "term": "<<운용수익금>>"
+  },
+  {
+   "ident": "Yusamyeongchingsayongja",
+   "term": "<<유사명칭사용자>>"
+  },
+  {
+   "ident": "Uigyeol",
+   "term": "<<의결>>"
+  },
+  {
+   "ident": "Uijang",
+   "term": "<<의장>>"
+  },
+  {
+   "ident": "Isa",
+   "term": "<<이사>>"
+  },
+  {
+   "ident": "Isa1",
+   "term": "<<이사/1>>"
+  },
+  {
+   "ident": "Isajang",
+   "term": "<<이사장>>"
+  },
+  {
+   "ident": "Isajangjikmu",
+   "term": "<<이사장직무>>"
+  },
+  {
+   "ident": "Isajangheoga",
+   "term": "<<이사장허가>>"
+  },
+  {
+   "ident": "Isahoe",
+   "term": "<<이사회>>"
+  },
+  {
+   "ident": "Isahoe1",
+   "term": "<<이사회/1>>"
+  },
+  {
+   "ident": "Insagyoryu",
+   "term": "<<인사교류>>"
+  },
+  {
+   "ident": "Imgi",
+   "term": "<<임기>>"
+  },
+  {
+   "ident": "Immyeon",
+   "term": "<<임면>>"
+  },
+  {
+   "ident": "Immyeong",
+   "term": "<<임명>>"
+  },
+  {
+   "ident": "Imwon",
+   "term": "<<임원>>"
+  },
+  {
+   "ident": "Jageum",
+   "term": "<<자금>>"
+  },
+  {
+   "ident": "Jaedan",
+   "term": "<<재단>>"
+  },
+  {
+   "ident": "Jaedangamsa",
+   "term": "<<재단감사>>"
+  },
+  {
+   "ident": "Jaedangigeum",
+   "term": "<<재단기금>>"
+  },
+  {
+   "ident": "Jaedansamu",
+   "term": "<<재단사무>>"
+  },
+  {
+   "ident": "Jaedanseolrip",
+   "term": "<<재단설립>>"
+  },
+  {
+   "ident": "Jaedananim",
+   "term": "<<재단아님>>"
+  },
+  {
+   "ident": "Jaedaneopmuhoegye",
+   "term": "<<재단업무회계>>"
+  },
+  {
+   "ident": "Jaedanimwon",
+   "term": "<<재단임원>>"
+  },
+  {
+   "ident": "Jaedanimjikwon",
+   "term": "<<재단임직원>>"
+  },
+  {
+   "ident": "Jaewon",
+   "term": "<<재원>>"
+  },
+  {
+   "ident": "Jeonggwan",
+   "term": "<<정관>>"
+  },
+  {
+   "ident": "Jeonggwansahang",
+   "term": "<<정관사항>>"
+  },
+  {
+   "ident": "Jeonggwanjeongham",
+   "term": "<<정관정함>>"
+  },
+  {
+   "ident": "Jeonggwanpoham",
+   "term": "<<정관포함>>"
+  },
+  {
+   "ident": "Jeongbu",
+   "term": "<<정부>>"
+  },
+  {
+   "ident": "Jecheong",
+   "term": "<<제청>>"
+  },
+  {
+   "ident": "Jechul",
+   "term": "<<제출>>"
+  },
+  {
+   "ident": "Jechulgihan",
+   "term": "<<제출기한>>"
+  },
+  {
+   "ident": "Jongsa",
+   "term": "<<종사>>"
+  },
+  {
+   "ident": "Judoensamusosojaeji",
+   "term": "<<주된사무소소재지>>"
+  },
+  {
+   "ident": "Jigeupsahang",
+   "term": "<<지급사항>>"
+  },
+  {
+   "ident": "Jibu",
+   "term": "<<지부>>"
+  },
+  {
+   "ident": "Jibuseolchi",
+   "term": "<<지부설치>>"
+  },
+  {
+   "ident": "Jihwigamdok",
+   "term": "<<지휘감독>>"
+  },
+  {
+   "ident": "Jikmu",
+   "term": "<<직무>>"
+  },
+  {
+   "ident": "Jikmudaehaeng",
+   "term": "<<직무대행>>"
+  },
+  {
+   "ident": "Jikmusangalgedoem",
+   "term": "<<직무상알게됨>>"
+  },
+  {
+   "ident": "Jikwon",
+   "term": "<<직원>>"
+  },
+  {
+   "ident": "Jinsul",
+   "term": "<<진술>>"
+  },
+  {
+   "ident": "Chaip",
+   "term": "<<차입>>"
+  },
+  {
+   "ident": "Chaipgeum",
+   "term": "<<차입금>>"
+  },
+  {
+   "ident": "Chaipwon",
+   "term": "<<차입원>>"
+  },
+  {
+   "ident": "Chonggwal",
+   "term": "<<총괄>>"
+  },
+  {
+   "ident": "Chucheon",
+   "term": "<<추천>>"
+  },
+  {
+   "ident": "Chulseok",
+   "term": "<<출석>>"
+  },
+  {
+   "ident": "Chulyeongeum",
+   "term": "<<출연금>>"
+  },
+  {
+   "ident": "Chulyeongeumjigeup",
+   "term": "<<출연금지급>>"
+  },
+  {
+   "ident": "Chulyeongeumjigeup1",
+   "term": "<<출연금지급/1>>"
+  },
+  {
+   "ident": "Hangukgukjegyoryujaedanmyeongching",
+   "term": "<<한국국제교류재단명칭>>"
+  },
+  {
+   "ident": "Hangukinsikdomo",
+   "term": "<<한국인식도모>>"
+  },
+  {
+   "ident": "Hangukinsikjeungjin",
+   "term": "<<한국인식증진>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Hyeong",
+   "term": "<<형>>"
+  },
+  {
+   "ident": "Hyeongbeopjeokyong",
+   "term": "<<형법적용>>"
+  },
+  {
+   "ident": "Hoegyeyeondottareum",
+   "term": "<<회계연도따름>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

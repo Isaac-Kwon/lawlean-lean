@@ -1,0 +1,809 @@
+{
+ "entries": [
+  {
+   "ident": "Gaip",
+   "term": "<<가입>>"
+  },
+  {
+   "ident": "Gamdokpilyosahang",
+   "term": "<<감독필요사항>>"
+  },
+  {
+   "ident": "Geojitinjeungmakeujejaksayong",
+   "term": "<<거짓인증마크제작사용>>"
+  },
+  {
+   "ident": "Geojitjejaksayong",
+   "term": "<<거짓제작사용>>"
+  },
+  {
+   "ident": "Geojitjejaksayong1",
+   "term": "<<거짓제작사용/1>>"
+  },
+  {
+   "ident": "Geonui",
+   "term": "<<건의>>"
+  },
+  {
+   "ident": "Geonui1",
+   "term": "<<건의/1>>"
+  },
+  {
+   "ident": "Gyeongbibojo",
+   "term": "<<경비보조>>"
+  },
+  {
+   "ident": "Gyeongbibojo1",
+   "term": "<<경비보조/1>>"
+  },
+  {
+   "ident": "Gyeongbibojoganeung",
+   "term": "<<경비보조가능>>"
+  },
+  {
+   "ident": "Gyeongbibojoganeung3",
+   "term": "<<경비보조가능/3>>"
+  },
+  {
+   "ident": "Gonggo",
+   "term": "<<공고>>"
+  },
+  {
+   "ident": "Gongmuwon",
+   "term": "<<공무원>>"
+  },
+  {
+   "ident": "Gwanrihwaldong",
+   "term": "<<관리활동>>"
+  },
+  {
+   "ident": "Gyoyukisujeung",
+   "term": "<<교육이수증>>"
+  },
+  {
+   "ident": "Gyoyukisujeungbalgeupsincheong",
+   "term": "<<교육이수증발급신청>>"
+  },
+  {
+   "ident": "Gyoyukhunryeongigwan",
+   "term": "<<교육훈련기관>>"
+  },
+  {
+   "ident": "Gyoyukhunryeongigwaninjeong",
+   "term": "<<교육훈련기관인정>>"
+  },
+  {
+   "ident": "Gyoyukhunryeongigwanimjikwon",
+   "term": "<<교육훈련기관임직원>>"
+  },
+  {
+   "ident": "Gyoyukhunryeoneopmu",
+   "term": "<<교육훈련업무>>"
+  },
+  {
+   "ident": "Gukmin",
+   "term": "<<국민>>"
+  },
+  {
+   "ident": "Gukmingyeongjebaljeon",
+   "term": "<<국민경제발전>>"
+  },
+  {
+   "ident": "Gukjegyeongjaengryeokboyu",
+   "term": "<<국제경쟁력보유>>"
+  },
+  {
+   "ident": "Gukhoe",
+   "term": "<<국회>>"
+  },
+  {
+   "ident": "Gukhoejechul",
+   "term": "<<국회제출>>"
+  },
+  {
+   "ident": "Gwonhan",
+   "term": "<<권한>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Gibongyehoek",
+   "term": "<<기본계획>>"
+  },
+  {
+   "ident": "Gibongyehoekpohamsahang",
+   "term": "<<기본계획포함사항>>"
+  },
+  {
+   "ident": "Gijunbujeokhap",
+   "term": "<<기준부적합>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Daeri",
+   "term": "<<대리>>"
+  },
+  {
+   "ident": "Daeriin",
+   "term": "<<대리인>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Daetongryeongryeongsahang",
+   "term": "<<대통령령사항>>"
+  },
+  {
+   "ident": "Doanpyosibangbeopwiim",
+   "term": "<<도안표시방법위임>>"
+  },
+  {
+   "ident": "Deungrok",
+   "term": "<<등록>>"
+  },
+  {
+   "ident": "Mokjeok",
+   "term": "<<목적>>"
+  },
+  {
+   "ident": "Minbeopsadanbeopinjunyong",
+   "term": "<<민법사단법인준용>>"
+  },
+  {
+   "ident": "Bannap",
+   "term": "<<반납>>"
+  },
+  {
+   "ident": "Bannap1",
+   "term": "<<반납/1>>"
+  },
+  {
+   "ident": "Balgeup",
+   "term": "<<발급>>"
+  },
+  {
+   "ident": "Balgeup1",
+   "term": "<<발급/1>>"
+  },
+  {
+   "ident": "Beolgeum",
+   "term": "<<벌금>>"
+  },
+  {
+   "ident": "Beopin",
+   "term": "<<법인>>"
+  },
+  {
+   "ident": "Beopindaepyoja",
+   "term": "<<법인대표자>>"
+  },
+  {
+   "ident": "Byeongyeong",
+   "term": "<<변경>>"
+  },
+  {
+   "ident": "Buryeong",
+   "term": "<<부령>>"
+  },
+  {
+   "ident": "Buryeongjiwon",
+   "term": "<<부령지원>>"
+  },
+  {
+   "ident": "Bujeonginjeung",
+   "term": "<<부정인증>>"
+  },
+  {
+   "ident": "Sadanbeopin",
+   "term": "<<사단법인>>"
+  },
+  {
+   "ident": "Saram",
+   "term": "<<사람>>"
+  },
+  {
+   "ident": "Saeopdaehaeng",
+   "term": "<<사업대행>>"
+  },
+  {
+   "ident": "Saeopdaehaeng1",
+   "term": "<<사업대행/1>>"
+  },
+  {
+   "ident": "Saeopsuhaeng",
+   "term": "<<사업수행>>"
+  },
+  {
+   "ident": "Saeopsuhaeng1",
+   "term": "<<사업수행/1>>"
+  },
+  {
+   "ident": "Saeopjongryu",
+   "term": "<<사업종류>>"
+  },
+  {
+   "ident": "Sayongin",
+   "term": "<<사용인>>"
+  },
+  {
+   "ident": "Sayongjungji",
+   "term": "<<사용중지>>"
+  },
+  {
+   "ident": "Sayongjungji1",
+   "term": "<<사용중지/1>>"
+  },
+  {
+   "ident": "Sayongheoga",
+   "term": "<<사용허가>>"
+  },
+  {
+   "ident": "Saching",
+   "term": "<<사칭>>"
+  },
+  {
+   "ident": "Saching1",
+   "term": "<<사칭/1>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Sangho",
+   "term": "<<상호>>"
+  },
+  {
+   "ident": "Sanghosayong",
+   "term": "<<상호사용>>"
+  },
+  {
+   "ident": "Seonbak",
+   "term": "<<선박>>"
+  },
+  {
+   "ident": "Seonbakgwanrisaeopja",
+   "term": "<<선박관리사업자>>"
+  },
+  {
+   "ident": "Seonbakgwanrisaneop",
+   "term": "<<선박관리산업>>"
+  },
+  {
+   "ident": "Seonbakgwanrisaneopbaljeon",
+   "term": "<<선박관리산업발전>>"
+  },
+  {
+   "ident": "Seonbakgwanrisaneopyukseong",
+   "term": "<<선박관리산업육성>>"
+  },
+  {
+   "ident": "Seonbakgwanrieop",
+   "term": "<<선박관리업>>"
+  },
+  {
+   "ident": "Seonbakgwanrijeonmunga",
+   "term": "<<선박관리전문가>>"
+  },
+  {
+   "ident": "Seonwonbokjijiwon",
+   "term": "<<선원복지지원>>"
+  },
+  {
+   "ident": "Seonwoninryeok",
+   "term": "<<선원인력>>"
+  },
+  {
+   "ident": "Seonjinhwasegyehwa",
+   "term": "<<선진화세계화>>"
+  },
+  {
+   "ident": "Seolrip",
+   "term": "<<설립>>"
+  },
+  {
+   "ident": "Seongmyeongsayong",
+   "term": "<<성명사용>>"
+  },
+  {
+   "ident": "Seongmyeongsayong1",
+   "term": "<<성명사용/1>>"
+  },
+  {
+   "ident": "Seongmyeongsanghotainsayong",
+   "term": "<<성명상호타인사용>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Surip",
+   "term": "<<수립>>"
+  },
+  {
+   "ident": "Susuryogijun",
+   "term": "<<수수료기준>>"
+  },
+  {
+   "ident": "Susuryonapbu",
+   "term": "<<수수료납부>>"
+  },
+  {
+   "ident": "Sutak",
+   "term": "<<수탁>>"
+  },
+  {
+   "ident": "Sichaekganggu",
+   "term": "<<시책강구>>"
+  },
+  {
+   "ident": "Sichaekganggu1",
+   "term": "<<시책강구/1>>"
+  },
+  {
+   "ident": "Sihaenggyehoek",
+   "term": "<<시행계획>>"
+  },
+  {
+   "ident": "Sincheong",
+   "term": "<<신청>>"
+  },
+  {
+   "ident": "Siljeokusu",
+   "term": "<<실적우수>>"
+  },
+  {
+   "ident": "Yangbeolbeolgeum",
+   "term": "<<양벌벌금>>"
+  },
+  {
+   "ident": "Eopmugwanryeon",
+   "term": "<<업무관련>>"
+  },
+  {
+   "ident": "Eopmuyeokryangusu",
+   "term": "<<업무역량우수>>"
+  },
+  {
+   "ident": "Eopmuwitak",
+   "term": "<<업무위탁>>"
+  },
+  {
+   "ident": "Yeongeop",
+   "term": "<<영업>>"
+  },
+  {
+   "ident": "Yesanbeomwi",
+   "term": "<<예산범위>>"
+  },
+  {
+   "ident": "Oegukin",
+   "term": "<<외국인>>"
+  },
+  {
+   "ident": "Yocheongbateunja",
+   "term": "<<요청받은자>>"
+  },
+  {
+   "ident": "Yocheongbateunjaihaeng",
+   "term": "<<요청받은자이행>>"
+  },
+  {
+   "ident": "Useonjiwon",
+   "term": "<<우선지원>>"
+  },
+  {
+   "ident": "Ususeonbakgwanrisaeopja",
+   "term": "<<우수선박관리사업자>>"
+  },
+  {
+   "ident": "Unsongin",
+   "term": "<<운송인>>"
+  },
+  {
+   "ident": "Unyeongbijiwon",
+   "term": "<<운영비지원>>"
+  },
+  {
+   "ident": "Unyeongbijiwon1",
+   "term": "<<운영비지원/1>>"
+  },
+  {
+   "ident": "Wibanhaengwi",
+   "term": "<<위반행위>>"
+  },
+  {
+   "ident": "Wiim",
+   "term": "<<위임>>"
+  },
+  {
+   "ident": "Wiimganeung",
+   "term": "<<위임가능>>"
+  },
+  {
+   "ident": "Wiimjeongryeong",
+   "term": "<<위임정령>>"
+  },
+  {
+   "ident": "Witakganeung",
+   "term": "<<위탁가능>>"
+  },
+  {
+   "ident": "Witakbateunja",
+   "term": "<<위탁받은자>>"
+  },
+  {
+   "ident": "Witaksutakjiwon",
+   "term": "<<위탁수탁지원>>"
+  },
+  {
+   "ident": "Ibeopgyujeong",
+   "term": "<<이법규정>>"
+  },
+  {
+   "ident": "Injeung",
+   "term": "<<인증>>"
+  },
+  {
+   "ident": "Injeunggijun",
+   "term": "<<인증기준>>"
+  },
+  {
+   "ident": "Injeunggijunjeokhap",
+   "term": "<<인증기준적합>>"
+  },
+  {
+   "ident": "Injeungmakeu",
+   "term": "<<인증마크>>"
+  },
+  {
+   "ident": "Injeungbateuryeoneunuisa",
+   "term": "<<인증받으려는의사>>"
+  },
+  {
+   "ident": "Injeungseo",
+   "term": "<<인증서>>"
+  },
+  {
+   "ident": "Injeungseo1",
+   "term": "<<인증서/1>>"
+  },
+  {
+   "ident": "Injeungseodaeyeo",
+   "term": "<<인증서대여>>"
+  },
+  {
+   "ident": "Injeungseodaeyeo1",
+   "term": "<<인증서대여/1>>"
+  },
+  {
+   "ident": "Injeungseodaeyeowiban",
+   "term": "<<인증서대여위반>>"
+  },
+  {
+   "ident": "Injeungseonbakgwanrisaeopja",
+   "term": "<<인증선박관리사업자>>"
+  },
+  {
+   "ident": "Injeungseonbakgwanrisaeopjasaching",
+   "term": "<<인증선박관리사업자사칭>>"
+  },
+  {
+   "ident": "Injeungsenteo",
+   "term": "<<인증센터>>"
+  },
+  {
+   "ident": "Injeungsenteoui",
+   "term": "<<인증센터의>>"
+  },
+  {
+   "ident": "Injeungsenteoimjikwon",
+   "term": "<<인증센터임직원>>"
+  },
+  {
+   "ident": "Injeungsincheong",
+   "term": "<<인증신청>>"
+  },
+  {
+   "ident": "Injeungsincheongseo",
+   "term": "<<인증신청서>>"
+  },
+  {
+   "ident": "Injeungsincheongjeopsu",
+   "term": "<<인증신청접수>>"
+  },
+  {
+   "ident": "Injeungsincheongjeopsu1",
+   "term": "<<인증신청접수/1>>"
+  },
+  {
+   "ident": "Injeungsimsa",
+   "term": "<<인증심사>>"
+  },
+  {
+   "ident": "Injeungsimsa1",
+   "term": "<<인증심사/1>>"
+  },
+  {
+   "ident": "Injeungeopmu",
+   "term": "<<인증업무>>"
+  },
+  {
+   "ident": "Injeungchwiso",
+   "term": "<<인증취소>>"
+  },
+  {
+   "ident": "Injeungchwisosageon",
+   "term": "<<인증취소사건>>"
+  },
+  {
+   "ident": "Iljarichangchul",
+   "term": "<<일자리창출>>"
+  },
+  {
+   "ident": "Imjikwon",
+   "term": "<<임직원>>"
+  },
+  {
+   "ident": "Jaryouigyeonyocheong",
+   "term": "<<자료의견요청>>"
+  },
+  {
+   "ident": "Jaryojegonghyeopjo",
+   "term": "<<자료제공협조>>"
+  },
+  {
+   "ident": "Jaryojegonghyeopjo1",
+   "term": "<<자료제공협조/1>>"
+  },
+  {
+   "ident": "Jahoesa",
+   "term": "<<자회사>>"
+  },
+  {
+   "ident": "Jang",
+   "term": "<<장>>"
+  },
+  {
+   "ident": "Jaewonmaryeonnoryeok",
+   "term": "<<재원마련노력>>"
+  },
+  {
+   "ident": "Jeomgeom",
+   "term": "<<점검>>"
+  },
+  {
+   "ident": "Jeomgeom1",
+   "term": "<<점검/1>>"
+  },
+  {
+   "ident": "Jeomgeomgeobu",
+   "term": "<<점검거부>>"
+  },
+  {
+   "ident": "Jeomgeomdaehaeng",
+   "term": "<<점검대행>>"
+  },
+  {
+   "ident": "Jeomgeomdaehaeng1",
+   "term": "<<점검대행/1>>"
+  },
+  {
+   "ident": "Jeonggwan",
+   "term": "<<정관>>"
+  },
+  {
+   "ident": "Jeonggwangijaesahang",
+   "term": "<<정관기재사항>>"
+  },
+  {
+   "ident": "Jeongdang",
+   "term": "<<정당>>"
+  },
+  {
+   "ident": "Jeongbu",
+   "term": "<<정부>>"
+  },
+  {
+   "ident": "Jeongbuchulyeonyeongugigwan",
+   "term": "<<정부출연연구기관>>"
+  },
+  {
+   "ident": "Je12jojiwon",
+   "term": "<<제12조지원>>"
+  },
+  {
+   "ident": "Je9jojeolcha",
+   "term": "<<제9조절차>>"
+  },
+  {
+   "ident": "Jejeong",
+   "term": "<<제정>>"
+  },
+  {
+   "ident": "Jejeong1",
+   "term": "<<제정/1>>"
+  },
+  {
+   "ident": "Jojikunyeongsahang",
+   "term": "<<조직운영사항>>"
+  },
+  {
+   "ident": "Junyongjiwon",
+   "term": "<<준용지원>>"
+  },
+  {
+   "ident": "Junyongjiwon1",
+   "term": "<<준용지원/1>>"
+  },
+  {
+   "ident": "Junganghaengjeonggigwanhyeopui",
+   "term": "<<중앙행정기관협의>>"
+  },
+  {
+   "ident": "Jidogamdok",
+   "term": "<<지도감독>>"
+  },
+  {
+   "ident": "Jidogamdok1",
+   "term": "<<지도감독/1>>"
+  },
+  {
+   "ident": "Jibanghaeyangsusancheongjang",
+   "term": "<<지방해양수산청장>>"
+  },
+  {
+   "ident": "Jiwondaesang",
+   "term": "<<지원대상>>"
+  },
+  {
+   "ident": "Jijeong",
+   "term": "<<지정>>"
+  },
+  {
+   "ident": "Jijeong1",
+   "term": "<<지정/1>>"
+  },
+  {
+   "ident": "Jijeonggyoyukgigwan",
+   "term": "<<지정교육기관>>"
+  },
+  {
+   "ident": "Jijeongchwiso",
+   "term": "<<지정취소>>"
+  },
+  {
+   "ident": "Jijeongchwiso1",
+   "term": "<<지정취소/1>>"
+  },
+  {
+   "ident": "Jijeongchwisosayu",
+   "term": "<<지정취소사유>>"
+  },
+  {
+   "ident": "Cheobunharyeoneun",
+   "term": "<<처분하려는>>"
+  },
+  {
+   "ident": "Cheongmunsilsi",
+   "term": "<<청문실시>>"
+  },
+  {
+   "ident": "Cheongmunsilsi1",
+   "term": "<<청문실시/1>>"
+  },
+  {
+   "ident": "Chwiso",
+   "term": "<<취소>>"
+  },
+  {
+   "ident": "Chwisocheobun",
+   "term": "<<취소처분>>"
+  },
+  {
+   "ident": "Keonseoltingjiwon",
+   "term": "<<컨설팅지원>>"
+  },
+  {
+   "ident": "Tongbo",
+   "term": "<<통보>>"
+  },
+  {
+   "ident": "Poham",
+   "term": "<<포함>>"
+  },
+  {
+   "ident": "Hangukseonbakgwanrisaneophyeophoe",
+   "term": "<<한국선박관리산업협회>>"
+  },
+  {
+   "ident": "Hapjaksuju",
+   "term": "<<합작수주>>"
+  },
+  {
+   "ident": "Hapjaksujugwongo",
+   "term": "<<합작수주권고>>"
+  },
+  {
+   "ident": "Hapjaksujugwongo1",
+   "term": "<<합작수주권고/1>>"
+  },
+  {
+   "ident": "Hapjaksujuharyeoham",
+   "term": "<<합작수주하려함>>"
+  },
+  {
+   "ident": "Haeyangsusanburyeong",
+   "term": "<<해양수산부령>>"
+  },
+  {
+   "ident": "Haeyangsusanbujanggwan",
+   "term": "<<해양수산부장관>>"
+  },
+  {
+   "ident": "Haeoeyeongeopjiwon",
+   "term": "<<해외영업지원>>"
+  },
+  {
+   "ident": "Haeunbeopjeokyong",
+   "term": "<<해운법적용>>"
+  },
+  {
+   "ident": "Haengwi",
+   "term": "<<행위>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Haengwijabeol",
+   "term": "<<행위자벌>>"
+  },
+  {
+   "ident": "Hyeophoegaipganeung",
+   "term": "<<협회가입가능>>"
+  },
+  {
+   "ident": "Hyeophoebeopin",
+   "term": "<<협회법인>>"
+  },
+  {
+   "ident": "Hyeophoeseolripganeung",
+   "term": "<<협회설립가능>>"
+  },
+  {
+   "ident": "Hyeophoeimjikwon",
+   "term": "<<협회임직원>>"
+  },
+  {
+   "ident": "Hyeong",
+   "term": "<<형>>"
+  },
+  {
+   "ident": "Hyeongbeopgongmuwonuije",
+   "term": "<<형법공무원의제>>"
+  },
+  {
+   "ident": "Hoesa",
+   "term": "<<회사>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

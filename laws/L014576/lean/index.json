@@ -1,0 +1,151 @@
+{
+ "decls": [
+  {
+   "article": "L014576.A1",
+   "human": {
+    "end": 127,
+    "file": "laws/L014576/lean/human.lean",
+    "start": 117
+   },
+   "name": "Lawlean.Sym.L014576.A1.N1",
+   "norm_id": "A1.N1",
+   "pure": {
+    "end": 119,
+    "file": "laws/L014576/lean/pure.lean",
+    "start": 114
+   }
+  },
+  {
+   "article": "L014576.A3",
+   "fixes": {
+    "implicit_exists": 1,
+    "shadow": 2
+   },
+   "human": {
+    "end": 139,
+    "file": "laws/L014576/lean/human.lean",
+    "start": 129
+   },
+   "name": "Lawlean.Sym.L014576.A3.N1",
+   "norm_id": "A3.N1",
+   "pure": {
+    "end": 126,
+    "file": "laws/L014576/lean/pure.lean",
+    "start": 121
+   }
+  },
+  {
+   "article": "L014576.A4",
+   "fixes": {
+    "arity_variant": 2,
+    "auto_declared": 1
+   },
+   "human": {
+    "end": 151,
+    "file": "laws/L014576/lean/human.lean",
+    "start": 141
+   },
+   "name": "Lawlean.Sym.L014576.A4.N1",
+   "norm_id": "A4.N1",
+   "pure": {
+    "end": 133,
+    "file": "laws/L014576/lean/pure.lean",
+    "start": 128
+   }
+  },
+  {
+   "article": "L014576.A5",
+   "fixes": {
+    "arity_variant": 1
+   },
+   "human": {
+    "end": 163,
+    "file": "laws/L014576/lean/human.lean",
+    "start": 153
+   },
+   "name": "Lawlean.Sym.L014576.A5.N1",
+   "norm_id": "A5.N1",
+   "pure": {
+    "end": 140,
+    "file": "laws/L014576/lean/pure.lean",
+    "start": 135
+   }
+  },
+  {
+   "article": "L014576.A6",
+   "fixes": {
+    "implicit_exists": 1
+   },
+   "human": {
+    "end": 177,
+    "file": "laws/L014576/lean/human.lean",
+    "start": 165
+   },
+   "name": "Lawlean.Sym.L014576.A6.N1",
+   "norm_id": "A6.N1",
+   "pure": {
+    "end": 148,
+    "file": "laws/L014576/lean/pure.lean",
+    "start": 142
+   }
+  },
+  {
+   "article": "L014576.A6",
+   "human": {
+    "end": 189,
+    "file": "laws/L014576/lean/human.lean",
+    "start": 179
+   },
+   "name": "Lawlean.Sym.L014576.A6.N2",
+   "norm_id": "A6.N2",
+   "pure": {
+    "end": 155,
+    "file": "laws/L014576/lean/pure.lean",
+    "start": 150
+   }
+  },
+  {
+   "article": "L014576.A2",
+   "human": {
+    "end": 111,
+    "file": "laws/L014576/lean/human.lean",
+    "start": 109
+   },
+   "name": "Lawlean.Sym.L014576.국립사범대학",
+   "pure": {
+    "end": 109,
+    "file": "laws/L014576/lean/pure.lean",
+    "start": 108
+   }
+  },
+  {
+   "article": "L014576.A2",
+   "human": {
+    "end": 115,
+    "file": "laws/L014576/lean/human.lean",
+    "start": 113
+   },
+   "name": "Lawlean.Sym.L014576.임용제외교원",
+   "pure": {
+    "end": 112,
+    "file": "laws/L014576/lean/pure.lean",
+    "start": 111
+   }
+  },
+  {
+   "article": "L014576.A2",
+   "human": {
+    "end": 75,
+    "file": "laws/L014576/lean/human.lean",
+    "start": 74
+   },
+   "name": "Lawlean.Sym.L014576.임용제외기간",
+   "pure": {
+    "end": 74,
+    "file": "laws/L014576/lean/pure.lean",
+    "start": 74
+   }
+  }
+ ],
+ "schema": "lawlean.lean_index/v1"
+}

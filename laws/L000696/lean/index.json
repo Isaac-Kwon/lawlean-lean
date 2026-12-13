@@ -1,0 +1,169 @@
+{
+ "decls": [
+  {
+   "article": "L000696.A1",
+   "human": {
+    "end": 146,
+    "file": "laws/L000696/lean/human.lean",
+    "start": 136
+   },
+   "name": "Lawlean.Sym.L000696.A1.N1",
+   "norm_id": "A1.N1",
+   "pure": {
+    "end": 140,
+    "file": "laws/L000696/lean/pure.lean",
+    "start": 135
+   }
+  },
+  {
+   "article": "L000696.A2",
+   "human": {
+    "end": 158,
+    "file": "laws/L000696/lean/human.lean",
+    "start": 148
+   },
+   "name": "Lawlean.Sym.L000696.A2.N1",
+   "norm_id": "A2.N1",
+   "pure": {
+    "end": 147,
+    "file": "laws/L000696/lean/pure.lean",
+    "start": 142
+   }
+  },
+  {
+   "article": "L000696.A3",
+   "human": {
+    "end": 170,
+    "file": "laws/L000696/lean/human.lean",
+    "start": 160
+   },
+   "name": "Lawlean.Sym.L000696.A3.N1",
+   "norm_id": "A3.N1",
+   "pure": {
+    "end": 154,
+    "file": "laws/L000696/lean/pure.lean",
+    "start": 149
+   }
+  },
+  {
+   "article": "L000696.A5",
+   "human": {
+    "end": 184,
+    "file": "laws/L000696/lean/human.lean",
+    "start": 172
+   },
+   "name": "Lawlean.Sym.L000696.A5.N1",
+   "norm_id": "A5.N1",
+   "pure": {
+    "end": 162,
+    "file": "laws/L000696/lean/pure.lean",
+    "start": 156
+   }
+  },
+  {
+   "article": "L000696.A7",
+   "human": {
+    "end": 196,
+    "file": "laws/L000696/lean/human.lean",
+    "start": 186
+   },
+   "name": "Lawlean.Sym.L000696.A7.N1",
+   "norm_id": "A7.N1",
+   "pure": {
+    "end": 169,
+    "file": "laws/L000696/lean/pure.lean",
+    "start": 164
+   }
+  },
+  {
+   "article": "L000696.A8",
+   "fixes": {
+    "auto_declared": 1
+   },
+   "human": {
+    "end": 207,
+    "file": "laws/L000696/lean/human.lean",
+    "start": 198
+   },
+   "name": "Lawlean.Sym.L000696.A8.N1",
+   "norm_id": "A8.N1",
+   "pure": {
+    "end": 176,
+    "file": "laws/L000696/lean/pure.lean",
+    "start": 171
+   }
+  },
+  {
+   "article": "L000696.A8",
+   "fixes": {
+    "arity_variant": 1,
+    "shadow": 1
+   },
+   "human": {
+    "end": 218,
+    "file": "laws/L000696/lean/human.lean",
+    "start": 209
+   },
+   "name": "Lawlean.Sym.L000696.A8.N2",
+   "norm_id": "A8.N2",
+   "pure": {
+    "end": 183,
+    "file": "laws/L000696/lean/pure.lean",
+    "start": 178
+   }
+  },
+  {
+   "article": "L000696.A8",
+   "fixes": {
+    "arity_variant": 1
+   },
+   "human": {
+    "end": 231,
+    "file": "laws/L000696/lean/human.lean",
+    "start": 220
+   },
+   "name": "Lawlean.Sym.L000696.A8.N3",
+   "norm_id": "A8.N3",
+   "pure": {
+    "end": 191,
+    "file": "laws/L000696/lean/pure.lean",
+    "start": 185
+   }
+  },
+  {
+   "article": "L000696.A9",
+   "fixes": {
+    "arity_variant": 1,
+    "auto_declared": 1,
+    "shadow": 1
+   },
+   "human": {
+    "end": 243,
+    "file": "laws/L000696/lean/human.lean",
+    "start": 233
+   },
+   "name": "Lawlean.Sym.L000696.A9.N1",
+   "norm_id": "A9.N1",
+   "pure": {
+    "end": 198,
+    "file": "laws/L000696/lean/pure.lean",
+    "start": 193
+   }
+  },
+  {
+   "article": "L000696",
+   "human": {
+    "end": 134,
+    "file": "laws/L000696/lean/human.lean",
+    "start": 132
+   },
+   "name": "Lawlean.Sym.L000696.회계관계직원",
+   "pure": {
+    "end": 133,
+    "file": "laws/L000696/lean/pure.lean",
+    "start": 132
+   }
+  }
+ ],
+ "schema": "lawlean.lean_index/v1"
+}

@@ -1,0 +1,123 @@
+{
+ "decls": [
+  {
+   "article": "L000941.A1",
+   "human": {
+    "end": 101,
+    "file": "laws/L000941/lean/human.lean",
+    "start": 91
+   },
+   "name": "Lawlean.Sym.L000941.A1.N1",
+   "norm_id": "A1.N1",
+   "pure": {
+    "end": 96,
+    "file": "laws/L000941/lean/pure.lean",
+    "start": 91
+   }
+  },
+  {
+   "article": "L000941.A3",
+   "human": {
+    "end": 113,
+    "file": "laws/L000941/lean/human.lean",
+    "start": 103
+   },
+   "name": "Lawlean.Sym.L000941.A3.N1",
+   "norm_id": "A3.N1",
+   "pure": {
+    "end": 103,
+    "file": "laws/L000941/lean/pure.lean",
+    "start": 98
+   }
+  },
+  {
+   "article": "L000941.A4",
+   "human": {
+    "end": 125,
+    "file": "laws/L000941/lean/human.lean",
+    "start": 115
+   },
+   "name": "Lawlean.Sym.L000941.A4.N1",
+   "norm_id": "A4.N1",
+   "pure": {
+    "end": 110,
+    "file": "laws/L000941/lean/pure.lean",
+    "start": 105
+   }
+  },
+  {
+   "article": "L000941.A5",
+   "fixes": {
+    "constant_arg": 1
+   },
+   "human": {
+    "end": 137,
+    "file": "laws/L000941/lean/human.lean",
+    "start": 127
+   },
+   "name": "Lawlean.Sym.L000941.A5.N1",
+   "norm_id": "A5.N1",
+   "pure": {
+    "end": 117,
+    "file": "laws/L000941/lean/pure.lean",
+    "start": 112
+   }
+  },
+  {
+   "article": "L000941.A5",
+   "fixes": {
+    "auto_declared": 1
+   },
+   "human": {
+    "end": 148,
+    "file": "laws/L000941/lean/human.lean",
+    "start": 139
+   },
+   "name": "Lawlean.Sym.L000941.A5.N2",
+   "norm_id": "A5.N2",
+   "pure": {
+    "end": 124,
+    "file": "laws/L000941/lean/pure.lean",
+    "start": 119
+   }
+  },
+  {
+   "article": "L000941.A5",
+   "fixes": {
+    "constant_arg": 1
+   },
+   "human": {
+    "end": 159,
+    "file": "laws/L000941/lean/human.lean",
+    "start": 150
+   },
+   "name": "Lawlean.Sym.L000941.A5.N3",
+   "norm_id": "A5.N3",
+   "pure": {
+    "end": 131,
+    "file": "laws/L000941/lean/pure.lean",
+    "start": 126
+   }
+  },
+  {
+   "article": "L000941.A7",
+   "fixes": {
+    "arity_variant": 1,
+    "implicit_exists": 2
+   },
+   "human": {
+    "end": 173,
+    "file": "laws/L000941/lean/human.lean",
+    "start": 161
+   },
+   "name": "Lawlean.Sym.L000941.A7.N1",
+   "norm_id": "A7.N1",
+   "pure": {
+    "end": 139,
+    "file": "laws/L000941/lean/pure.lean",
+    "start": 133
+   }
+  }
+ ],
+ "schema": "lawlean.lean_index/v1"
+}

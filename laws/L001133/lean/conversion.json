@@ -1,0 +1,593 @@
+{
+ "entries": [
+  {
+   "ident": "T14ilchogwa",
+   "term": "<<14일초과>>"
+  },
+  {
+   "ident": "T15nyeon",
+   "term": "<<15년>>"
+  },
+  {
+   "ident": "T20nyeon",
+   "term": "<<20년>>"
+  },
+  {
+   "ident": "T2ilisangsimri",
+   "term": "<<2일이상심리>>"
+  },
+  {
+   "ident": "T7nyeon",
+   "term": "<<7년>>"
+  },
+  {
+   "ident": "Gajungcheobeoljoe",
+   "term": "<<가중처벌죄>>"
+  },
+  {
+   "ident": "Ganigongpanjeolchagyeoljeong",
+   "term": "<<간이공판절차결정>>"
+  },
+  {
+   "ident": "Gaejeong",
+   "term": "<<개정>>"
+  },
+  {
+   "ident": "Gaejeong1",
+   "term": "<<개정/1>>"
+  },
+  {
+   "ident": "Geomsa",
+   "term": "<<검사>>"
+  },
+  {
+   "ident": "Gyeolui",
+   "term": "<<결의>>"
+  },
+  {
+   "ident": "Gyeoljeong",
+   "term": "<<결정>>"
+  },
+  {
+   "ident": "Gongso",
+   "term": "<<공소>>"
+  },
+  {
+   "ident": "Gongsosasil",
+   "term": "<<공소사실>>"
+  },
+  {
+   "ident": "Gongpan",
+   "term": "<<공판>>"
+  },
+  {
+   "ident": "Gongpangiil",
+   "term": "<<공판기일>>"
+  },
+  {
+   "ident": "Gongpanjeolcha",
+   "term": "<<공판절차>>"
+  },
+  {
+   "ident": "Gongpanjeong",
+   "term": "<<공판정>>"
+  },
+  {
+   "ident": "Gongpanjunbi",
+   "term": "<<공판준비>>"
+  },
+  {
+   "ident": "Gongpanjunbigiil",
+   "term": "<<공판준비기일>>"
+  },
+  {
+   "ident": "Gwanhal",
+   "term": "<<관할>>"
+  },
+  {
+   "ident": "Gwanhalgyeongchalseojang",
+   "term": "<<관할경찰서장>>"
+  },
+  {
+   "ident": "Gusok",
+   "term": "<<구속>>"
+  },
+  {
+   "ident": "Gusokjeonpiuijasimmun",
+   "term": "<<구속전피의자심문>>"
+  },
+  {
+   "ident": "Gukseonbyeonhosaseonjeong",
+   "term": "<<국선변호사선정>>"
+  },
+  {
+   "ident": "Giil",
+   "term": "<<기일>>"
+  },
+  {
+   "ident": "Gihan",
+   "term": "<<기한>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Nubeomgajung",
+   "term": "<<누범가중>>"
+  },
+  {
+   "ident": "Dangi",
+   "term": "<<단기>>"
+  },
+  {
+   "ident": "Dangisanghan",
+   "term": "<<단기상한>>"
+  },
+  {
+   "ident": "Daeri",
+   "term": "<<대리>>"
+  },
+  {
+   "ident": "Daerigwon",
+   "term": "<<대리권>>"
+  },
+  {
+   "ident": "Daeriin",
+   "term": "<<대리인>>"
+  },
+  {
+   "ident": "Daebeopwon",
+   "term": "<<대법원>>"
+  },
+  {
+   "ident": "Daebeopwongyuchik",
+   "term": "<<대법원규칙>>"
+  },
+  {
+   "ident": "Daebeopwongyuchikjeongham",
+   "term": "<<대법원규칙정함>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Myeonje",
+   "term": "<<면제>>"
+  },
+  {
+   "ident": "Mokjeokdalseong",
+   "term": "<<목적달성>>"
+  },
+  {
+   "ident": "Miseongnyeonpihaeja",
+   "term": "<<미성년피해자>>"
+  },
+  {
+   "ident": "Beomjoe",
+   "term": "<<범죄>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Beopwon",
+   "term": "<<법원>>"
+  },
+  {
+   "ident": "Beopjeongdaeriin",
+   "term": "<<법정대리인>>"
+  },
+  {
+   "ident": "Byeonron",
+   "term": "<<변론>>"
+  },
+  {
+   "ident": "Byeonronjonggyeol",
+   "term": "<<변론종결>>"
+  },
+  {
+   "ident": "Byeonronjonggyeolil",
+   "term": "<<변론종결일>>"
+  },
+  {
+   "ident": "Byeonhosa",
+   "term": "<<변호사>>"
+  },
+  {
+   "ident": "Byeonhosaeopeum",
+   "term": "<<변호사없음>>"
+  },
+  {
+   "ident": "Byeonhoin",
+   "term": "<<변호인>>"
+  },
+  {
+   "ident": "Byeonghap",
+   "term": "<<병합>>"
+  },
+  {
+   "ident": "Boseok",
+   "term": "<<보석>>"
+  },
+  {
+   "ident": "Boseokchwiso",
+   "term": "<<보석취소>>"
+  },
+  {
+   "ident": "Bujeonggihyeongseongo",
+   "term": "<<부정기형선고>>"
+  },
+  {
+   "ident": "Sageon",
+   "term": "<<사건>>"
+  },
+  {
+   "ident": "Saram",
+   "term": "<<사람>>"
+  },
+  {
+   "ident": "Sabeopgyeongchalgwan",
+   "term": "<<사법경찰관>>"
+  },
+  {
+   "ident": "Sasilgwangyehwakin",
+   "term": "<<사실관계확인>>"
+  },
+  {
+   "ident": "Sahyeong",
+   "term": "<<사형>>"
+  },
+  {
+   "ident": "Sahyeongseongoganeung",
+   "term": "<<사형선고가능>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Seongobatda",
+   "term": "<<선고받다>>"
+  },
+  {
+   "ident": "Seongobateum",
+   "term": "<<선고받음>>"
+  },
+  {
+   "ident": "Seongoil",
+   "term": "<<선고일>>"
+  },
+  {
+   "ident": "Seonim",
+   "term": "<<선임>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Sonyeon",
+   "term": "<<소년>>"
+  },
+  {
+   "ident": "Sonyeonbeop59jojeokyong",
+   "term": "<<소년법59조적용>>"
+  },
+  {
+   "ident": "Sonyeonbeop60jo1hangdanseojeokyong",
+   "term": "<<소년법60조1항단서적용>>"
+  },
+  {
+   "ident": "Sosong",
+   "term": "<<소송>>"
+  },
+  {
+   "ident": "Sosonggwangyein",
+   "term": "<<소송관계인>>"
+  },
+  {
+   "ident": "Sosonghaengwi",
+   "term": "<<소송행위>>"
+  },
+  {
+   "ident": "Sinbyeonanjeonjochi",
+   "term": "<<신변안전조치>>"
+  },
+  {
+   "ident": "Sinbyeonanjeonjochi1",
+   "term": "<<신변안전조치/1>>"
+  },
+  {
+   "ident": "Yeolramgihoe",
+   "term": "<<열람기회>>"
+  },
+  {
+   "ident": "Yocheong",
+   "term": "<<요청>>"
+  },
+  {
+   "ident": "Yocheongbateum",
+   "term": "<<요청받음>>"
+  },
+  {
+   "ident": "Yocheonghada",
+   "term": "<<요청하다>>"
+  },
+  {
+   "ident": "Yocheonghada4",
+   "term": "<<요청하다/4>>"
+  },
+  {
+   "ident": "Yugijingyeok",
+   "term": "<<유기징역>>"
+  },
+  {
+   "ident": "Uigyeonjinsul",
+   "term": "<<의견진술>>"
+  },
+  {
+   "ident": "Uisagyeoljeongneungryeokmiyak",
+   "term": "<<의사결정능력미약>>"
+  },
+  {
+   "ident": "Iuijegi",
+   "term": "<<이의제기>>"
+  },
+  {
+   "ident": "Jabaek",
+   "term": "<<자백>>"
+  },
+  {
+   "ident": "Jabaekhada",
+   "term": "<<자백하다>>"
+  },
+  {
+   "ident": "Janggi",
+   "term": "<<장기>>"
+  },
+  {
+   "ident": "Janggisanghan",
+   "term": "<<장기상한>>"
+  },
+  {
+   "ident": "Jaebeom",
+   "term": "<<재범>>"
+  },
+  {
+   "ident": "Jaebeom2",
+   "term": "<<재범/2>>"
+  },
+  {
+   "ident": "Jaepan",
+   "term": "<<재판>>"
+  },
+  {
+   "ident": "Jaepanjang",
+   "term": "<<재판장>>"
+  },
+  {
+   "ident": "Jaepanjang1",
+   "term": "<<재판장/1>>"
+  },
+  {
+   "ident": "Jaepanpilyosasilinji",
+   "term": "<<재판필요사실인지>>"
+  },
+  {
+   "ident": "Josa",
+   "term": "<<조사>>"
+  },
+  {
+   "ident": "Josacheonggu",
+   "term": "<<조사청구>>"
+  },
+  {
+   "ident": "Jochi",
+   "term": "<<조치>>"
+  },
+  {
+   "ident": "Jochi1",
+   "term": "<<조치/1>>"
+  },
+  {
+   "ident": "Junsu",
+   "term": "<<준수>>"
+  },
+  {
+   "ident": "Jeunggeo",
+   "term": "<<증거>>"
+  },
+  {
+   "ident": "Jeunggeobojeon",
+   "term": "<<증거보전>>"
+  },
+  {
+   "ident": "Jeunggeobojeonjeolcha",
+   "term": "<<증거보전절차>>"
+  },
+  {
+   "ident": "Jeunggeojosa",
+   "term": "<<증거조사>>"
+  },
+  {
+   "ident": "Jeungin",
+   "term": "<<증인>>"
+  },
+  {
+   "ident": "Jijeong",
+   "term": "<<지정>>"
+  },
+  {
+   "ident": "Jikgwon",
+   "term": "<<직권>>"
+  },
+  {
+   "ident": "Jikjeongongpangiil",
+   "term": "<<직전공판기일>>"
+  },
+  {
+   "ident": "Jipjungsimri",
+   "term": "<<집중심리>>"
+  },
+  {
+   "ident": "Jipjungsimri3",
+   "term": "<<집중심리/3>>"
+  },
+  {
+   "ident": "Jiphaeng",
+   "term": "<<집행>>"
+  },
+  {
+   "ident": "Jiphaengkkeutnam",
+   "term": "<<집행끝남>>"
+  },
+  {
+   "ident": "Jiphaengmyeonje",
+   "term": "<<집행면제>>"
+  },
+  {
+   "ident": "Jiphaengyuye",
+   "term": "<<집행유예>>"
+  },
+  {
+   "ident": "Jiphaengjongryo",
+   "term": "<<집행종료>>"
+  },
+  {
+   "ident": "Jingyeok",
+   "term": "<<징역>>"
+  },
+  {
+   "ident": "Cheonggu",
+   "term": "<<청구>>"
+  },
+  {
+   "ident": "Cheongguin",
+   "term": "<<청구인>>"
+  },
+  {
+   "ident": "Cheongguhada",
+   "term": "<<청구하다>>"
+  },
+  {
+   "ident": "Cheongguhada4",
+   "term": "<<청구하다/4>>"
+  },
+  {
+   "ident": "Chulseok",
+   "term": "<<출석>>"
+  },
+  {
+   "ident": "Chwiso",
+   "term": "<<취소>>"
+  },
+  {
+   "ident": "Chinjok",
+   "term": "<<친족>>"
+  },
+  {
+   "ident": "Chinjokgwangye",
+   "term": "<<친족관계>>"
+  },
+  {
+   "ident": "Tongbohada",
+   "term": "<<통보하다>>"
+  },
+  {
+   "ident": "Tongbohada4",
+   "term": "<<통보하다/4>>"
+  },
+  {
+   "ident": "Teukjeonggangryeokbeomjoe",
+   "term": "<<특정강력범죄>>"
+  },
+  {
+   "ident": "Teukjeonggangryeokbeomjoemokrok",
+   "term": "<<특정강력범죄목록>>"
+  },
+  {
+   "ident": "Teukjeonggangryeokbeomjoesageon",
+   "term": "<<특정강력범죄사건>>"
+  },
+  {
+   "ident": "Teukjeonggangryeokbeomjoepigoin",
+   "term": "<<특정강력범죄피고인>>"
+  },
+  {
+   "ident": "Teukjeonggangryeokbeomjoehyeopui",
+   "term": "<<특정강력범죄협의>>"
+  },
+  {
+   "ident": "Pangyeol",
+   "term": "<<판결>>"
+  },
+  {
+   "ident": "Pangyeolseongo",
+   "term": "<<판결선고>>"
+  },
+  {
+   "ident": "Pangyeolyeonghyang",
+   "term": "<<판결영향>>"
+  },
+  {
+   "ident": "Pogwaldaerigwon",
+   "term": "<<포괄대리권>>"
+  },
+  {
+   "ident": "Pigo",
+   "term": "<<피고>>"
+  },
+  {
+   "ident": "Pigoin",
+   "term": "<<피고인>>"
+  },
+  {
+   "ident": "Piuija",
+   "term": "<<피의자>>"
+  },
+  {
+   "ident": "Pihaegwonikboho",
+   "term": "<<피해권익보호>>"
+  },
+  {
+   "ident": "Pihaeja",
+   "term": "<<피해자>>"
+  },
+  {
+   "ident": "Haengwi",
+   "term": "<<행위>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Hyeopui",
+   "term": "<<협의>>"
+  },
+  {
+   "ident": "Hyeopuiganeung",
+   "term": "<<협의가능>>"
+  },
+  {
+   "ident": "Hyeopuichoesobeomwi",
+   "term": "<<협의최소범위>>"
+  },
+  {
+   "ident": "Hyeong",
+   "term": "<<형>>"
+  },
+  {
+   "ident": "Hyeongmyeonje",
+   "term": "<<형면제>>"
+  },
+  {
+   "ident": "Hyeongbeop337jojoe",
+   "term": "<<형법337조죄>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

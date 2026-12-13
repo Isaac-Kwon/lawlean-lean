@@ -1,0 +1,4681 @@
+{
+ "entries": [
+  {
+   "ident": "T1geupeungsijagyeok",
+   "term": "<<1급응시자격>>"
+  },
+  {
+   "ident": "T2geupeungsijagyeok",
+   "term": "<<2급응시자격>>"
+  },
+  {
+   "ident": "T6gaewol",
+   "term": "<<6개월>>"
+  },
+  {
+   "ident": "T6gaewolinae",
+   "term": "<<6개월이내>>"
+  },
+  {
+   "ident": "Gaguwon",
+   "term": "<<가구원>>"
+  },
+  {
+   "ident": "Gajeongbangmun",
+   "term": "<<가정방문>>"
+  },
+  {
+   "ident": "Gajok",
+   "term": "<<가족>>"
+  },
+  {
+   "ident": "Gajokgwangye",
+   "term": "<<가족관계>>"
+  },
+  {
+   "ident": "Gajokgwangye1",
+   "term": "<<가족관계/1>>"
+  },
+  {
+   "ident": "Gajungcheobeol",
+   "term": "<<가중처벌>>"
+  },
+  {
+   "ident": "Gajunghyeong",
+   "term": "<<가중형>>"
+  },
+  {
+   "ident": "Gakgeuphakgyojang",
+   "term": "<<각급학교장>>"
+  },
+  {
+   "ident": "Gammyeondaesang",
+   "term": "<<감면대상>>"
+  },
+  {
+   "ident": "Gammyeondaesanggeumpum",
+   "term": "<<감면대상금품>>"
+  },
+  {
+   "ident": "Gamsa",
+   "term": "<<감사>>"
+  },
+  {
+   "ident": "Ganggu",
+   "term": "<<강구>>"
+  },
+  {
+   "ident": "Ganggu1",
+   "term": "<<강구/1>>"
+  },
+  {
+   "ident": "Ganggu3",
+   "term": "<<강구/3>>"
+  },
+  {
+   "ident": "Ganggujeongchaek",
+   "term": "<<강구정책>>"
+  },
+  {
+   "ident": "Gangjenodonghaengwi",
+   "term": "<<강제노동행위>>"
+  },
+  {
+   "ident": "Gaebalbogeup",
+   "term": "<<개발보급>>"
+  },
+  {
+   "ident": "Gaebalbogeup1",
+   "term": "<<개발보급/1>>"
+  },
+  {
+   "ident": "Gaebalwon",
+   "term": "<<개발원>>"
+  },
+  {
+   "ident": "Gaeseon",
+   "term": "<<개선>>"
+  },
+  {
+   "ident": "Gaeseon1",
+   "term": "<<개선/1>>"
+  },
+  {
+   "ident": "Gaeseolsasil",
+   "term": "<<개설사실>>"
+  },
+  {
+   "ident": "Gaein",
+   "term": "<<개인>>"
+  },
+  {
+   "ident": "Geobu",
+   "term": "<<거부>>"
+  },
+  {
+   "ident": "Geobubanghaegipi",
+   "term": "<<거부방해기피>>"
+  },
+  {
+   "ident": "Geoso",
+   "term": "<<거소>>"
+  },
+  {
+   "ident": "Geojitbujeongjijeong",
+   "term": "<<거짓부정지정>>"
+  },
+  {
+   "ident": "Geonganggwanri",
+   "term": "<<건강관리>>"
+  },
+  {
+   "ident": "Geomsa",
+   "term": "<<검사>>"
+  },
+  {
+   "ident": "Geomjeung",
+   "term": "<<검증>>"
+  },
+  {
+   "ident": "Gyeolgwatongjiganggu",
+   "term": "<<결과통지강구>>"
+  },
+  {
+   "ident": "Gyeolsoncheobun",
+   "term": "<<결손처분>>"
+  },
+  {
+   "ident": "Gyeolsoncheobun1",
+   "term": "<<결손처분/1>>"
+  },
+  {
+   "ident": "Gyeolsoncheobundaesangbangbeop",
+   "term": "<<결손처분대상방법>>"
+  },
+  {
+   "ident": "Gyeolsoncheobunsayu",
+   "term": "<<결손처분사유>>"
+  },
+  {
+   "ident": "Gyeoljeong",
+   "term": "<<결정>>"
+  },
+  {
+   "ident": "Gyeolhoniminja",
+   "term": "<<결혼이민자>>"
+  },
+  {
+   "ident": "Gyeongryeokmihwakin",
+   "term": "<<경력미확인>>"
+  },
+  {
+   "ident": "Gyeongbibojo",
+   "term": "<<경비보조>>"
+  },
+  {
+   "ident": "Gyeongbibojo1",
+   "term": "<<경비보조/1>>"
+  },
+  {
+   "ident": "Gyeongbiilbujiwon",
+   "term": "<<경비일부지원>>"
+  },
+  {
+   "ident": "Gyeongyeong",
+   "term": "<<경영>>"
+  },
+  {
+   "ident": "Gyeongjebudamgyeonggamjeongchaek",
+   "term": "<<경제부담경감정책>>"
+  },
+  {
+   "ident": "Gyeyak",
+   "term": "<<계약>>"
+  },
+  {
+   "ident": "Gyeyakgyeolgwabogo",
+   "term": "<<계약결과보고>>"
+  },
+  {
+   "ident": "Gyeyakgyeolgwabogo1",
+   "term": "<<계약결과보고/1>>"
+  },
+  {
+   "ident": "Gyeyakdaehaengja",
+   "term": "<<계약대행자>>"
+  },
+  {
+   "ident": "Gyeyakboninchegyeolwonchik",
+   "term": "<<계약본인체결원칙>>"
+  },
+  {
+   "ident": "Gyeyaksahang",
+   "term": "<<계약사항>>"
+  },
+  {
+   "ident": "Gyeyakchegyeol",
+   "term": "<<계약체결>>"
+  },
+  {
+   "ident": "Gyeyakchegyeol1",
+   "term": "<<계약체결/1>>"
+  },
+  {
+   "ident": "Gyejwagwanrisahang",
+   "term": "<<계좌관리사항>>"
+  },
+  {
+   "ident": "Godeunggyoyukbeopdaehakwon",
+   "term": "<<고등교육법대학원>>"
+  },
+  {
+   "ident": "Godeunggyoyukbeophakwi",
+   "term": "<<고등교육법학위>>"
+  },
+  {
+   "ident": "Goryeosahang",
+   "term": "<<고려사항>>"
+  },
+  {
+   "ident": "Goyong",
+   "term": "<<고용>>"
+  },
+  {
+   "ident": "Goyongchokjinjeongchaekjojeong",
+   "term": "<<고용촉진정책조정>>"
+  },
+  {
+   "ident": "Goui",
+   "term": "<<고의>>"
+  },
+  {
+   "ident": "Gouijungdaegwasil",
+   "term": "<<고의중대과실>>"
+  },
+  {
+   "ident": "Goji",
+   "term": "<<고지>>"
+  },
+  {
+   "ident": "Goji1",
+   "term": "<<고지/1>>"
+  },
+  {
+   "ident": "Gokyegangyohaengwi",
+   "term": "<<곡예강요행위>>"
+  },
+  {
+   "ident": "Gonggo",
+   "term": "<<공고>>"
+  },
+  {
+   "ident": "Gonggo1",
+   "term": "<<공고/1>>"
+  },
+  {
+   "ident": "Gonggogigan",
+   "term": "<<공고기간>>"
+  },
+  {
+   "ident": "Gonggonggigwan",
+   "term": "<<공공기관>>"
+  },
+  {
+   "ident": "Gonggonggigwanbeopjunyongjeoe",
+   "term": "<<공공기관법준용제외>>"
+  },
+  {
+   "ident": "Gonggongdanche",
+   "term": "<<공공단체>>"
+  },
+  {
+   "ident": "Gonggongsiseol",
+   "term": "<<공공시설>>"
+  },
+  {
+   "ident": "Gonggongsiseolilbu",
+   "term": "<<공공시설일부>>"
+  },
+  {
+   "ident": "Gonggongjutaekdeungjutaekgeonseol",
+   "term": "<<공공주택등주택건설>>"
+  },
+  {
+   "ident": "Gongmuwon",
+   "term": "<<공무원>>"
+  },
+  {
+   "ident": "Gongmuwonjikmu",
+   "term": "<<공무원직무>>"
+  },
+  {
+   "ident": "Gongyu",
+   "term": "<<공유>>"
+  },
+  {
+   "ident": "Gongyujaesan",
+   "term": "<<공유재산>>"
+  },
+  {
+   "ident": "Gongikgwanggo",
+   "term": "<<공익광고>>"
+  },
+  {
+   "ident": "Gwasil",
+   "term": "<<과실>>"
+  },
+  {
+   "ident": "Gwataeryobugwa",
+   "term": "<<과태료부과>>"
+  },
+  {
+   "ident": "Gwataeryobugwajingsugwonhan",
+   "term": "<<과태료부과징수권한>>"
+  },
+  {
+   "ident": "Gwataeryobugwajingsugwonhan1",
+   "term": "<<과태료부과징수권한/1>>"
+  },
+  {
+   "ident": "Gwangye",
+   "term": "<<관계>>"
+  },
+  {
+   "ident": "Gwangyegongmuwon",
+   "term": "<<관계공무원>>"
+  },
+  {
+   "ident": "Gwangyegigwan",
+   "term": "<<관계기관>>"
+  },
+  {
+   "ident": "Gwangyebeopryeongjeongham",
+   "term": "<<관계법령정함>>"
+  },
+  {
+   "ident": "Gwangyebucheohyeopui",
+   "term": "<<관계부처협의>>"
+  },
+  {
+   "ident": "Gwangyebucheohyeopjosahang",
+   "term": "<<관계부처협조사항>>"
+  },
+  {
+   "ident": "Gwangyein",
+   "term": "<<관계인>>"
+  },
+  {
+   "ident": "Gwangyejunganghaengjeonggigwanjang",
+   "term": "<<관계중앙행정기관장>>"
+  },
+  {
+   "ident": "Gwangyehaengjeonggigwan",
+   "term": "<<관계행정기관>>"
+  },
+  {
+   "ident": "Gwanri",
+   "term": "<<관리>>"
+  },
+  {
+   "ident": "Gyobu",
+   "term": "<<교부>>"
+  },
+  {
+   "ident": "Gyobujaegyobujeolchajeongham",
+   "term": "<<교부재교부절차정함>>"
+  },
+  {
+   "ident": "Gyobujeolcha",
+   "term": "<<교부절차>>"
+  },
+  {
+   "ident": "Gyoyukgigwan",
+   "term": "<<교육기관>>"
+  },
+  {
+   "ident": "Gyoyukbi",
+   "term": "<<교육비>>"
+  },
+  {
+   "ident": "Gyoyukbijigeup",
+   "term": "<<교육비지급>>"
+  },
+  {
+   "ident": "Gyoyukbijigeupgijun",
+   "term": "<<교육비지급기준>>"
+  },
+  {
+   "ident": "Gyoyukjosayeonguchokjin",
+   "term": "<<교육조사연구촉진>>"
+  },
+  {
+   "ident": "Gyoyukpilyojangaein",
+   "term": "<<교육필요장애인>>"
+  },
+  {
+   "ident": "Gyoyukpilyojangaeiniphak",
+   "term": "<<교육필요장애인입학>>"
+  },
+  {
+   "ident": "Gyotongsudan",
+   "term": "<<교통수단>>"
+  },
+  {
+   "ident": "Gucheongjang",
+   "term": "<<구청장>>"
+  },
+  {
+   "ident": "Gucheongjangdeung",
+   "term": "<<구청장등>>"
+  },
+  {
+   "ident": "Guchesahangwiim",
+   "term": "<<구체사항위임>>"
+  },
+  {
+   "ident": "Guchuk",
+   "term": "<<구축>>"
+  },
+  {
+   "ident": "Gukga",
+   "term": "<<국가>>"
+  },
+  {
+   "ident": "Gukgamitjibangjachidanche",
+   "term": "<<국가및지방자치단체>>"
+  },
+  {
+   "ident": "Gukgasahoeguseongwon",
+   "term": "<<국가사회구성원>>"
+  },
+  {
+   "ident": "Gukgasiheom",
+   "term": "<<국가시험>>"
+  },
+  {
+   "ident": "Gukgasiheomsilsi",
+   "term": "<<국가시험실시>>"
+  },
+  {
+   "ident": "Gukgasiheomeungsi",
+   "term": "<<국가시험응시>>"
+  },
+  {
+   "ident": "Gukgasiheomeungsibujeokgyeok",
+   "term": "<<국가시험응시부적격>>"
+  },
+  {
+   "ident": "Gukgasiheomhapgyeok",
+   "term": "<<국가시험합격>>"
+  },
+  {
+   "ident": "Gukgajibanggonggonggigwangongsadan",
+   "term": "<<국가지방공공기관공사단>>"
+  },
+  {
+   "ident": "Guknaegeososingo",
+   "term": "<<국내거소신고>>"
+  },
+  {
+   "ident": "Guknaeupyoryupanmaeeopgyeyaksincheong",
+   "term": "<<국내우표류판매업계약신청>>"
+  },
+  {
+   "ident": "Guknaeupyoryupanmaeeopgyeyaksincheong1",
+   "term": "<<국내우표류판매업계약신청/1>>"
+  },
+  {
+   "ident": "Gukmuchongri",
+   "term": "<<국무총리>>"
+  },
+  {
+   "ident": "Gukmin",
+   "term": "<<국민>>"
+  },
+  {
+   "ident": "Gukyujaesan",
+   "term": "<<국유재산>>"
+  },
+  {
+   "ident": "Gukhoe",
+   "term": "<<국회>>"
+  },
+  {
+   "ident": "Gukhoesogwansangimwiwonhoe",
+   "term": "<<국회소관상임위원회>>"
+  },
+  {
+   "ident": "Gunsu",
+   "term": "<<군수>>"
+  },
+  {
+   "ident": "Gwongogijun",
+   "term": "<<권고기준>>"
+  },
+  {
+   "ident": "Gwonri",
+   "term": "<<권리>>"
+  },
+  {
+   "ident": "Gwonrijujang",
+   "term": "<<권리주장>>"
+  },
+  {
+   "ident": "Gwonrijujang1",
+   "term": "<<권리주장/1>>"
+  },
+  {
+   "ident": "Gwonyu",
+   "term": "<<권유>>"
+  },
+  {
+   "ident": "Gwonyu1",
+   "term": "<<권유/1>>"
+  },
+  {
+   "ident": "Gwonik",
+   "term": "<<권익>>"
+  },
+  {
+   "ident": "Gwonikbohopilyojochi",
+   "term": "<<권익보호필요조치>>"
+  },
+  {
+   "ident": "Gwonikonghoeopmubanghae",
+   "term": "<<권익옹호업무방해>>"
+  },
+  {
+   "ident": "Gwonhanilbu",
+   "term": "<<권한일부>>"
+  },
+  {
+   "ident": "Gwisok",
+   "term": "<<귀속>>"
+  },
+  {
+   "ident": "Geubakuijangaeinbokjisahang",
+   "term": "<<그밖의장애인복지사항>>"
+  },
+  {
+   "ident": "Geunmujogeonchabyeol",
+   "term": "<<근무조건차별>>"
+  },
+  {
+   "ident": "Geumgo",
+   "term": "<<금고>>"
+  },
+  {
+   "ident": "Geumgoisangsilhyeong",
+   "term": "<<금고이상실형>>"
+  },
+  {
+   "ident": "Geumyungjeongbo",
+   "term": "<<금융정보>>"
+  },
+  {
+   "ident": "Geumyungjeongbodeung",
+   "term": "<<금융정보등>>"
+  },
+  {
+   "ident": "Geumpum",
+   "term": "<<금품>>"
+  },
+  {
+   "ident": "Geumpummokjeokoesayonghaengwi",
+   "term": "<<금품목적외사용행위>>"
+  },
+  {
+   "ident": "Gigan",
+   "term": "<<기간>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Gigwanjang",
+   "term": "<<기관장>>"
+  },
+  {
+   "ident": "Ginyeomiljijeong",
+   "term": "<<기념일지정>>"
+  },
+  {
+   "ident": "Gibanjoseong",
+   "term": "<<기반조성>>"
+  },
+  {
+   "ident": "Gibanjoseong1",
+   "term": "<<기반조성/1>>"
+  },
+  {
+   "ident": "Giboninyeom",
+   "term": "<<기본이념>>"
+  },
+  {
+   "ident": "Gisabaechi",
+   "term": "<<기사배치>>"
+  },
+  {
+   "ident": "Gisajagyeokjeung",
+   "term": "<<기사자격증>>"
+  },
+  {
+   "ident": "Gisajagyeokjeunggyobu",
+   "term": "<<기사자격증교부>>"
+  },
+  {
+   "ident": "Gisajagyeokjeunggyobu1",
+   "term": "<<기사자격증교부/1>>"
+  },
+  {
+   "ident": "Gijunbujeokhap",
+   "term": "<<기준부적합>>"
+  },
+  {
+   "ident": "Gijunisang",
+   "term": "<<기준이상>>"
+  },
+  {
+   "ident": "Gijunchungjokganeung",
+   "term": "<<기준충족가능>>"
+  },
+  {
+   "ident": "Gichojaryo",
+   "term": "<<기초자료>>"
+  },
+  {
+   "ident": "Gipi",
+   "term": "<<기피>>"
+  },
+  {
+   "ident": "Gingeuptongbochegye",
+   "term": "<<긴급통보체계>>"
+  },
+  {
+   "ident": "Nanmininjeongja",
+   "term": "<<난민인정자>>"
+  },
+  {
+   "ident": "Nal",
+   "term": "<<날>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Noryeok",
+   "term": "<<노력>>"
+  },
+  {
+   "ident": "Noryeok1",
+   "term": "<<노력/1>>"
+  },
+  {
+   "ident": "Nugudeunji",
+   "term": "<<누구든지>>"
+  },
+  {
+   "ident": "Dareunbeopryul",
+   "term": "<<다른법률>>"
+  },
+  {
+   "ident": "Dareunbeopryuljeokyongjangaein",
+   "term": "<<다른법률적용장애인>>"
+  },
+  {
+   "ident": "Dareunbeopryuljeongham",
+   "term": "<<다른법률정함>>"
+  },
+  {
+   "ident": "Dambaesomaein",
+   "term": "<<담배소매인>>"
+  },
+  {
+   "ident": "Daeri",
+   "term": "<<대리>>"
+  },
+  {
+   "ident": "Daeriin",
+   "term": "<<대리인>>"
+  },
+  {
+   "ident": "Daebuganeung",
+   "term": "<<대부가능>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daeyeo",
+   "term": "<<대여>>"
+  },
+  {
+   "ident": "Daeyeo2",
+   "term": "<<대여/2>>"
+  },
+  {
+   "ident": "Daeyeoalseon",
+   "term": "<<대여알선>>"
+  },
+  {
+   "ident": "Daeubatda",
+   "term": "<<대우받다>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Daetongryeongryeonggijun",
+   "term": "<<대통령령기준>>"
+  },
+  {
+   "ident": "Daetongryeongryeongyebangsahang",
+   "term": "<<대통령령예방사항>>"
+  },
+  {
+   "ident": "Daetongryeongryeongwiim",
+   "term": "<<대통령령위임>>"
+  },
+  {
+   "ident": "Daetongryeongryeongwiimsahang",
+   "term": "<<대통령령위임사항>>"
+  },
+  {
+   "ident": "Daetongryeongryeongijeongba",
+   "term": "<<대통령령이정바>>"
+  },
+  {
+   "ident": "Daetongryeongryeongjeongba",
+   "term": "<<대통령령정바>>"
+  },
+  {
+   "ident": "Daetongryeongryeongjeongham",
+   "term": "<<대통령령정함>>"
+  },
+  {
+   "ident": "Daetongryeongryeongjijeonggigwandanche",
+   "term": "<<대통령령지정기관단체>>"
+  },
+  {
+   "ident": "Daehaeng",
+   "term": "<<대행>>"
+  },
+  {
+   "ident": "Daehaeng1",
+   "term": "<<대행/1>>"
+  },
+  {
+   "ident": "Dokjahongboyeongsang",
+   "term": "<<독자홍보영상>>"
+  },
+  {
+   "ident": "Dongdeunghakryeokinjeong",
+   "term": "<<동등학력인정>>"
+  },
+  {
+   "ident": "Dongban",
+   "term": "<<동반>>"
+  },
+  {
+   "ident": "Donguibateum",
+   "term": "<<동의받음>>"
+  },
+  {
+   "ident": "Donguiseomyeon",
+   "term": "<<동의서면>>"
+  },
+  {
+   "ident": "Deunggeupeungsijagyeok",
+   "term": "<<등급응시자격>>"
+  },
+  {
+   "ident": "Deungrok",
+   "term": "<<등록>>"
+  },
+  {
+   "ident": "Deungrok1",
+   "term": "<<등록/1>>"
+  },
+  {
+   "ident": "Deungroksincheong",
+   "term": "<<등록신청>>"
+  },
+  {
+   "ident": "Deungroksincheongin",
+   "term": "<<등록신청인>>"
+  },
+  {
+   "ident": "Deungrokjangaein",
+   "term": "<<등록장애인>>"
+  },
+  {
+   "ident": "Deungrokjeung",
+   "term": "<<등록증>>"
+  },
+  {
+   "ident": "Deungrokjeungbanhwanmyeongryeong",
+   "term": "<<등록증반환명령>>"
+  },
+  {
+   "ident": "Deungrokjeungbanhwanmyeongryeongbateum",
+   "term": "<<등록증반환명령받음>>"
+  },
+  {
+   "ident": "Deungrokjeungbateum",
+   "term": "<<등록증받음>>"
+  },
+  {
+   "ident": "Deungrokjeunghoesu",
+   "term": "<<등록증회수>>"
+  },
+  {
+   "ident": "Deungrokjiwonjehan",
+   "term": "<<등록지원제한>>"
+  },
+  {
+   "ident": "Deungrokjiwonjehan1",
+   "term": "<<등록지원제한/1>>"
+  },
+  {
+   "ident": "Deungrokchwiso",
+   "term": "<<등록취소>>"
+  },
+  {
+   "ident": "Deungrokchwisosincheong",
+   "term": "<<등록취소신청>>"
+  },
+  {
+   "ident": "Ttareuda",
+   "term": "<<따르다>>"
+  },
+  {
+   "ident": "Maryeon",
+   "term": "<<마련>>"
+  },
+  {
+   "ident": "Maryeon1",
+   "term": "<<마련/1>>"
+  },
+  {
+   "ident": "Mayakjungdokja",
+   "term": "<<마약중독자>>"
+  },
+  {
+   "ident": "Maesuimchadaebu",
+   "term": "<<매수임차대부>>"
+  },
+  {
+   "ident": "Maejeomjadongpanmaegiseolchiheoga",
+   "term": "<<매점자동판매기설치허가>>"
+  },
+  {
+   "ident": "Myeonje",
+   "term": "<<면제>>"
+  },
+  {
+   "ident": "Myeongryeong",
+   "term": "<<명령>>"
+  },
+  {
+   "ident": "Moniteoringsilsi",
+   "term": "<<모니터링실시>>"
+  },
+  {
+   "ident": "Moniteoringsilsi1",
+   "term": "<<모니터링실시/1>>"
+  },
+  {
+   "ident": "Mobaildeungrokjeung",
+   "term": "<<모바일등록증>>"
+  },
+  {
+   "ident": "Mobaildeungrokjeungbalgeup",
+   "term": "<<모바일등록증발급>>"
+  },
+  {
+   "ident": "Mobaildeungrokjeungsincheong",
+   "term": "<<모바일등록증신청>>"
+  },
+  {
+   "ident": "Mokjeokdalseong",
+   "term": "<<목적달성>>"
+  },
+  {
+   "ident": "Mokjeokoesayong",
+   "term": "<<목적외사용>>"
+  },
+  {
+   "ident": "Mokjeokoesayong3",
+   "term": "<<목적외사용/3>>"
+  },
+  {
+   "ident": "Mokjeokoeyongdosayong",
+   "term": "<<목적외용도사용>>"
+  },
+  {
+   "ident": "Musang",
+   "term": "<<무상>>"
+  },
+  {
+   "ident": "Muhyo",
+   "term": "<<무효>>"
+  },
+  {
+   "ident": "Munhwacheyukgwangwangbujanggwan",
+   "term": "<<문화체육관광부장관>>"
+  },
+  {
+   "ident": "Mulgeon",
+   "term": "<<물건>>"
+  },
+  {
+   "ident": "Mingansaeopja",
+   "term": "<<민간사업자>>"
+  },
+  {
+   "ident": "Mingwanhyeopryeoksaryegwanri",
+   "term": "<<민관협력사례관리>>"
+  },
+  {
+   "ident": "Mingwanhyeopuiche",
+   "term": "<<민관협의체>>"
+  },
+  {
+   "ident": "Minbeopcheorigyujeong",
+   "term": "<<민법처리규정>>"
+  },
+  {
+   "ident": "Banhwan",
+   "term": "<<반환>>"
+  },
+  {
+   "ident": "Banhwanmyeongryeongbuleung",
+   "term": "<<반환명령불응>>"
+  },
+  {
+   "ident": "Banhwanbulihaeng",
+   "term": "<<반환불이행>>"
+  },
+  {
+   "ident": "Banhwanyocheong",
+   "term": "<<반환요청>>"
+  },
+  {
+   "ident": "Banhwanuimuja",
+   "term": "<<반환의무자>>"
+  },
+  {
+   "ident": "Balgul",
+   "term": "<<발굴>>"
+  },
+  {
+   "ident": "Balgeup",
+   "term": "<<발급>>"
+  },
+  {
+   "ident": "Baldaljangae",
+   "term": "<<발달장애>>"
+  },
+  {
+   "ident": "Baldaljangaeinjiwonsenteo",
+   "term": "<<발달장애인지원센터>>"
+  },
+  {
+   "ident": "Bangsonggukjangdeung",
+   "term": "<<방송국장등>>"
+  },
+  {
+   "ident": "Bangsongsaeopja",
+   "term": "<<방송사업자>>"
+  },
+  {
+   "ident": "Bangsongpyeonseongchaekimja",
+   "term": "<<방송편성책임자>>"
+  },
+  {
+   "ident": "Bangsongpeurogeuraem",
+   "term": "<<방송프로그램>>"
+  },
+  {
+   "ident": "Bangeo",
+   "term": "<<방어>>"
+  },
+  {
+   "ident": "Baedangbyeonje",
+   "term": "<<배당변제>>"
+  },
+  {
+   "ident": "Baedangbyeonje1",
+   "term": "<<배당변제/1>>"
+  },
+  {
+   "ident": "Baepo",
+   "term": "<<배포>>"
+  },
+  {
+   "ident": "Baepo1",
+   "term": "<<배포/1>>"
+  },
+  {
+   "ident": "Beolgeum",
+   "term": "<<벌금>>"
+  },
+  {
+   "ident": "Beolgeumhyeonggwaham",
+   "term": "<<벌금형과함>>"
+  },
+  {
+   "ident": "Beomjoe",
+   "term": "<<범죄>>"
+  },
+  {
+   "ident": "Beomjoesageonpihaejajangaein",
+   "term": "<<범죄사건피해자장애인>>"
+  },
+  {
+   "ident": "Beomjoeyujoe",
+   "term": "<<범죄유죄>>"
+  },
+  {
+   "ident": "Beopryeong",
+   "term": "<<법령>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Beopryuljeokjoryeok",
+   "term": "<<법률적조력>>"
+  },
+  {
+   "ident": "Beopwon",
+   "term": "<<법원>>"
+  },
+  {
+   "ident": "Beopwonheoga",
+   "term": "<<법원허가>>"
+  },
+  {
+   "ident": "Beopin",
+   "term": "<<법인>>"
+  },
+  {
+   "ident": "Beopindanche",
+   "term": "<<법인단체>>"
+  },
+  {
+   "ident": "Beopinida",
+   "term": "<<법인이다>>"
+  },
+  {
+   "ident": "Beopjeongdaeriin",
+   "term": "<<법정대리인>>"
+  },
+  {
+   "ident": "Beopjeongdaeriingwangye",
+   "term": "<<법정대리인관계>>"
+  },
+  {
+   "ident": "Beopjeongdaeriindeung",
+   "term": "<<법정대리인등>>"
+  },
+  {
+   "ident": "Beopjejaejeongjochi",
+   "term": "<<법제재정조치>>"
+  },
+  {
+   "ident": "Beopjejaejeongjochi1",
+   "term": "<<법제재정조치/1>>"
+  },
+  {
+   "ident": "Byeonje",
+   "term": "<<변제>>"
+  },
+  {
+   "ident": "Byeonhosa",
+   "term": "<<변호사>>"
+  },
+  {
+   "ident": "Byeonhosaseonim",
+   "term": "<<변호사선임>>"
+  },
+  {
+   "ident": "Bogeonbokjiburyeong",
+   "term": "<<보건복지부령>>"
+  },
+  {
+   "ident": "Bogeonbokjiburyeonggijun",
+   "term": "<<보건복지부령기준>>"
+  },
+  {
+   "ident": "Bogeonbokjiburyeongwiimsahang",
+   "term": "<<보건복지부령위임사항>>"
+  },
+  {
+   "ident": "Bogeonbokjiburyeongjeongsahang",
+   "term": "<<보건복지부령정사항>>"
+  },
+  {
+   "ident": "Bogeonbokjiburyeongjeongham",
+   "term": "<<보건복지부령정함>>"
+  },
+  {
+   "ident": "Bogeonbokjiburyeongjeonghamsahang",
+   "term": "<<보건복지부령정함사항>>"
+  },
+  {
+   "ident": "Bogeonbokjiburyeongchwisosayu",
+   "term": "<<보건복지부령취소사유>>"
+  },
+  {
+   "ident": "Bogeonbokjibujanggwan",
+   "term": "<<보건복지부장관>>"
+  },
+  {
+   "ident": "Bogeonbokjibujanggwaninjeong",
+   "term": "<<보건복지부장관인정>>"
+  },
+  {
+   "ident": "Bogo",
+   "term": "<<보고>>"
+  },
+  {
+   "ident": "Bogo1",
+   "term": "<<보고/1>>"
+  },
+  {
+   "ident": "Bogoyogu",
+   "term": "<<보고요구>>"
+  },
+  {
+   "ident": "Bosugyoyuk",
+   "term": "<<보수교육>>"
+  },
+  {
+   "ident": "Bosugyoyukmiisu",
+   "term": "<<보수교육미이수>>"
+  },
+  {
+   "ident": "Bojo",
+   "term": "<<보조>>"
+  },
+  {
+   "ident": "Bojo1",
+   "term": "<<보조/1>>"
+  },
+  {
+   "ident": "Bojoganeung",
+   "term": "<<보조가능>>"
+  },
+  {
+   "ident": "Bojogyeon",
+   "term": "<<보조견>>"
+  },
+  {
+   "ident": "Bojogyeonpyojibalgeup",
+   "term": "<<보조견표지발급>>"
+  },
+  {
+   "ident": "Bojogyeonpyojibuchak",
+   "term": "<<보조견표지부착>>"
+  },
+  {
+   "ident": "Bojogyeonpyojibuchak1",
+   "term": "<<보조견표지부착/1>>"
+  },
+  {
+   "ident": "Bojogigu",
+   "term": "<<보조기구>>"
+  },
+  {
+   "ident": "Bojodaesang",
+   "term": "<<보조대상>>"
+  },
+  {
+   "ident": "Bojoin",
+   "term": "<<보조인>>"
+  },
+  {
+   "ident": "Bojoinseonim",
+   "term": "<<보조인선임>>"
+  },
+  {
+   "ident": "Boheomryo",
+   "term": "<<보험료>>"
+  },
+  {
+   "ident": "Boheomjeongbo",
+   "term": "<<보험정보>>"
+  },
+  {
+   "ident": "Boho",
+   "term": "<<보호>>"
+  },
+  {
+   "ident": "Boho1",
+   "term": "<<보호/1>>"
+  },
+  {
+   "ident": "Bohogamdokjinryodaesangjangaein",
+   "term": "<<보호감독진료대상장애인>>"
+  },
+  {
+   "ident": "Bohosudangjigeup",
+   "term": "<<보호수당지급>>"
+  },
+  {
+   "ident": "Bohoja",
+   "term": "<<보호자>>"
+  },
+  {
+   "ident": "Bohoja2",
+   "term": "<<보호자/2>>"
+  },
+  {
+   "ident": "Bohopilyojangaeinboho",
+   "term": "<<보호필요장애인보호>>"
+  },
+  {
+   "ident": "Boksabondeung",
+   "term": "<<복사본등>>"
+  },
+  {
+   "ident": "Boksabonsayong",
+   "term": "<<복사본사용>>"
+  },
+  {
+   "ident": "Bokjiseobiseu",
+   "term": "<<복지서비스>>"
+  },
+  {
+   "ident": "Bokjiseobiseujegonggigwan",
+   "term": "<<복지서비스제공기관>>"
+  },
+  {
+   "ident": "Bokjiseobiseupilyo",
+   "term": "<<복지서비스필요>>"
+  },
+  {
+   "ident": "Bokjiseobiseupilyo1",
+   "term": "<<복지서비스필요/1>>"
+  },
+  {
+   "ident": "Bonin",
+   "term": "<<본인>>"
+  },
+  {
+   "ident": "Boningyeyakgonran",
+   "term": "<<본인계약곤란>>"
+  },
+  {
+   "ident": "Boninbeopjeongdaeriindeung",
+   "term": "<<본인법정대리인등>>"
+  },
+  {
+   "ident": "Boninbudamgeum",
+   "term": "<<본인부담금>>"
+  },
+  {
+   "ident": "Boninbudamgeumgyeoljeong",
+   "term": "<<본인부담금결정>>"
+  },
+  {
+   "ident": "Boninbudamgeumgyeoljeong1",
+   "term": "<<본인부담금결정/1>>"
+  },
+  {
+   "ident": "Boninbudamgeumsahang",
+   "term": "<<본인부담금사항>>"
+  },
+  {
+   "ident": "Bugwa",
+   "term": "<<부과>>"
+  },
+  {
+   "ident": "Budam",
+   "term": "<<부담>>"
+  },
+  {
+   "ident": "Budamgyeonggam",
+   "term": "<<부담경감>>"
+  },
+  {
+   "ident": "Budanggamsajosa",
+   "term": "<<부당감사조사>>"
+  },
+  {
+   "ident": "Budanginsajochi",
+   "term": "<<부당인사조치>>"
+  },
+  {
+   "ident": "Buryeong",
+   "term": "<<부령>>"
+  },
+  {
+   "ident": "Buyang",
+   "term": "<<부양>>"
+  },
+  {
+   "ident": "Buyangjanyeo",
+   "term": "<<부양자녀>>"
+  },
+  {
+   "ident": "Buyangjanyeo1",
+   "term": "<<부양자녀/1>>"
+  },
+  {
+   "ident": "Bujeokbeopiyong",
+   "term": "<<부적법이용>>"
+  },
+  {
+   "ident": "Bujeongsayong",
+   "term": "<<부정사용>>"
+  },
+  {
+   "ident": "Bujeongsuryeong",
+   "term": "<<부정수령>>"
+  },
+  {
+   "ident": "Bujeongeungsi",
+   "term": "<<부정응시>>"
+  },
+  {
+   "ident": "Bunsiljaegyobusincheong",
+   "term": "<<분실재교부신청>>"
+  },
+  {
+   "ident": "Bunsilhweson",
+   "term": "<<분실훼손>>"
+  },
+  {
+   "ident": "Bunyahwaldong",
+   "term": "<<분야활동>>"
+  },
+  {
+   "ident": "Bunyahwaldong1",
+   "term": "<<분야활동/1>>"
+  },
+  {
+   "ident": "Bulrihanjochi",
+   "term": "<<불리한조치>>"
+  },
+  {
+   "ident": "Bulbeophaengwi",
+   "term": "<<불법행위>>"
+  },
+  {
+   "ident": "Bulbeophaengwibalgyeon",
+   "term": "<<불법행위발견>>"
+  },
+  {
+   "ident": "Buliikjochi",
+   "term": "<<불이익조치>>"
+  },
+  {
+   "ident": "Buliikjochi2hoisang7hoiha",
+   "term": "<<불이익조치2호이상7호이하>>"
+  },
+  {
+   "ident": "Buliikcheobun",
+   "term": "<<불이익처분>>"
+  },
+  {
+   "ident": "Buliikcheobun1",
+   "term": "<<불이익처분/1>>"
+  },
+  {
+   "ident": "Bisangeopjeokgongikgwanggopyeonseongbiyul",
+   "term": "<<비상업적공익광고편성비율>>"
+  },
+  {
+   "ident": "Bisangjaehae",
+   "term": "<<비상재해>>"
+  },
+  {
+   "ident": "Biyong",
+   "term": "<<비용>>"
+  },
+  {
+   "ident": "Biyongbanhwanjochi",
+   "term": "<<비용반환조치>>"
+  },
+  {
+   "ident": "Biyongbudam",
+   "term": "<<비용부담>>"
+  },
+  {
+   "ident": "Biyongsunapganeung",
+   "term": "<<비용수납가능>>"
+  },
+  {
+   "ident": "Biyongsunapganeung1",
+   "term": "<<비용수납가능/1>>"
+  },
+  {
+   "ident": "Bihamoyok",
+   "term": "<<비하모욕>>"
+  },
+  {
+   "ident": "Bihamoyok1",
+   "term": "<<비하모욕/1>>"
+  },
+  {
+   "ident": "Bilryeojum",
+   "term": "<<빌려줌>>"
+  },
+  {
+   "ident": "Bilryeojum1",
+   "term": "<<빌려줌/1>>"
+  },
+  {
+   "ident": "Bilrimalseon",
+   "term": "<<빌림알선>>"
+  },
+  {
+   "ident": "Bilrimalseon1",
+   "term": "<<빌림알선/1>>"
+  },
+  {
+   "ident": "Sageon",
+   "term": "<<사건>>"
+  },
+  {
+   "ident": "Sagi",
+   "term": "<<사기>>"
+  },
+  {
+   "ident": "Sadanbeopin",
+   "term": "<<사단법인>>"
+  },
+  {
+   "ident": "Sadanbeopingyujeongjunyong",
+   "term": "<<사단법인규정준용>>"
+  },
+  {
+   "ident": "Saram",
+   "term": "<<사람>>"
+  },
+  {
+   "ident": "Saryebogo",
+   "term": "<<사례보고>>"
+  },
+  {
+   "ident": "Saryebogo1",
+   "term": "<<사례보고/1>>"
+  },
+  {
+   "ident": "Samang",
+   "term": "<<사망>>"
+  },
+  {
+   "ident": "Samangsaramjaesan",
+   "term": "<<사망사람재산>>"
+  },
+  {
+   "ident": "Sabeopgyeongchalgwan",
+   "term": "<<사법경찰관>>"
+  },
+  {
+   "ident": "Sasilgwangyehwakin",
+   "term": "<<사실관계확인>>"
+  },
+  {
+   "ident": "Sasilgwangyehwakinmyeondam",
+   "term": "<<사실관계확인면담>>"
+  },
+  {
+   "ident": "Sasilhwakinjaryojegong",
+   "term": "<<사실확인자료제공>>"
+  },
+  {
+   "ident": "Saeop",
+   "term": "<<사업>>"
+  },
+  {
+   "ident": "Saeopgyehoek",
+   "term": "<<사업계획>>"
+  },
+  {
+   "ident": "Saeopgyehoeksurip",
+   "term": "<<사업계획수립>>"
+  },
+  {
+   "ident": "Saeopgyehoekjechul",
+   "term": "<<사업계획제출>>"
+  },
+  {
+   "ident": "Saeopmisuhaeng",
+   "term": "<<사업미수행>>"
+  },
+  {
+   "ident": "Saeopsuhaengbiyong",
+   "term": "<<사업수행비용>>"
+  },
+  {
+   "ident": "Saeopsuhaenghyeopryeok",
+   "term": "<<사업수행협력>>"
+  },
+  {
+   "ident": "Saeopsijak",
+   "term": "<<사업시작>>"
+  },
+  {
+   "ident": "Saeopsijak1",
+   "term": "<<사업시작/1>>"
+  },
+  {
+   "ident": "Saeopjeongjimyeongryeong",
+   "term": "<<사업정지명령>>"
+  },
+  {
+   "ident": "Sayong",
+   "term": "<<사용>>"
+  },
+  {
+   "ident": "Sayongryosusuryomyeonje",
+   "term": "<<사용료수수료면제>>"
+  },
+  {
+   "ident": "Sayongsuikheoyong",
+   "term": "<<사용수익허용>>"
+  },
+  {
+   "ident": "Sayongja",
+   "term": "<<사용자>>"
+  },
+  {
+   "ident": "Sahoebojanggeupyeotonghapsaryegwanri",
+   "term": "<<사회보장급여통합사례관리>>"
+  },
+  {
+   "ident": "Sahoebojangjeongbosiseutem",
+   "term": "<<사회보장정보시스템>>"
+  },
+  {
+   "ident": "Sahoebokmuyowon",
+   "term": "<<사회복무요원>>"
+  },
+  {
+   "ident": "Sahoebokjibeopin",
+   "term": "<<사회복지법인>>"
+  },
+  {
+   "ident": "Sahoebokjisaeopbeopje23jo1hang",
+   "term": "<<사회복지사업법제23조1항>>"
+  },
+  {
+   "ident": "Sahoejeokeung",
+   "term": "<<사회적응>>"
+  },
+  {
+   "ident": "Sahoejeokeung1",
+   "term": "<<사회적응/1>>"
+  },
+  {
+   "ident": "Sahoejeokeunghunryeon",
+   "term": "<<사회적응훈련>>"
+  },
+  {
+   "ident": "Sahoejeokhwangyeongjosa",
+   "term": "<<사회적환경조사>>"
+  },
+  {
+   "ident": "Sahoechamyeo",
+   "term": "<<사회참여>>"
+  },
+  {
+   "ident": "Sahoetonghap",
+   "term": "<<사회통합>>"
+  },
+  {
+   "ident": "Sahoetonghapibaji",
+   "term": "<<사회통합이바지>>"
+  },
+  {
+   "ident": "Sanjeonsanhujoridoumi",
+   "term": "<<산전산후조리도우미>>"
+  },
+  {
+   "ident": "Sanjeonsanhujoridopneunja",
+   "term": "<<산전산후조리돕는자>>"
+  },
+  {
+   "ident": "Sanhujoridoumijiwon",
+   "term": "<<산후조리도우미지원>>"
+  },
+  {
+   "ident": "Sanhujoridoumijiwon1",
+   "term": "<<산후조리도우미지원/1>>"
+  },
+  {
+   "ident": "Sanhujoridoumijiwongijunbangbeop",
+   "term": "<<산후조리도우미지원기준방법>>"
+  },
+  {
+   "ident": "Sanhujoridoumijiwonsaeop",
+   "term": "<<산후조리도우미지원사업>>"
+  },
+  {
+   "ident": "Sangdamjiwoneopmu",
+   "term": "<<상담지원업무>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Sangsok",
+   "term": "<<상속>>"
+  },
+  {
+   "ident": "Sangsokin",
+   "term": "<<상속인>>"
+  },
+  {
+   "ident": "Sangsokjaesan",
+   "term": "<<상속재산>>"
+  },
+  {
+   "ident": "Sangsokjaesan1",
+   "term": "<<상속재산/1>>"
+  },
+  {
+   "ident": "Sangsokjaesangwonrija",
+   "term": "<<상속재산권리자>>"
+  },
+  {
+   "ident": "Sangseupbeom",
+   "term": "<<상습범>>"
+  },
+  {
+   "ident": "Sangin",
+   "term": "<<상인>>"
+  },
+  {
+   "ident": "Sangho",
+   "term": "<<상호>>"
+  },
+  {
+   "ident": "Saenggyegeupyeosugeup",
+   "term": "<<생계급여수급>>"
+  },
+  {
+   "ident": "Saenggyegeupyeosugeupja",
+   "term": "<<생계급여수급자>>"
+  },
+  {
+   "ident": "Saengsanpum",
+   "term": "<<생산품>>"
+  },
+  {
+   "ident": "Saenghwalgineungseupdeuk",
+   "term": "<<생활기능습득>>"
+  },
+  {
+   "ident": "Saenghwalsujunjosa",
+   "term": "<<생활수준조사>>"
+  },
+  {
+   "ident": "Seobiseusujunyuji",
+   "term": "<<서비스수준유지>>"
+  },
+  {
+   "ident": "Seobiseusincheong",
+   "term": "<<서비스신청>>"
+  },
+  {
+   "ident": "Seobiseujegong",
+   "term": "<<서비스제공>>"
+  },
+  {
+   "ident": "Seobiseujiwonjonghapjosa",
+   "term": "<<서비스지원종합조사>>"
+  },
+  {
+   "ident": "Seobiseujiwonjonghapjosagyeolgwa",
+   "term": "<<서비스지원종합조사결과>>"
+  },
+  {
+   "ident": "Seobiseujiwonjonghapjosaeopmu",
+   "term": "<<서비스지원종합조사업무>>"
+  },
+  {
+   "ident": "Seongeogwon",
+   "term": "<<선거권>>"
+  },
+  {
+   "ident": "Seonjeong",
+   "term": "<<선정>>"
+  },
+  {
+   "ident": "Seontaekgwonbojang",
+   "term": "<<선택권보장>>"
+  },
+  {
+   "ident": "Seontaekgwonbojang1",
+   "term": "<<선택권보장/1>>"
+  },
+  {
+   "ident": "Seolrip",
+   "term": "<<설립>>"
+  },
+  {
+   "ident": "Seolrip1",
+   "term": "<<설립/1>>"
+  },
+  {
+   "ident": "Seolripganeung",
+   "term": "<<설립가능>>"
+  },
+  {
+   "ident": "Seolripdoem",
+   "term": "<<설립됨>>"
+  },
+  {
+   "ident": "Seolripheogachwiso",
+   "term": "<<설립허가취소>>"
+  },
+  {
+   "ident": "Seolchi",
+   "term": "<<설치>>"
+  },
+  {
+   "ident": "Seolchi1",
+   "term": "<<설치/1>>"
+  },
+  {
+   "ident": "Seolchigihannaemiihaeng",
+   "term": "<<설치기한내미이행>>"
+  },
+  {
+   "ident": "Seolchiunyeong",
+   "term": "<<설치운영>>"
+  },
+  {
+   "ident": "Seolchiunyeongbiyong",
+   "term": "<<설치운영비용>>"
+  },
+  {
+   "ident": "Seolchijangsopanmaemulgeonjosa",
+   "term": "<<설치장소판매물건조사>>"
+  },
+  {
+   "ident": "Seolchiheogagwonja",
+   "term": "<<설치허가권자>>"
+  },
+  {
+   "ident": "Seonggwapyeongga",
+   "term": "<<성과평가>>"
+  },
+  {
+   "ident": "Seonggwapyeonggasahang",
+   "term": "<<성과평가사항>>"
+  },
+  {
+   "ident": "Seonggwanryeonsangdamsahangbogeonbokjiburyeongwiim",
+   "term": "<<성관련상담사항보건복지부령위임>>"
+  },
+  {
+   "ident": "Seonggwanryeonsangdamseobiseu",
+   "term": "<<성관련상담서비스>>"
+  },
+  {
+   "ident": "Seonggyoyuknaeyongpoham",
+   "term": "<<성교육내용포함>>"
+  },
+  {
+   "ident": "Seonggyoyuksahangbogeonbokjiburyeongwiim",
+   "term": "<<성교육사항보건복지부령위임>>"
+  },
+  {
+   "ident": "Seonggyoyuksilsi",
+   "term": "<<성교육실시>>"
+  },
+  {
+   "ident": "Seonggyoyukpeurogeuraem",
+   "term": "<<성교육프로그램>>"
+  },
+  {
+   "ident": "Seonggyoyukpeurogeuraemgaebalbogeup",
+   "term": "<<성교육프로그램개발보급>>"
+  },
+  {
+   "ident": "Seongnyeon",
+   "term": "<<성년>>"
+  },
+  {
+   "ident": "Seongnyeonhugyeonin",
+   "term": "<<성년후견인>>"
+  },
+  {
+   "ident": "Seongpokryeokteukrye27jo2hang6hangjunyong",
+   "term": "<<성폭력특례27조2항6항준용>>"
+  },
+  {
+   "ident": "Seongpokryeokhakdaebeomjoebalsaeng",
+   "term": "<<성폭력학대범죄발생>>"
+  },
+  {
+   "ident": "Seonghuirongseongpokryeokhaengwi",
+   "term": "<<성희롱성폭력행위>>"
+  },
+  {
+   "ident": "Sebusaeopjeongham",
+   "term": "<<세부사업정함>>"
+  },
+  {
+   "ident": "Sebusahang",
+   "term": "<<세부사항>>"
+  },
+  {
+   "ident": "Sebujeolchajeongham",
+   "term": "<<세부절차정함>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Sogwangonggongsiseol",
+   "term": "<<소관공공시설>>"
+  },
+  {
+   "ident": "Sosokgongmuwon",
+   "term": "<<소속공무원>>"
+  },
+  {
+   "ident": "Soyu",
+   "term": "<<소유>>"
+  },
+  {
+   "ident": "Sonsangsasil",
+   "term": "<<손상사실>>"
+  },
+  {
+   "ident": "Sonhae",
+   "term": "<<손해>>"
+  },
+  {
+   "ident": "Songchul",
+   "term": "<<송출>>"
+  },
+  {
+   "ident": "Songchi",
+   "term": "<<송치>>"
+  },
+  {
+   "ident": "Sugeupsayusomyeol",
+   "term": "<<수급사유소멸>>"
+  },
+  {
+   "ident": "Sugeupja",
+   "term": "<<수급자>>"
+  },
+  {
+   "ident": "Sugeupjagyeokgyeoljeong",
+   "term": "<<수급자격결정>>"
+  },
+  {
+   "ident": "Sugeupjasincheong",
+   "term": "<<수급자신청>>"
+  },
+  {
+   "ident": "Sugeupjasincheong1",
+   "term": "<<수급자신청/1>>"
+  },
+  {
+   "ident": "Sunapbangbeopwiim",
+   "term": "<<수납방법위임>>"
+  },
+  {
+   "ident": "Suri",
+   "term": "<<수리>>"
+  },
+  {
+   "ident": "Surip",
+   "term": "<<수립>>"
+  },
+  {
+   "ident": "Susa",
+   "term": "<<수사>>"
+  },
+  {
+   "ident": "Susagigwan",
+   "term": "<<수사기관>>"
+  },
+  {
+   "ident": "Susuryo",
+   "term": "<<수수료>>"
+  },
+  {
+   "ident": "Susuryonapbu",
+   "term": "<<수수료납부>>"
+  },
+  {
+   "ident": "Susuryonapbu1",
+   "term": "<<수수료납부/1>>"
+  },
+  {
+   "ident": "Sueotongyeokjeongchaekjosaeopmu",
+   "term": "<<수어통역정책조사업무>>"
+  },
+  {
+   "ident": "Suimgigwan",
+   "term": "<<수임기관>>"
+  },
+  {
+   "ident": "Suhaeng",
+   "term": "<<수행>>"
+  },
+  {
+   "ident": "Suhaenggigwanjijeong",
+   "term": "<<수행기관지정>>"
+  },
+  {
+   "ident": "Suhaenggigwanjijeong3",
+   "term": "<<수행기관지정/3>>"
+  },
+  {
+   "ident": "Suhaenggigwanjijeongchwiso",
+   "term": "<<수행기관지정취소>>"
+  },
+  {
+   "ident": "Suhaenggigwanjijeongchwiso3",
+   "term": "<<수행기관지정취소/3>>"
+  },
+  {
+   "ident": "Suheomjeongji",
+   "term": "<<수험정지>>"
+  },
+  {
+   "ident": "Swimteoseolchiunyeong",
+   "term": "<<쉼터설치운영>>"
+  },
+  {
+   "ident": "Sigakcheonggakjangaein",
+   "term": "<<시각청각장애인>>"
+  },
+  {
+   "ident": "Sigungu",
+   "term": "<<시군구>>"
+  },
+  {
+   "ident": "Siseol",
+   "term": "<<시설>>"
+  },
+  {
+   "ident": "Siseolgaeseonmyeongryeong",
+   "term": "<<시설개선명령>>"
+  },
+  {
+   "ident": "Siseolgwanryeonbogoseo",
+   "term": "<<시설관련보고서>>"
+  },
+  {
+   "ident": "Siseolgijunmidal",
+   "term": "<<시설기준미달>>"
+  },
+  {
+   "ident": "Siseolseontaekjeongbojegong",
+   "term": "<<시설선택정보제공>>"
+  },
+  {
+   "ident": "Siseolsingowiban",
+   "term": "<<시설신고위반>>"
+  },
+  {
+   "ident": "Siseolunyeonggaesiwiban",
+   "term": "<<시설운영개시위반>>"
+  },
+  {
+   "ident": "Siseolunyeongja",
+   "term": "<<시설운영자>>"
+  },
+  {
+   "ident": "Siseoliyong",
+   "term": "<<시설이용>>"
+  },
+  {
+   "ident": "Siseoliyongsincheong",
+   "term": "<<시설이용신청>>"
+  },
+  {
+   "ident": "Siseoliyongsincheong1",
+   "term": "<<시설이용신청/1>>"
+  },
+  {
+   "ident": "Siseoliyongja",
+   "term": "<<시설이용자>>"
+  },
+  {
+   "ident": "Siseoliyongjagwonikbohojochi",
+   "term": "<<시설이용자권익보호조치>>"
+  },
+  {
+   "ident": "Siseoliyonghuimang",
+   "term": "<<시설이용희망>>"
+  },
+  {
+   "ident": "Siseoljeongbi",
+   "term": "<<시설정비>>"
+  },
+  {
+   "ident": "Siseolpyeswaemyeongryeong",
+   "term": "<<시설폐쇄명령>>"
+  },
+  {
+   "ident": "Siseolpyejisingojeolchawiim",
+   "term": "<<시설폐지신고절차위임>>"
+  },
+  {
+   "ident": "Sijak",
+   "term": "<<시작>>"
+  },
+  {
+   "ident": "Sijang",
+   "term": "<<시장>>"
+  },
+  {
+   "ident": "Sijanggunsugucheongjang",
+   "term": "<<시장군수구청장>>"
+  },
+  {
+   "ident": "Sichaek",
+   "term": "<<시책>>"
+  },
+  {
+   "ident": "Sichaekganggu",
+   "term": "<<시책강구>>"
+  },
+  {
+   "ident": "Sichaekganggu3",
+   "term": "<<시책강구/3>>"
+  },
+  {
+   "ident": "Sichaeksuripsihaeng",
+   "term": "<<시책수립시행>>"
+  },
+  {
+   "ident": "Sichaeksuripsihaeng1",
+   "term": "<<시책수립시행/1>>"
+  },
+  {
+   "ident": "Sicheonggakjangaein",
+   "term": "<<시청각장애인>>"
+  },
+  {
+   "ident": "Sicheonggakjangaeinjeonmuninryeok",
+   "term": "<<시청각장애인전문인력>>"
+  },
+  {
+   "ident": "Siheombujeonghaengwi",
+   "term": "<<시험부정행위>>"
+  },
+  {
+   "ident": "Siheomsahangjeongham",
+   "term": "<<시험사항정함>>"
+  },
+  {
+   "ident": "Singo",
+   "term": "<<신고>>"
+  },
+  {
+   "ident": "Singobanghae",
+   "term": "<<신고방해>>"
+  },
+  {
+   "ident": "Singobanghaegangyo",
+   "term": "<<신고방해강요>>"
+  },
+  {
+   "ident": "Singobulihaeng",
+   "term": "<<신고불이행>>"
+  },
+  {
+   "ident": "Singouimuja",
+   "term": "<<신고의무자>>"
+  },
+  {
+   "ident": "Singoin",
+   "term": "<<신고인>>"
+  },
+  {
+   "ident": "Singojajeongbonuseol",
+   "term": "<<신고자정보누설>>"
+  },
+  {
+   "ident": "Singojeolchawiim",
+   "term": "<<신고절차위임>>"
+  },
+  {
+   "ident": "Singochaegwonja",
+   "term": "<<신고채권자>>"
+  },
+  {
+   "ident": "Singochegye",
+   "term": "<<신고체계>>"
+  },
+  {
+   "ident": "Singochegyeguchukunyeong",
+   "term": "<<신고체계구축운영>>"
+  },
+  {
+   "ident": "Singochwisogangyo",
+   "term": "<<신고취소강요>>"
+  },
+  {
+   "ident": "Singohaengwi",
+   "term": "<<신고행위>>"
+  },
+  {
+   "ident": "Sinroegwangye",
+   "term": "<<신뢰관계>>"
+  },
+  {
+   "ident": "Sinmun",
+   "term": "<<신문>>"
+  },
+  {
+   "ident": "Sinbunjohoedeungjochi",
+   "term": "<<신분조회등조치>>"
+  },
+  {
+   "ident": "Sinsaenga",
+   "term": "<<신생아>>"
+  },
+  {
+   "ident": "Sinyongjeongbo",
+   "term": "<<신용정보>>"
+  },
+  {
+   "ident": "Sincheong",
+   "term": "<<신청>>"
+  },
+  {
+   "ident": "Sincheongganeung",
+   "term": "<<신청가능>>"
+  },
+  {
+   "ident": "Sincheonggakha",
+   "term": "<<신청각하>>"
+  },
+  {
+   "ident": "Sincheongbangbeopjeolcha",
+   "term": "<<신청방법절차>>"
+  },
+  {
+   "ident": "Sincheongsangdaegigwan",
+   "term": "<<신청상대기관>>"
+  },
+  {
+   "ident": "Sincheongsangdaegigwan1",
+   "term": "<<신청상대기관/1>>"
+  },
+  {
+   "ident": "Sincheongseoryu",
+   "term": "<<신청서류>>"
+  },
+  {
+   "ident": "Sincheongin",
+   "term": "<<신청인>>"
+  },
+  {
+   "ident": "Sincheonginiyonghyeonhwang",
+   "term": "<<신청인이용현황>>"
+  },
+  {
+   "ident": "Sincheongjeolcha",
+   "term": "<<신청절차>>"
+  },
+  {
+   "ident": "Sinchesonsang",
+   "term": "<<신체손상>>"
+  },
+  {
+   "ident": "Sinchesonsang3",
+   "term": "<<신체손상/3>>"
+  },
+  {
+   "ident": "Sinchejeokjangae",
+   "term": "<<신체적장애>>"
+  },
+  {
+   "ident": "Silsi",
+   "term": "<<실시>>"
+  },
+  {
+   "ident": "Silsi1",
+   "term": "<<실시/1>>"
+  },
+  {
+   "ident": "Simsageobubanghaegipi",
+   "term": "<<심사거부방해기피>>"
+  },
+  {
+   "ident": "Simsageobubanghaegipi1",
+   "term": "<<심사거부방해기피/1>>"
+  },
+  {
+   "ident": "Simuijojeongsahang",
+   "term": "<<심의조정사항>>"
+  },
+  {
+   "ident": "Simuipilyosahang",
+   "term": "<<심의필요사항>>"
+  },
+  {
+   "ident": "Annaepan",
+   "term": "<<안내판>>"
+  },
+  {
+   "ident": "Anjeondaechaek",
+   "term": "<<안전대책>>"
+  },
+  {
+   "ident": "Anjeonsago",
+   "term": "<<안전사고>>"
+  },
+  {
+   "ident": "Anjeongunyeonggyehoeksurip",
+   "term": "<<안정운영계획수립>>"
+  },
+  {
+   "ident": "Alrim",
+   "term": "<<알림>>"
+  },
+  {
+   "ident": "Apryu",
+   "term": "<<압류>>"
+  },
+  {
+   "ident": "Apryu1",
+   "term": "<<압류/1>>"
+  },
+  {
+   "ident": "Yangdo",
+   "term": "<<양도>>"
+  },
+  {
+   "ident": "Yangbeoldaesanghaengwija",
+   "term": "<<양벌대상행위자>>"
+  },
+  {
+   "ident": "Yangseongbiyongbojo",
+   "term": "<<양성비용보조>>"
+  },
+  {
+   "ident": "Yangseongbiyongbojo3",
+   "term": "<<양성비용보조/3>>"
+  },
+  {
+   "ident": "Yangseongeopmuwitak",
+   "term": "<<양성업무위탁>>"
+  },
+  {
+   "ident": "Yangseongeopmuwitak3",
+   "term": "<<양성업무위탁/3>>"
+  },
+  {
+   "ident": "Yangseongpagyeon",
+   "term": "<<양성파견>>"
+  },
+  {
+   "ident": "Yangseonghunryeon",
+   "term": "<<양성훈련>>"
+  },
+  {
+   "ident": "Yangseonghunryeon3",
+   "term": "<<양성훈련/3>>"
+  },
+  {
+   "ident": "Eonron",
+   "term": "<<언론>>"
+  },
+  {
+   "ident": "Eoneojaehwalgigwan",
+   "term": "<<언어재활기관>>"
+  },
+  {
+   "ident": "Eoneojaehwalbunyahakwi",
+   "term": "<<언어재활분야학위>>"
+  },
+  {
+   "ident": "Eoneojaehwalsa",
+   "term": "<<언어재활사>>"
+  },
+  {
+   "ident": "Eoneojaehwalsajajilhyangsang",
+   "term": "<<언어재활사자질향상>>"
+  },
+  {
+   "ident": "Eoneojaehwaljeonmunjisik",
+   "term": "<<언어재활전문지식>>"
+  },
+  {
+   "ident": "Eoneojaehwalhyeophoe",
+   "term": "<<언어재활협회>>"
+  },
+  {
+   "ident": "Eopmu",
+   "term": "<<업무>>"
+  },
+  {
+   "ident": "Eopmugwanryeon",
+   "term": "<<업무관련>>"
+  },
+  {
+   "ident": "Eopmubanghae",
+   "term": "<<업무방해>>"
+  },
+  {
+   "ident": "Eopmusuhaeng",
+   "term": "<<업무수행>>"
+  },
+  {
+   "ident": "Eopmusuhaeng1",
+   "term": "<<업무수행/1>>"
+  },
+  {
+   "ident": "Eopmusiljeok",
+   "term": "<<업무실적>>"
+  },
+  {
+   "ident": "Eopmuwitak",
+   "term": "<<업무위탁>>"
+  },
+  {
+   "ident": "Eopmuwitakbangsik",
+   "term": "<<업무위탁방식>>"
+  },
+  {
+   "ident": "Eopmujeongbonuseol",
+   "term": "<<업무정보누설>>"
+  },
+  {
+   "ident": "Eopmujungalgedoem",
+   "term": "<<업무중알게됨>>"
+  },
+  {
+   "ident": "Yeoseongjangaein",
+   "term": "<<여성장애인>>"
+  },
+  {
+   "ident": "Yeoseongjangaeingwonikbohojeongchaek",
+   "term": "<<여성장애인권익보호정책>>"
+  },
+  {
+   "ident": "Yeongyejegong",
+   "term": "<<연계제공>>"
+  },
+  {
+   "ident": "Yeongugwaje",
+   "term": "<<연구과제>>"
+  },
+  {
+   "ident": "Yeongugyoyukhongbo",
+   "term": "<<연구교육홍보>>"
+  },
+  {
+   "ident": "Yeongrihaengwi",
+   "term": "<<영리행위>>"
+  },
+  {
+   "ident": "Yeongeop",
+   "term": "<<영업>>"
+  },
+  {
+   "ident": "Yeongeopjeongjigiganjungyeongeop",
+   "term": "<<영업정지기간중영업>>"
+  },
+  {
+   "ident": "Yeongeopjeongjimyeongryeong",
+   "term": "<<영업정지명령>>"
+  },
+  {
+   "ident": "Yeongeopjeongjicheobun",
+   "term": "<<영업정지처분>>"
+  },
+  {
+   "ident": "Yeongeopjeongjicheobunhoetsu3hoeisang",
+   "term": "<<영업정지처분횟수3회이상>>"
+  },
+  {
+   "ident": "Yeongjucheryujagyeok",
+   "term": "<<영주체류자격>>"
+  },
+  {
+   "ident": "Yebang",
+   "term": "<<예방>>"
+  },
+  {
+   "ident": "Yebanggwangyegigwan",
+   "term": "<<예방관계기관>>"
+  },
+  {
+   "ident": "Yebanggwangyejiwon",
+   "term": "<<예방관계지원>>"
+  },
+  {
+   "ident": "Yebangbangjisahangihaeng",
+   "term": "<<예방방지사항이행>>"
+  },
+  {
+   "ident": "Yebangjeongchaek",
+   "term": "<<예방정책>>"
+  },
+  {
+   "ident": "Yebangjochi",
+   "term": "<<예방조치>>"
+  },
+  {
+   "ident": "Yebangjugan",
+   "term": "<<예방주간>>"
+  },
+  {
+   "ident": "Yesanbeomwinae",
+   "term": "<<예산범위내>>"
+  },
+  {
+   "ident": "Yesanjiwon",
+   "term": "<<예산지원>>"
+  },
+  {
+   "ident": "Olbareunjangaeinihaejeongchaek",
+   "term": "<<올바른장애인이해정책>>"
+  },
+  {
+   "ident": "Oegukin",
+   "term": "<<외국인>>"
+  },
+  {
+   "ident": "Oegukhakwi",
+   "term": "<<외국학위>>"
+  },
+  {
+   "ident": "Oegukhakwidongdeunginjeong",
+   "term": "<<외국학위동등인정>>"
+  },
+  {
+   "ident": "Yogu",
+   "term": "<<요구>>"
+  },
+  {
+   "ident": "Yocheong",
+   "term": "<<요청>>"
+  },
+  {
+   "ident": "Yocheong1",
+   "term": "<<요청/1>>"
+  },
+  {
+   "ident": "Yocheong3",
+   "term": "<<요청/3>>"
+  },
+  {
+   "ident": "Yocheongbateungigwanjang",
+   "term": "<<요청받은기관장>>"
+  },
+  {
+   "ident": "Yocheongettareum",
+   "term": "<<요청에따름>>"
+  },
+  {
+   "ident": "Useongumaejochi",
+   "term": "<<우선구매조치>>"
+  },
+  {
+   "ident": "Useonmaegakganeung",
+   "term": "<<우선매각가능>>"
+  },
+  {
+   "ident": "Useonbunyangimdae",
+   "term": "<<우선분양임대>>"
+  },
+  {
+   "ident": "Useoniyong",
+   "term": "<<우선이용>>"
+  },
+  {
+   "ident": "Useoniyong2",
+   "term": "<<우선이용/2>>"
+  },
+  {
+   "ident": "Useonjeokgyeyak",
+   "term": "<<우선적계약>>"
+  },
+  {
+   "ident": "Useonjeokbanyeong",
+   "term": "<<우선적반영>>"
+  },
+  {
+   "ident": "Useonjeokjijeong",
+   "term": "<<우선적지정>>"
+  },
+  {
+   "ident": "Useonchamyeo",
+   "term": "<<우선참여>>"
+  },
+  {
+   "ident": "Upyeongwanseo",
+   "term": "<<우편관서>>"
+  },
+  {
+   "ident": "Unsongsaeopja",
+   "term": "<<운송사업자>>"
+  },
+  {
+   "ident": "Unyeong",
+   "term": "<<운영>>"
+  },
+  {
+   "ident": "Unyeongbisaeopbiilbu",
+   "term": "<<운영비사업비일부>>"
+  },
+  {
+   "ident": "Unyeongsanghwangjangbuseoryu",
+   "term": "<<운영상황장부서류>>"
+  },
+  {
+   "ident": "Unyeongjaegaejochi",
+   "term": "<<운영재개조치>>"
+  },
+  {
+   "ident": "Unim",
+   "term": "<<운임>>"
+  },
+  {
+   "ident": "Unimgammyeonjeongchaek",
+   "term": "<<운임감면정책>>"
+  },
+  {
+   "ident": "Wibanbeolchikdaesangbuliik",
+   "term": "<<위반벌칙대상불이익>>"
+  },
+  {
+   "ident": "Wibanhaengwi",
+   "term": "<<위반행위>>"
+  },
+  {
+   "ident": "Wiwonhoeguseongunyeongsahang",
+   "term": "<<위원회구성운영사항>>"
+  },
+  {
+   "ident": "Wiim",
+   "term": "<<위임>>"
+  },
+  {
+   "ident": "Wiimgwonhan",
+   "term": "<<위임권한>>"
+  },
+  {
+   "ident": "Wiimbangsik",
+   "term": "<<위임방식>>"
+  },
+  {
+   "ident": "Wiimsahang",
+   "term": "<<위임사항>>"
+  },
+  {
+   "ident": "Wiimsahang1",
+   "term": "<<위임사항(1)>>"
+  },
+  {
+   "ident": "Witak",
+   "term": "<<위탁>>"
+  },
+  {
+   "ident": "Witak1",
+   "term": "<<위탁/1>>"
+  },
+  {
+   "ident": "Witakganeung",
+   "term": "<<위탁가능>>"
+  },
+  {
+   "ident": "Witakganeung2",
+   "term": "<<위탁가능(2)>>"
+  },
+  {
+   "ident": "Witakgigwan",
+   "term": "<<위탁기관>>"
+  },
+  {
+   "ident": "Witakbateungonggonggigwan",
+   "term": "<<위탁받은공공기관>>"
+  },
+  {
+   "ident": "Witakbangbeopjeongham",
+   "term": "<<위탁방법정함>>"
+  },
+  {
+   "ident": "Witakeopmu",
+   "term": "<<위탁업무>>"
+  },
+  {
+   "ident": "Wihaehaengwi",
+   "term": "<<위해행위>>"
+  },
+  {
+   "ident": "Yusapyosi",
+   "term": "<<유사표시>>"
+  },
+  {
+   "ident": "Yusang",
+   "term": "<<유상>>"
+  },
+  {
+   "ident": "Yuyegiganjung",
+   "term": "<<유예기간중>>"
+  },
+  {
+   "ident": "Yujeung",
+   "term": "<<유증>>"
+  },
+  {
+   "ident": "Eungsi",
+   "term": "<<응시>>"
+  },
+  {
+   "ident": "Eungsijagyeok",
+   "term": "<<응시자격>>"
+  },
+  {
+   "ident": "Eungsijagyeokeopeum",
+   "term": "<<응시자격없음>>"
+  },
+  {
+   "ident": "Eungsijagyeokyogeonjeokhap",
+   "term": "<<응시자격요건적합>>"
+  },
+  {
+   "ident": "Eungsipyeonuijegong",
+   "term": "<<응시편의제공>>"
+  },
+  {
+   "ident": "Eungsipyeonuijegong1",
+   "term": "<<응시편의제공/1>>"
+  },
+  {
+   "ident": "Uiryogeupyeosugeup",
+   "term": "<<의료급여수급>>"
+  },
+  {
+   "ident": "Uiryogeupyeosugeupja",
+   "term": "<<의료급여수급자>>"
+  },
+  {
+   "ident": "Uiryogigwan",
+   "term": "<<의료기관>>"
+  },
+  {
+   "ident": "Uimu",
+   "term": "<<의무>>"
+  },
+  {
+   "ident": "Uisasotongeoryeoum",
+   "term": "<<의사소통어려움>>"
+  },
+  {
+   "ident": "Uijibojogigisa",
+   "term": "<<의지보조기기사>>"
+  },
+  {
+   "ident": "Uijibojogigisadeung",
+   "term": "<<의지보조기기사등>>"
+  },
+  {
+   "ident": "Uijibojogijejoeopja",
+   "term": "<<의지보조기제조업자>>"
+  },
+  {
+   "ident": "Uijibojogichakyongja",
+   "term": "<<의지보조기착용자>>"
+  },
+  {
+   "ident": "Idongbojangjeongchaekjojeong",
+   "term": "<<이동보장정책조정>>"
+  },
+  {
+   "ident": "Ibeop",
+   "term": "<<이법>>"
+  },
+  {
+   "ident": "Ibeopgeupyeoipgeum",
+   "term": "<<이법급여입금>>"
+  },
+  {
+   "ident": "Ibeopwiban",
+   "term": "<<이법위반>>"
+  },
+  {
+   "ident": "Iyong",
+   "term": "<<이용>>"
+  },
+  {
+   "ident": "Iyongsincheongja",
+   "term": "<<이용신청자>>"
+  },
+  {
+   "ident": "Iyongyeobugyeoljeong",
+   "term": "<<이용여부결정>>"
+  },
+  {
+   "ident": "Iyongyeobugyeoljeong1",
+   "term": "<<이용여부결정/1>>"
+  },
+  {
+   "ident": "Iyongja",
+   "term": "<<이용자>>"
+  },
+  {
+   "ident": "Iyongjaseontaekganeungjochi",
+   "term": "<<이용자선택가능조치>>"
+  },
+  {
+   "ident": "Iyongjungdanuisa",
+   "term": "<<이용중단의사>>"
+  },
+  {
+   "ident": "Iyongjungdanuisa1",
+   "term": "<<이용중단의사/1>>"
+  },
+  {
+   "ident": "Iyongjungdanjochi",
+   "term": "<<이용중단조치>>"
+  },
+  {
+   "ident": "Iyongjungdanjochi1",
+   "term": "<<이용중단조치/1>>"
+  },
+  {
+   "ident": "Iyongpyeonuisichaek",
+   "term": "<<이용편의시책>>"
+  },
+  {
+   "ident": "Iyu",
+   "term": "<<이유>>"
+  },
+  {
+   "ident": "Iyutongji",
+   "term": "<<이유통지>>"
+  },
+  {
+   "ident": "Ichebulneungsayu",
+   "term": "<<이체불능사유>>"
+  },
+  {
+   "ident": "Ihaeng",
+   "term": "<<이행>>"
+  },
+  {
+   "ident": "Ihaenghwakbobangan",
+   "term": "<<이행확보방안>>"
+  },
+  {
+   "ident": "Ingyeokjonjung",
+   "term": "<<인격존중>>"
+  },
+  {
+   "ident": "Ingwonboho",
+   "term": "<<인권보호>>"
+  },
+  {
+   "ident": "Ingwonjikimidanseolchi",
+   "term": "<<인권지킴이단설치>>"
+  },
+  {
+   "ident": "Ingwonjikimidanunyeongsahang",
+   "term": "<<인권지킴이단운영사항>>"
+  },
+  {
+   "ident": "Ingwonchimhae",
+   "term": "<<인권침해>>"
+  },
+  {
+   "ident": "Insajochi",
+   "term": "<<인사조치>>"
+  },
+  {
+   "ident": "Insugeobu",
+   "term": "<<인수거부>>"
+  },
+  {
+   "ident": "Insikgaeseon",
+   "term": "<<인식개선>>"
+  },
+  {
+   "ident": "Injeokseobiseu",
+   "term": "<<인적서비스>>"
+  },
+  {
+   "ident": "Injeonggijunhaedanghakgyo",
+   "term": "<<인정기준해당학교>>"
+  },
+  {
+   "ident": "Ilsangsaenghwalyongpumpanmae",
+   "term": "<<일상생활용품판매>>"
+  },
+  {
+   "ident": "Imsanbuyeoseongjangaein",
+   "term": "<<임산부여성장애인>>"
+  },
+  {
+   "ident": "Imyongjikmubosugijun",
+   "term": "<<임용직무보수기준>>"
+  },
+  {
+   "ident": "Imchagyeyakchwisoganeung",
+   "term": "<<임차계약취소가능>>"
+  },
+  {
+   "ident": "Ipgeum",
+   "term": "<<입금>>"
+  },
+  {
+   "ident": "Ipso",
+   "term": "<<입소>>"
+  },
+  {
+   "ident": "Iphakjiwongeobu",
+   "term": "<<입학지원거부>>"
+  },
+  {
+   "ident": "Iphakhapgyeokjaiphakgeobu",
+   "term": "<<입학합격자입학거부>>"
+  },
+  {
+   "ident": "Jagyeok",
+   "term": "<<자격>>"
+  },
+  {
+   "ident": "Jagyeokyogeonchungjok",
+   "term": "<<자격요건충족>>"
+  },
+  {
+   "ident": "Jagyeokjeongji",
+   "term": "<<자격정지>>"
+  },
+  {
+   "ident": "Jagyeokjeongji1",
+   "term": "<<자격정지/1>>"
+  },
+  {
+   "ident": "Jagyeokjeongjicheobuneopmu",
+   "term": "<<자격정지처분업무>>"
+  },
+  {
+   "ident": "Jagyeokjeung",
+   "term": "<<자격증>>"
+  },
+  {
+   "ident": "Jagyeokjeunggyobu",
+   "term": "<<자격증교부>>"
+  },
+  {
+   "ident": "Jagyeokjeunggyobusincheong",
+   "term": "<<자격증교부신청>>"
+  },
+  {
+   "ident": "Jagyeokjeungdaeyeo",
+   "term": "<<자격증대여>>"
+  },
+  {
+   "ident": "Jagyeokjeungdaeyeo3",
+   "term": "<<자격증대여/3>>"
+  },
+  {
+   "ident": "Jagyeokjeungbunsilhweson",
+   "term": "<<자격증분실훼손>>"
+  },
+  {
+   "ident": "Jagyeokjeungalseon",
+   "term": "<<자격증알선>>"
+  },
+  {
+   "ident": "Jagyeokjeungjaegyobu",
+   "term": "<<자격증재교부>>"
+  },
+  {
+   "ident": "Jagyeokchaeyongsiheomsilsi",
+   "term": "<<자격채용시험실시>>"
+  },
+  {
+   "ident": "Jagyeokchwisojochi",
+   "term": "<<자격취소조치>>"
+  },
+  {
+   "ident": "Jageum",
+   "term": "<<자금>>"
+  },
+  {
+   "ident": "Jagigyeoljeongbojang",
+   "term": "<<자기결정보장>>"
+  },
+  {
+   "ident": "Janyeogyoyukbi",
+   "term": "<<자녀교육비>>"
+  },
+  {
+   "ident": "Janyeogyoyukbijangaesudangdeungsuryeong",
+   "term": "<<자녀교육비장애수당등수령>>"
+  },
+  {
+   "ident": "Janyeogyoyukbijigeupsincheong",
+   "term": "<<자녀교육비지급신청>>"
+  },
+  {
+   "ident": "Janyeogyoyukbijigeupsincheong1",
+   "term": "<<자녀교육비지급신청/1>>"
+  },
+  {
+   "ident": "Janyeogyoyukbijigeupsincheongdaesangja",
+   "term": "<<자녀교육비지급신청대상자>>"
+  },
+  {
+   "ident": "Jaryoyeolramgyobu",
+   "term": "<<자료열람교부>>"
+  },
+  {
+   "ident": "Jaryoyocheongwiim",
+   "term": "<<자료요청위임>>"
+  },
+  {
+   "ident": "Jaryojegong",
+   "term": "<<자료제공>>"
+  },
+  {
+   "ident": "Jaryojegongyocheong",
+   "term": "<<자료제공요청>>"
+  },
+  {
+   "ident": "Jaryojechulyogu",
+   "term": "<<자료제출요구>>"
+  },
+  {
+   "ident": "Jaripsaenghwal",
+   "term": "<<자립생활>>"
+  },
+  {
+   "ident": "Jaripsaenghwaljiwonsichaek",
+   "term": "<<자립생활지원시책>>"
+  },
+  {
+   "ident": "Jariphunryeonbi",
+   "term": "<<자립훈련비>>"
+  },
+  {
+   "ident": "Jariphunryeonbijigeupganeung",
+   "term": "<<자립훈련비지급가능>>"
+  },
+  {
+   "ident": "Jasansodeukgoryeo",
+   "term": "<<자산소득고려>>"
+  },
+  {
+   "ident": "Janyeojaesanmokrok",
+   "term": "<<잔여재산목록>>"
+  },
+  {
+   "ident": "Janyeojaesanmokrok1",
+   "term": "<<잔여재산목록/1>>"
+  },
+  {
+   "ident": "Jalmotjigeup",
+   "term": "<<잘못지급>>"
+  },
+  {
+   "ident": "Janggwanpilyojochi",
+   "term": "<<장관필요조치>>"
+  },
+  {
+   "ident": "Janggyochemyeongryeong",
+   "term": "<<장교체명령>>"
+  },
+  {
+   "ident": "Jangso",
+   "term": "<<장소>>"
+  },
+  {
+   "ident": "Jangaegeukbokdoum",
+   "term": "<<장애극복도움>>"
+  },
+  {
+   "ident": "Jangaedongryosangdamgihoe",
+   "term": "<<장애동료상담기회>>"
+  },
+  {
+   "ident": "Jangaedongryosangdamgihoejegong",
+   "term": "<<장애동료상담기회제공>>"
+  },
+  {
+   "ident": "Jangaebalsaengyebang",
+   "term": "<<장애발생예방>>"
+  },
+  {
+   "ident": "Jangaebalsaengwonin",
+   "term": "<<장애발생원인>>"
+  },
+  {
+   "ident": "Jangaebalsaengwonin1",
+   "term": "<<장애발생원인/1>>"
+  },
+  {
+   "ident": "Jangaesudangdeung",
+   "term": "<<장애수당등>>"
+  },
+  {
+   "ident": "Jangaesudangjigeup",
+   "term": "<<장애수당지급>>"
+  },
+  {
+   "ident": "Jangaesudangjigeupgijun",
+   "term": "<<장애수당지급기준>>"
+  },
+  {
+   "ident": "Jangaesiltaejosa",
+   "term": "<<장애실태조사>>"
+  },
+  {
+   "ident": "Jangaesiltaejosabangbeopdaesangnaeyong",
+   "term": "<<장애실태조사방법대상내용>>"
+  },
+  {
+   "ident": "Jangaeadong",
+   "term": "<<장애아동>>"
+  },
+  {
+   "ident": "Jangaeadongsudangjigeup",
+   "term": "<<장애아동수당지급>>"
+  },
+  {
+   "ident": "Jangaeyeongu",
+   "term": "<<장애연구>>"
+  },
+  {
+   "ident": "Jangaeyebangjogibalgyeon",
+   "term": "<<장애예방조기발견>>"
+  },
+  {
+   "ident": "Jangaeiyu",
+   "term": "<<장애이유>>"
+  },
+  {
+   "ident": "Jangaeiyu1",
+   "term": "<<장애이유/1>>"
+  },
+  {
+   "ident": "Jangaeihaenoryeok",
+   "term": "<<장애이해노력>>"
+  },
+  {
+   "ident": "Jangaein",
+   "term": "<<장애인>>"
+  },
+  {
+   "ident": "Jangaeingajokjiwon",
+   "term": "<<장애인가족지원>>"
+  },
+  {
+   "ident": "Jangaeingeojusiseol",
+   "term": "<<장애인거주시설>>"
+  },
+  {
+   "ident": "Jangaeingeojusiseolunyeongja",
+   "term": "<<장애인거주시설운영자>>"
+  },
+  {
+   "ident": "Jangaeingeojusiseoliyongja",
+   "term": "<<장애인거주시설이용자>>"
+  },
+  {
+   "ident": "Jangaeingwanryeondanchettoneunbeopin",
+   "term": "<<장애인관련단체또는법인>>"
+  },
+  {
+   "ident": "Jangaeingwonikonghogigwan",
+   "term": "<<장애인권익옹호기관>>"
+  },
+  {
+   "ident": "Jangaeingwonikonghogigwansangdamwon",
+   "term": "<<장애인권익옹호기관상담원>>"
+  },
+  {
+   "ident": "Jangaeingwonikonghogigwanjang",
+   "term": "<<장애인권익옹호기관장>>"
+  },
+  {
+   "ident": "Jangaeingwonikonghojikwoneopmubanghae",
+   "term": "<<장애인권익옹호직원업무방해>>"
+  },
+  {
+   "ident": "Jangaeindeungrok",
+   "term": "<<장애인등록>>"
+  },
+  {
+   "ident": "Jangaeindeungrokchwiso",
+   "term": "<<장애인등록취소>>"
+  },
+  {
+   "ident": "Jangaeinbojogigu",
+   "term": "<<장애인보조기구>>"
+  },
+  {
+   "ident": "Jangaeinbojogigujegong",
+   "term": "<<장애인보조기구제공>>"
+  },
+  {
+   "ident": "Jangaeinbohoja",
+   "term": "<<장애인보호자>>"
+  },
+  {
+   "ident": "Jangaeinbokjigwonik",
+   "term": "<<장애인복지권익>>"
+  },
+  {
+   "ident": "Jangaeinbokjigeupyeosugeupgyejwa",
+   "term": "<<장애인복지급여수급계좌>>"
+  },
+  {
+   "ident": "Jangaeinbokjigeupyeosugeupgyejwagaeseolgeumyunggigwan",
+   "term": "<<장애인복지급여수급계좌개설금융기관>>"
+  },
+  {
+   "ident": "Jangaeinbokjigeupyeosugeupgyejwayegeumchaegwon",
+   "term": "<<장애인복지급여수급계좌예금채권>>"
+  },
+  {
+   "ident": "Jangaeinbokjigeupyeosugeupgyejwajijeong",
+   "term": "<<장애인복지급여수급계좌지정>>"
+  },
+  {
+   "ident": "Jangaeinbokjigibonbanghyang",
+   "term": "<<장애인복지기본방향>>"
+  },
+  {
+   "ident": "Jangaeinbokjidanche",
+   "term": "<<장애인복지단체>>"
+  },
+  {
+   "ident": "Jangaeinbokjidanchehyeopuihoe",
+   "term": "<<장애인복지단체협의회>>"
+  },
+  {
+   "ident": "Jangaeinbokjimokjeok",
+   "term": "<<장애인복지목적>>"
+  },
+  {
+   "ident": "Jangaeinbokjisaeop",
+   "term": "<<장애인복지사업>>"
+  },
+  {
+   "ident": "Jangaeinbokjisangdamwon",
+   "term": "<<장애인복지상담원>>"
+  },
+  {
+   "ident": "Jangaeinbokjisangdamwondugi",
+   "term": "<<장애인복지상담원두기>>"
+  },
+  {
+   "ident": "Jangaeinbokjisiseol",
+   "term": "<<장애인복지시설>>"
+  },
+  {
+   "ident": "Jangaeinbokjisilsigigwan",
+   "term": "<<장애인복지실시기관>>"
+  },
+  {
+   "ident": "Jangaeinbokjieopmujongsaja",
+   "term": "<<장애인복지업무종사자>>"
+  },
+  {
+   "ident": "Jangaeinbokjijeonmuninryeok",
+   "term": "<<장애인복지전문인력>>"
+  },
+  {
+   "ident": "Jangaeinbokjijeongbo",
+   "term": "<<장애인복지정보>>"
+  },
+  {
+   "ident": "Jangaeinbokjijeongchaek",
+   "term": "<<장애인복지정책>>"
+  },
+  {
+   "ident": "Jangaeinbokjijeongchaekhongbo",
+   "term": "<<장애인복지정책홍보>>"
+  },
+  {
+   "ident": "Jangaeinbokjihyangsang",
+   "term": "<<장애인복지향상>>"
+  },
+  {
+   "ident": "Jangaeinbuyanguimuja",
+   "term": "<<장애인부양의무자>>"
+  },
+  {
+   "ident": "Jangaeinseongbyeolyeonryeongjangaejeongdo",
+   "term": "<<장애인성별연령장애정도>>"
+  },
+  {
+   "ident": "Jangaeineungsija",
+   "term": "<<장애인응시자>>"
+  },
+  {
+   "ident": "Jangaeinuinal",
+   "term": "<<장애인의날>>"
+  },
+  {
+   "ident": "Jangaeinisangtae",
+   "term": "<<장애인이상태>>"
+  },
+  {
+   "ident": "Jangaeininjanyeo",
+   "term": "<<장애인인자녀>>"
+  },
+  {
+   "ident": "Jangaeinjaripsaenghwaljiwonsenteo",
+   "term": "<<장애인자립생활지원센터>>"
+  },
+  {
+   "ident": "Jangaeinjaripjiwon",
+   "term": "<<장애인자립지원>>"
+  },
+  {
+   "ident": "Jangaeinjaehwal",
+   "term": "<<장애인재활>>"
+  },
+  {
+   "ident": "Jangaeinjaehwalsangdamsa",
+   "term": "<<장애인재활상담사>>"
+  },
+  {
+   "ident": "Jangaeinjaehwalsangdamsajagyeokjeung",
+   "term": "<<장애인재활상담사자격증>>"
+  },
+  {
+   "ident": "Jangaeinjeongchaek",
+   "term": "<<장애인정책>>"
+  },
+  {
+   "ident": "Jangaeinjeongchaekjojeongsilmuwiwonhoe",
+   "term": "<<장애인정책조정실무위원회>>"
+  },
+  {
+   "ident": "Jangaeinjeongchaekjojeongwiwonhoe",
+   "term": "<<장애인정책조정위원회>>"
+  },
+  {
+   "ident": "Jangaeinjeongchaekjojeongwiwonhoesimui",
+   "term": "<<장애인정책조정위원회심의>>"
+  },
+  {
+   "ident": "Jangaeinjeongchaekjonghapgyehoeksurip",
+   "term": "<<장애인정책종합계획수립>>"
+  },
+  {
+   "ident": "Jangaeinjeongchaekjonghapgyehoeksihaeng",
+   "term": "<<장애인정책종합계획시행>>"
+  },
+  {
+   "ident": "Jangaeinjeongchaekchaekimgwan",
+   "term": "<<장애인정책책임관>>"
+  },
+  {
+   "ident": "Jangaeinjejakmulpum",
+   "term": "<<장애인제작물품>>"
+  },
+  {
+   "ident": "Jangaeinjongryugijun",
+   "term": "<<장애인종류기준>>"
+  },
+  {
+   "ident": "Jangaeinjonghapjeongchaek",
+   "term": "<<장애인종합정책>>"
+  },
+  {
+   "ident": "Jangaeinjugan",
+   "term": "<<장애인주간>>"
+  },
+  {
+   "ident": "Jangaeinchabyeolyebanghongboyeongsang",
+   "term": "<<장애인차별예방홍보영상>>"
+  },
+  {
+   "ident": "Jangaeinteukseonggoryeojiwon",
+   "term": "<<장애인특성고려지원>>"
+  },
+  {
+   "ident": "Jangaeinhakdae",
+   "term": "<<장애인학대>>"
+  },
+  {
+   "ident": "Jangaeinhakdae1",
+   "term": "<<장애인학대/1>>"
+  },
+  {
+   "ident": "Jangaeinhakdaegwanryeonbeomjoe",
+   "term": "<<장애인학대관련범죄>>"
+  },
+  {
+   "ident": "Jangaeinhakdaegwanryeonbeomjoe1",
+   "term": "<<장애인학대관련범죄/1>>"
+  },
+  {
+   "ident": "Jangaeinhakdaegwanryeonbeomjoebeom",
+   "term": "<<장애인학대관련범죄범>>"
+  },
+  {
+   "ident": "Jangaeinhakdaegwanryeonbeomjoepihaejangaein",
+   "term": "<<장애인학대관련범죄피해장애인>>"
+  },
+  {
+   "ident": "Jangaeinhakdaebangjijeongchaek",
+   "term": "<<장애인학대방지정책>>"
+  },
+  {
+   "ident": "Jangaeinhakdaebeomjoesingo",
+   "term": "<<장애인학대범죄신고>>"
+  },
+  {
+   "ident": "Jangaeinhakdaebeomjoesimri",
+   "term": "<<장애인학대범죄심리>>"
+  },
+  {
+   "ident": "Jangaeinhakdaebodo",
+   "term": "<<장애인학대보도>>"
+  },
+  {
+   "ident": "Jangaeinhakdaesingo",
+   "term": "<<장애인학대신고>>"
+  },
+  {
+   "ident": "Jangaeinhakdaeyebanguinal",
+   "term": "<<장애인학대예방의날>>"
+  },
+  {
+   "ident": "Jangaeinhakdaewiheom",
+   "term": "<<장애인학대위험>>"
+  },
+  {
+   "ident": "Jangaeinhakdaejongryo",
+   "term": "<<장애인학대종료>>"
+  },
+  {
+   "ident": "Jangaeinhakdaejoe",
+   "term": "<<장애인학대죄>>"
+  },
+  {
+   "ident": "Jangaeinhakdaehaengwi",
+   "term": "<<장애인학대행위>>"
+  },
+  {
+   "ident": "Jangaeinhakdaehaengwija",
+   "term": "<<장애인학대행위자>>"
+  },
+  {
+   "ident": "Jangaeinhakdaehyeonhwang",
+   "term": "<<장애인학대현황>>"
+  },
+  {
+   "ident": "Jangaejeongdo",
+   "term": "<<장애정도>>"
+  },
+  {
+   "ident": "Jangaejeongdobyeondong",
+   "term": "<<장애정도변동>>"
+  },
+  {
+   "ident": "Jangaejeongdosimsa",
+   "term": "<<장애정도심사>>"
+  },
+  {
+   "ident": "Jangaejeongdosimsa1",
+   "term": "<<장애정도심사/1>>"
+  },
+  {
+   "ident": "Jangaejeongdojojeong",
+   "term": "<<장애정도조정>>"
+  },
+  {
+   "ident": "Jangaejeongbo",
+   "term": "<<장애정보>>"
+  },
+  {
+   "ident": "Jangaejogibalgyeongwansim",
+   "term": "<<장애조기발견관심>>"
+  },
+  {
+   "ident": "Jangaejindan",
+   "term": "<<장애진단>>"
+  },
+  {
+   "ident": "Jangaeteukseongjosa",
+   "term": "<<장애특성조사>>"
+  },
+  {
+   "ident": "Jaegae",
+   "term": "<<재개>>"
+  },
+  {
+   "ident": "Jaegyobu",
+   "term": "<<재교부>>"
+  },
+  {
+   "ident": "Jaegyobu1",
+   "term": "<<재교부/1>>"
+  },
+  {
+   "ident": "Jaedanbeopin",
+   "term": "<<재단법인>>"
+  },
+  {
+   "ident": "Jaedanbeopingyujeong",
+   "term": "<<재단법인규정>>"
+  },
+  {
+   "ident": "Jaebalhwakin",
+   "term": "<<재발확인>>"
+  },
+  {
+   "ident": "Jaesan",
+   "term": "<<재산>>"
+  },
+  {
+   "ident": "Jaesancheorigaleum",
+   "term": "<<재산처리갈음>>"
+  },
+  {
+   "ident": "Jaesancheorigaleum1",
+   "term": "<<재산처리갈음/1>>"
+  },
+  {
+   "ident": "Jaesanhoesujochi",
+   "term": "<<재산회수조치>>"
+  },
+  {
+   "ident": "Jaeoegukmin",
+   "term": "<<재외국민>>"
+  },
+  {
+   "ident": "Jaeoedongpo",
+   "term": "<<재외동포>>"
+  },
+  {
+   "ident": "Jaewonjodalsahang",
+   "term": "<<재원조달사항>>"
+  },
+  {
+   "ident": "Jaeeungsijehangigan",
+   "term": "<<재응시제한기간>>"
+  },
+  {
+   "ident": "Jaejik",
+   "term": "<<재직>>"
+  },
+  {
+   "ident": "Jaehwaluiryojegong",
+   "term": "<<재활의료제공>>"
+  },
+  {
+   "ident": "Jaehwaljaripseobiseu",
+   "term": "<<재활자립서비스>>"
+  },
+  {
+   "ident": "Jaehwaljaripseobiseu1",
+   "term": "<<재활자립서비스/1>>"
+  },
+  {
+   "ident": "Jaehwalchiryo",
+   "term": "<<재활치료>>"
+  },
+  {
+   "ident": "Jaehwalchiryowanryo",
+   "term": "<<재활치료완료>>"
+  },
+  {
+   "ident": "Jeokgyeokseongsimsa",
+   "term": "<<적격성심사>>"
+  },
+  {
+   "ident": "Jeokgyeokseongsimsa1",
+   "term": "<<적격성심사/1>>"
+  },
+  {
+   "ident": "Jeokgyeokseonghwakinjochi",
+   "term": "<<적격성확인조치>>"
+  },
+  {
+   "ident": "Jeokgyeokseonghwakinjochi1",
+   "term": "<<적격성확인조치/1>>"
+  },
+  {
+   "ident": "Jeokgeukihaeng",
+   "term": "<<적극이행>>"
+  },
+  {
+   "ident": "Jeokyong",
+   "term": "<<적용>>"
+  },
+  {
+   "ident": "Jeokyongjehan",
+   "term": "<<적용제한>>"
+  },
+  {
+   "ident": "Jeokyongjehangijun",
+   "term": "<<적용제한기준>>"
+  },
+  {
+   "ident": "Jeokhapsaeop",
+   "term": "<<적합사업>>"
+  },
+  {
+   "ident": "Jeokhapsaeop1",
+   "term": "<<적합사업/1>>"
+  },
+  {
+   "ident": "Jeongwangpanbangsongsaeopja",
+   "term": "<<전광판방송사업자>>"
+  },
+  {
+   "ident": "Jeongitongsinbangsongsiseol",
+   "term": "<<전기통신방송시설>>"
+  },
+  {
+   "ident": "Jeondamgigwan",
+   "term": "<<전담기관>>"
+  },
+  {
+   "ident": "Jeondamgigwanseolchiunyeong",
+   "term": "<<전담기관설치운영>>"
+  },
+  {
+   "ident": "Jeondamgigwanseolchiunyeong1",
+   "term": "<<전담기관설치운영/1>>"
+  },
+  {
+   "ident": "Jeonmungigwan",
+   "term": "<<전문기관>>"
+  },
+  {
+   "ident": "Jeonmunbungwaunyeong",
+   "term": "<<전문분과운영>>"
+  },
+  {
+   "ident": "Jeonmunseonghyangsangmokjeok",
+   "term": "<<전문성향상목적>>"
+  },
+  {
+   "ident": "Jeonmunyeongugigwan",
+   "term": "<<전문연구기관>>"
+  },
+  {
+   "ident": "Jeonmunuijeokhapinjeong",
+   "term": "<<전문의적합인정>>"
+  },
+  {
+   "ident": "Jeonmuninryeokbeomwisahang",
+   "term": "<<전문인력범위사항>>"
+  },
+  {
+   "ident": "Jeonmunhunryeongigwanjongsa",
+   "term": "<<전문훈련기관종사>>"
+  },
+  {
+   "ident": "Jeonmunhunryeongigwanjongsa1",
+   "term": "<<전문훈련기관종사/1>>"
+  },
+  {
+   "ident": "Jeonmunhunryeongigwanjijeong",
+   "term": "<<전문훈련기관지정>>"
+  },
+  {
+   "ident": "Jeonmunhunryeongigwanjijeong1",
+   "term": "<<전문훈련기관지정/1>>"
+  },
+  {
+   "ident": "Jeolchawiimganeung",
+   "term": "<<절차위임가능>>"
+  },
+  {
+   "ident": "Jeolchajunyong",
+   "term": "<<절차준용>>"
+  },
+  {
+   "ident": "Jeopgeun",
+   "term": "<<접근>>"
+  },
+  {
+   "ident": "Jeopgeun1",
+   "term": "<<접근/1>>"
+  },
+  {
+   "ident": "Jeonggwan",
+   "term": "<<정관>>"
+  },
+  {
+   "ident": "Jeonggwaneurojeongham",
+   "term": "<<정관으로정함>>"
+  },
+  {
+   "ident": "Jeonggijeok1",
+   "term": "<<정기적/1>>"
+  },
+  {
+   "ident": "Jeongdang",
+   "term": "<<정당>>"
+  },
+  {
+   "ident": "Jeongmilsimsa",
+   "term": "<<정밀심사>>"
+  },
+  {
+   "ident": "Jeongmilsimsagigwan",
+   "term": "<<정밀심사기관>>"
+  },
+  {
+   "ident": "Jeongmilsimsauiroe",
+   "term": "<<정밀심사의뢰>>"
+  },
+  {
+   "ident": "Jeongmilsimsauiroe1",
+   "term": "<<정밀심사의뢰/1>>"
+  },
+  {
+   "ident": "Jeongmilsimsauiroebateum",
+   "term": "<<정밀심사의뢰받음>>"
+  },
+  {
+   "ident": "Jeongbosujipgwanri",
+   "term": "<<정보수집관리>>"
+  },
+  {
+   "ident": "Jeongbojegong",
+   "term": "<<정보제공>>"
+  },
+  {
+   "ident": "Jeongbojegong4",
+   "term": "<<정보제공/4>>"
+  },
+  {
+   "ident": "Jeongbojegonggijunbangbeop",
+   "term": "<<정보제공기준방법>>"
+  },
+  {
+   "ident": "Jeongbojegongdongui",
+   "term": "<<정보제공동의>>"
+  },
+  {
+   "ident": "Jeongbochungbunjegong",
+   "term": "<<정보충분제공>>"
+  },
+  {
+   "ident": "Jeongseohakdaehaengwi",
+   "term": "<<정서학대행위>>"
+  },
+  {
+   "ident": "Jeongsinjeokjangae",
+   "term": "<<정신적장애>>"
+  },
+  {
+   "ident": "Jeongsinjilhwan",
+   "term": "<<정신질환>>"
+  },
+  {
+   "ident": "Jeongsinjilhwanja",
+   "term": "<<정신질환자>>"
+  },
+  {
+   "ident": "Jeongjigigan",
+   "term": "<<정지기간>>"
+  },
+  {
+   "ident": "Jeongchaek",
+   "term": "<<정책>>"
+  },
+  {
+   "ident": "Jeongchaekganggu",
+   "term": "<<정책강구>>"
+  },
+  {
+   "ident": "Jeongchaekganggu1",
+   "term": "<<정책강구/1>>"
+  },
+  {
+   "ident": "Jeongchaekgyeoljeonggwajeong",
+   "term": "<<정책결정과정>>"
+  },
+  {
+   "ident": "Jeongchaekdaesang",
+   "term": "<<정책대상>>"
+  },
+  {
+   "ident": "Jeongchaekmaryeon",
+   "term": "<<정책마련>>"
+  },
+  {
+   "ident": "Jeongchaekmaryeon1",
+   "term": "<<정책마련/1>>"
+  },
+  {
+   "ident": "Jeongchaeksuripsihaeng",
+   "term": "<<정책수립시행>>"
+  },
+  {
+   "ident": "Jeongchaekihaeng",
+   "term": "<<정책이행>>"
+  },
+  {
+   "ident": "Je34josuhyeja",
+   "term": "<<제34조수혜자>>"
+  },
+  {
+   "ident": "Jegong",
+   "term": "<<제공>>"
+  },
+  {
+   "ident": "Jegong1",
+   "term": "<<제공/1>>"
+  },
+  {
+   "ident": "Jegongdonguidaesangjeongbo",
+   "term": "<<제공동의대상정보>>"
+  },
+  {
+   "ident": "Jedogaeseonyesansahang",
+   "term": "<<제도개선예산사항>>"
+  },
+  {
+   "ident": "Jeyakbateum",
+   "term": "<<제약받음>>"
+  },
+  {
+   "ident": "Jejak",
+   "term": "<<제작>>"
+  },
+  {
+   "ident": "Jejak1",
+   "term": "<<제작/1>>"
+  },
+  {
+   "ident": "Jejogaejo",
+   "term": "<<제조개조>>"
+  },
+  {
+   "ident": "Jejoeop",
+   "term": "<<제조업>>"
+  },
+  {
+   "ident": "Jejoeopso",
+   "term": "<<제조업소>>"
+  },
+  {
+   "ident": "Jejoeopsogaeseol",
+   "term": "<<제조업소개설>>"
+  },
+  {
+   "ident": "Jejoeopsogaeseol3",
+   "term": "<<제조업소개설/3>>"
+  },
+  {
+   "ident": "Jejoeopsotongbowiban",
+   "term": "<<제조업소통보위반>>"
+  },
+  {
+   "ident": "Jejoeopsopyeswaemyeongryeong",
+   "term": "<<제조업소폐쇄명령>>"
+  },
+  {
+   "ident": "Jejoeopyeongwi",
+   "term": "<<제조업영위>>"
+  },
+  {
+   "ident": "Jechulmyeongryeong",
+   "term": "<<제출명령>>"
+  },
+  {
+   "ident": "Jechulmyeongryeong1",
+   "term": "<<제출명령/1>>"
+  },
+  {
+   "ident": "Jogeon",
+   "term": "<<조건>>"
+  },
+  {
+   "ident": "Joryeok",
+   "term": "<<조력>>"
+  },
+  {
+   "ident": "Josageomsa",
+   "term": "<<조사검사>>"
+  },
+  {
+   "ident": "Josagyeolgwaseo",
+   "term": "<<조사결과서>>"
+  },
+  {
+   "ident": "Josagwonhanjeungpyo",
+   "term": "<<조사권한증표>>"
+  },
+  {
+   "ident": "Josayeongu",
+   "term": "<<조사연구>>"
+  },
+  {
+   "ident": "Josayeongupyeonggamokjeok",
+   "term": "<<조사연구평가목적>>"
+  },
+  {
+   "ident": "Josajeolchajeongham",
+   "term": "<<조사절차정함>>"
+  },
+  {
+   "ident": "Joseo",
+   "term": "<<조서>>"
+  },
+  {
+   "ident": "Jose",
+   "term": "<<조세>>"
+  },
+  {
+   "ident": "Josegammyeon",
+   "term": "<<조세감면>>"
+  },
+  {
+   "ident": "Jojikunyeongsahang",
+   "term": "<<조직운영사항>>"
+  },
+  {
+   "ident": "Jojikunyeongpilyosahang",
+   "term": "<<조직운영필요사항>>"
+  },
+  {
+   "ident": "Jochi",
+   "term": "<<조치>>"
+  },
+  {
+   "ident": "Jochi1",
+   "term": "<<조치/1>>"
+  },
+  {
+   "ident": "Jochiganggu",
+   "term": "<<조치강구>>"
+  },
+  {
+   "ident": "Jochiganggu1",
+   "term": "<<조치강구/1>>"
+  },
+  {
+   "ident": "Jonjung",
+   "term": "<<존중>>"
+  },
+  {
+   "ident": "Jonjungbatda",
+   "term": "<<존중받다>>"
+  },
+  {
+   "ident": "Jongsaja",
+   "term": "<<종사자>>"
+  },
+  {
+   "ident": "Jonghapgyehoek",
+   "term": "<<종합계획>>"
+  },
+  {
+   "ident": "Jonghapgyehoekbanyeong",
+   "term": "<<종합계획반영>>"
+  },
+  {
+   "ident": "Jonghapgyehoekbyeongyeong",
+   "term": "<<종합계획변경>>"
+  },
+  {
+   "ident": "Jonghapgyehoekjeongham",
+   "term": "<<종합계획정함>>"
+  },
+  {
+   "ident": "Jonghapgyehoekpohamsahang",
+   "term": "<<종합계획포함사항>>"
+  },
+  {
+   "ident": "Juuigamdokhaetae",
+   "term": "<<주의감독해태>>"
+  },
+  {
+   "ident": "Jutaekbogeupgaeseonsichaek",
+   "term": "<<주택보급개선시책>>"
+  },
+  {
+   "ident": "Jutaekjiwonbiyong",
+   "term": "<<주택지원비용>>"
+  },
+  {
+   "ident": "Junsu",
+   "term": "<<준수>>"
+  },
+  {
+   "ident": "Junyong",
+   "term": "<<준용>>"
+  },
+  {
+   "ident": "Junyonggyujeong",
+   "term": "<<준용규정>>"
+  },
+  {
+   "ident": "Junyongdaesang",
+   "term": "<<준용대상>>"
+  },
+  {
+   "ident": "Junggae",
+   "term": "<<중개>>"
+  },
+  {
+   "ident": "Jungdan",
+   "term": "<<중단>>"
+  },
+  {
+   "ident": "Jungbokbujeongbalgeup",
+   "term": "<<중복부정발급>>"
+  },
+  {
+   "ident": "Jungangsueotongyeoksenteo",
+   "term": "<<중앙수어통역센터>>"
+  },
+  {
+   "ident": "Jungangjangaeingwonikonghogigwan",
+   "term": "<<중앙장애인권익옹호기관>>"
+  },
+  {
+   "ident": "Junganghaengjeonggigwan",
+   "term": "<<중앙행정기관>>"
+  },
+  {
+   "ident": "Junganghaengjeonggigwanjang",
+   "term": "<<중앙행정기관장>>"
+  },
+  {
+   "ident": "Jungjeungjangaein",
+   "term": "<<중증장애인>>"
+  },
+  {
+   "ident": "Jeungin",
+   "term": "<<증인>>"
+  },
+  {
+   "ident": "Jeunginsinroedongseok",
+   "term": "<<증인신뢰동석>>"
+  },
+  {
+   "ident": "Jeunginsinroedongseok4",
+   "term": "<<증인신뢰동석/4>>"
+  },
+  {
+   "ident": "Jeunginsinmun",
+   "term": "<<증인신문>>"
+  },
+  {
+   "ident": "Jeungpyoseoryugyobu",
+   "term": "<<증표서류교부>>"
+  },
+  {
+   "ident": "Jigeup",
+   "term": "<<지급>>"
+  },
+  {
+   "ident": "Jigeupgeungeo",
+   "term": "<<지급근거>>"
+  },
+  {
+   "ident": "Jigeupdaesang",
+   "term": "<<지급대상>>"
+  },
+  {
+   "ident": "Jigeupdaesanggijunbangbeop",
+   "term": "<<지급대상기준방법>>"
+  },
+  {
+   "ident": "Jidogamdok",
+   "term": "<<지도감독>>"
+  },
+  {
+   "ident": "Jibangjachidanche",
+   "term": "<<지방자치단체>>"
+  },
+  {
+   "ident": "Jibangjachidanchewiwonhoeseolchi",
+   "term": "<<지방자치단체위원회설치>>"
+  },
+  {
+   "ident": "Jibangjangaeinbokjiwiwonhoe",
+   "term": "<<지방장애인복지위원회>>"
+  },
+  {
+   "ident": "Jisikgineungseupdeuk",
+   "term": "<<지식기능습득>>"
+  },
+  {
+   "ident": "Jisikgineungseupdeuk1",
+   "term": "<<지식기능습득/1>>"
+  },
+  {
+   "ident": "Jiwon",
+   "term": "<<지원>>"
+  },
+  {
+   "ident": "Jiwon1",
+   "term": "<<지원/1>>"
+  },
+  {
+   "ident": "Jiwongijunbangbeop",
+   "term": "<<지원기준방법>>"
+  },
+  {
+   "ident": "Jiwonsaeop",
+   "term": "<<지원사업>>"
+  },
+  {
+   "ident": "Jiwonseobiseu",
+   "term": "<<지원서비스>>"
+  },
+  {
+   "ident": "Jiwoneopmu",
+   "term": "<<지원업무>>"
+  },
+  {
+   "ident": "Jiwoneopmu1",
+   "term": "<<지원업무/1>>"
+  },
+  {
+   "ident": "Jiwonchamyeo",
+   "term": "<<지원참여>>"
+  },
+  {
+   "ident": "Jijeong",
+   "term": "<<지정>>"
+  },
+  {
+   "ident": "Jijeong1",
+   "term": "<<지정/1>>"
+  },
+  {
+   "ident": "Jijeonggijunbujeokhap",
+   "term": "<<지정기준부적합>>"
+  },
+  {
+   "ident": "Jijeonggijunjeolchawiim",
+   "term": "<<지정기준절차위임>>"
+  },
+  {
+   "ident": "Jijeongchwiso",
+   "term": "<<지정취소>>"
+  },
+  {
+   "ident": "Jikgyechinjok",
+   "term": "<<직계친족>>"
+  },
+  {
+   "ident": "Jikgwon",
+   "term": "<<직권>>"
+  },
+  {
+   "ident": "Jikwon",
+   "term": "<<직원>>"
+  },
+  {
+   "ident": "Jikjeopgyeongyeongsaeop",
+   "term": "<<직접경영사업>>"
+  },
+  {
+   "ident": "Jikjeopsaeopsuhaeng",
+   "term": "<<직접사업수행>>"
+  },
+  {
+   "ident": "Jikjeopsaeopsuhaeng3",
+   "term": "<<직접사업수행/3>>"
+  },
+  {
+   "ident": "Jinrogyoyukjedoganggu",
+   "term": "<<진로교육제도강구>>"
+  },
+  {
+   "ident": "Jinryojaryogyobu",
+   "term": "<<진료자료교부>>"
+  },
+  {
+   "ident": "Jinsuljoryeokin",
+   "term": "<<진술조력인>>"
+  },
+  {
+   "ident": "Jilmun",
+   "term": "<<질문>>"
+  },
+  {
+   "ident": "Jiphaeng",
+   "term": "<<집행>>"
+  },
+  {
+   "ident": "Jiphaengyuye",
+   "term": "<<집행유예>>"
+  },
+  {
+   "ident": "Jiphaengyuyeseongo",
+   "term": "<<집행유예선고>>"
+  },
+  {
+   "ident": "Jiphaengjongryottoneunmyeonje",
+   "term": "<<집행종료또는면제>>"
+  },
+  {
+   "ident": "Jingyeok",
+   "term": "<<징역>>"
+  },
+  {
+   "ident": "Chabyeol",
+   "term": "<<차별>>"
+  },
+  {
+   "ident": "Chabyeol1",
+   "term": "<<차별/1>>"
+  },
+  {
+   "ident": "Chabyeolbatda",
+   "term": "<<차별받다>>"
+  },
+  {
+   "ident": "Chabyeoljeokjigeup",
+   "term": "<<차별적지급>>"
+  },
+  {
+   "ident": "Chamyeo",
+   "term": "<<참여>>"
+  },
+  {
+   "ident": "Chaegwon",
+   "term": "<<채권>>"
+  },
+  {
+   "ident": "Chaegwonja",
+   "term": "<<채권자>>"
+  },
+  {
+   "ident": "Chaeneolbyeol",
+   "term": "<<채널별>>"
+  },
+  {
+   "ident": "Chaeneolbyeol1",
+   "term": "<<채널별/1>>"
+  },
+  {
+   "ident": "Chaemu",
+   "term": "<<채무>>"
+  },
+  {
+   "ident": "Chaekimiteum",
+   "term": "<<책임있음>>"
+  },
+  {
+   "ident": "Cheobang",
+   "term": "<<처방>>"
+  },
+  {
+   "ident": "Cheobangeopneunjejo",
+   "term": "<<처방없는제조>>"
+  },
+  {
+   "ident": "Cheobungijun",
+   "term": "<<처분기준>>"
+  },
+  {
+   "ident": "Cheonggakjangaein",
+   "term": "<<청각장애인>>"
+  },
+  {
+   "ident": "Cheongmun",
+   "term": "<<청문>>"
+  },
+  {
+   "ident": "Cheongmunsilsi",
+   "term": "<<청문실시>>"
+  },
+  {
+   "ident": "Chenapcheobunjingsu",
+   "term": "<<체납처분징수>>"
+  },
+  {
+   "ident": "Chenapcheobunjingsu1",
+   "term": "<<체납처분징수/1>>"
+  },
+  {
+   "ident": "Chokjin",
+   "term": "<<촉진>>"
+  },
+  {
+   "ident": "Chokjin1",
+   "term": "<<촉진/1>>"
+  },
+  {
+   "ident": "Choeuseongoryeo",
+   "term": "<<최우선고려>>"
+  },
+  {
+   "ident": "Choejeogijun",
+   "term": "<<최저기준>>"
+  },
+  {
+   "ident": "Choejeogijunmiyuji",
+   "term": "<<최저기준미유지>>"
+  },
+  {
+   "ident": "Chugabalgeup",
+   "term": "<<추가발급>>"
+  },
+  {
+   "ident": "Chugajosasahang",
+   "term": "<<추가조사사항>>"
+  },
+  {
+   "ident": "Chujinseonggwapyeongga",
+   "term": "<<추진성과평가>>"
+  },
+  {
+   "ident": "Chujinsiljeok",
+   "term": "<<추진실적>>"
+  },
+  {
+   "ident": "Chulseokseolmyeongjaryo",
+   "term": "<<출석설명자료>>"
+  },
+  {
+   "ident": "Chulipgeobu",
+   "term": "<<출입거부>>"
+  },
+  {
+   "ident": "Chulipyocheong",
+   "term": "<<출입요청>>"
+  },
+  {
+   "ident": "Chungjokjochi",
+   "term": "<<충족조치>>"
+  },
+  {
+   "ident": "Chwiso",
+   "term": "<<취소>>"
+  },
+  {
+   "ident": "Chwisohaeyaham",
+   "term": "<<취소해야함>>"
+  },
+  {
+   "ident": "Chwijihaengsa",
+   "term": "<<취지행사>>"
+  },
+  {
+   "ident": "Chingwon",
+   "term": "<<친권>>"
+  },
+  {
+   "ident": "Chingwonja",
+   "term": "<<친권자>>"
+  },
+  {
+   "ident": "Chinjok",
+   "term": "<<친족>>"
+  },
+  {
+   "ident": "Tabeopryeongsimuisahang",
+   "term": "<<타법령심의사항>>"
+  },
+  {
+   "ident": "Tain",
+   "term": "<<타인>>"
+  },
+  {
+   "ident": "Toji",
+   "term": "<<토지>>"
+  },
+  {
+   "ident": "Tongbo",
+   "term": "<<통보>>"
+  },
+  {
+   "ident": "Tongbo1",
+   "term": "<<통보/1>>"
+  },
+  {
+   "ident": "Tongsinsaeopbeopsangdanmal",
+   "term": "<<통신사업법상단말>>"
+  },
+  {
+   "ident": "Tonghayeo",
+   "term": "<<통하여>>"
+  },
+  {
+   "ident": "Teukbyeolsijanggwangyeoksijangteukbyeoljachisijangdojisateukbyeoljachidojisa",
+   "term": "<<특별시장광역시장특별자치시장도지사특별자치도지사>>"
+  },
+  {
+   "ident": "Teukbyeoljachidojisa",
+   "term": "<<특별자치도지사>>"
+  },
+  {
+   "ident": "Teukbyeoljachisijang",
+   "term": "<<특별자치시장>>"
+  },
+  {
+   "ident": "TeukbyeoljachisijangTeukbyeoljachidojisaSijangGunsuGucheongjang",
+   "term": "<<특별자치시장_특별자치도지사_시장_군수_구청장>>"
+  },
+  {
+   "ident": "TeukbyeoljachisijangTeukbyeoljachidojisaSijangGunsuGucheongjang_2",
+   "term": "<<특별자치시장·특별자치도지사·시장·군수·구청장>>"
+  },
+  {
+   "ident": "Teukbyeoljachisijangdeung",
+   "term": "<<특별자치시장등>>"
+  },
+  {
+   "ident": "Teuksugyoyukjeongchaekjojeong",
+   "term": "<<특수교육정책조정>>"
+  },
+  {
+   "ident": "Pamyeonhaeimhaego",
+   "term": "<<파면해임해고>>"
+  },
+  {
+   "ident": "Pyeonuisiseol",
+   "term": "<<편의시설>>"
+  },
+  {
+   "ident": "Pyeonuisiseolseolbi",
+   "term": "<<편의시설설비>>"
+  },
+  {
+   "ident": "Pyeonuisiseoljeongchaek",
+   "term": "<<편의시설정책>>"
+  },
+  {
+   "ident": "Pyeonuijegong",
+   "term": "<<편의제공>>"
+  },
+  {
+   "ident": "Pyeonuijegongnaeyonggijunbangbeop",
+   "term": "<<편의제공내용기준방법>>"
+  },
+  {
+   "ident": "Pyeonuijegongdaesangsiheombeomwi",
+   "term": "<<편의제공대상시험범위>>"
+  },
+  {
+   "ident": "Pyeongdeung",
+   "term": "<<평등>>"
+  },
+  {
+   "ident": "Pyeongsaengbojang1",
+   "term": "<<평생보장/1>>"
+  },
+  {
+   "ident": "Pyeswaemyeongryeong",
+   "term": "<<폐쇄명령>>"
+  },
+  {
+   "ident": "Pyeji",
+   "term": "<<폐지>>"
+  },
+  {
+   "ident": "Pokhaengsanghaehaengwi",
+   "term": "<<폭행상해행위>>"
+  },
+  {
+   "ident": "Pyojibudangsayong",
+   "term": "<<표지부당사용>>"
+  },
+  {
+   "ident": "Pinanyongtongro",
+   "term": "<<피난용통로>>"
+  },
+  {
+   "ident": "Piseongnyeonhugyeonin",
+   "term": "<<피성년후견인>>"
+  },
+  {
+   "ident": "Piseongnyeonhugyeoninja",
+   "term": "<<피성년후견인자>>"
+  },
+  {
+   "ident": "Pihaeja",
+   "term": "<<피해자>>"
+  },
+  {
+   "ident": "Pihaejangaeadongswimteo",
+   "term": "<<피해장애아동쉼터>>"
+  },
+  {
+   "ident": "Pihaejangaein",
+   "term": "<<피해장애인>>"
+  },
+  {
+   "ident": "Pihaejangaeingajeongjiwon",
+   "term": "<<피해장애인가정지원>>"
+  },
+  {
+   "ident": "Pihaejangaeinbohoja",
+   "term": "<<피해장애인보호자>>"
+  },
+  {
+   "ident": "Pihaejangaeinbohoja1",
+   "term": "<<피해장애인보호자/1>>"
+  },
+  {
+   "ident": "Pihaejangaeinbohochiryo",
+   "term": "<<피해장애인보호치료>>"
+  },
+  {
+   "ident": "Pihaejangaeinswimteo",
+   "term": "<<피해장애인쉼터>>"
+  },
+  {
+   "ident": "Pilyobiyong",
+   "term": "<<필요비용>>"
+  },
+  {
+   "ident": "Pilyosahang",
+   "term": "<<필요사항>>"
+  },
+  {
+   "ident": "Pilyoseobiseujosa",
+   "term": "<<필요서비스조사>>"
+  },
+  {
+   "ident": "Pilyojeongchaekganggu",
+   "term": "<<필요정책강구>>"
+  },
+  {
+   "ident": "Pilyojochiganggu",
+   "term": "<<필요조치강구>>"
+  },
+  {
+   "ident": "Pilyoham",
+   "term": "<<필요함>>"
+  },
+  {
+   "ident": "Hakdaebateunjangaein",
+   "term": "<<학대받은장애인>>"
+  },
+  {
+   "ident": "Hakdaebateunjangaeinuibeopjeongdaeriin",
+   "term": "<<학대받은장애인의법정대리인>>"
+  },
+  {
+   "ident": "Hakdaejeongbosiseutem",
+   "term": "<<학대정보시스템>>"
+  },
+  {
+   "ident": "Hakdaejoe",
+   "term": "<<학대죄>>"
+  },
+  {
+   "ident": "Hakdaehaengwi",
+   "term": "<<학대행위>>"
+  },
+  {
+   "ident": "Hanguksueotongyeoksadeung",
+   "term": "<<한국수어통역사등>>"
+  },
+  {
+   "ident": "Hapgyeok",
+   "term": "<<합격>>"
+  },
+  {
+   "ident": "Hapgyeokmuhyo",
+   "term": "<<합격무효>>"
+  },
+  {
+   "ident": "Haedangjibangjachidanche",
+   "term": "<<해당지방자치단체>>"
+  },
+  {
+   "ident": "Haeimyogugeobu",
+   "term": "<<해임요구거부>>"
+  },
+  {
+   "ident": "Haengsa",
+   "term": "<<행사>>"
+  },
+  {
+   "ident": "Haengsahongbosilsinoryeok",
+   "term": "<<행사홍보실시노력>>"
+  },
+  {
+   "ident": "Haengwi",
+   "term": "<<행위>>"
+  },
+  {
+   "ident": "Haengwi2",
+   "term": "<<행위/2>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Haengjeongcheong",
+   "term": "<<행정청>>"
+  },
+  {
+   "ident": "Heogawitakjijeongsuryeong",
+   "term": "<<허가위탁지정수령>>"
+  },
+  {
+   "ident": "Hyeongeumjigeup",
+   "term": "<<현금지급>>"
+  },
+  {
+   "ident": "Hyeonjangsilseupisu",
+   "term": "<<현장실습이수>>"
+  },
+  {
+   "ident": "Hyeonjangjosabanghae",
+   "term": "<<현장조사방해>>"
+  },
+  {
+   "ident": "Hyeonhwangjosa",
+   "term": "<<현황조사>>"
+  },
+  {
+   "ident": "Hyeop",
+   "term": "<<협'>>"
+  },
+  {
+   "ident": "Hyeopryeok",
+   "term": "<<협력>>"
+  },
+  {
+   "ident": "Hyeopryeoknoryeok",
+   "term": "<<협력노력>>"
+  },
+  {
+   "ident": "Hyeopui",
+   "term": "<<협의>>"
+  },
+  {
+   "ident": "Hyeopui1",
+   "term": "<<협의/1>>"
+  },
+  {
+   "ident": "Hyeopjoyocheong",
+   "term": "<<협조요청>>"
+  },
+  {
+   "ident": "Hyeopjoyocheong2",
+   "term": "<<협조요청/2>>"
+  },
+  {
+   "ident": "Hyeopjojiwon",
+   "term": "<<협조지원>>"
+  },
+  {
+   "ident": "Hyeophoe",
+   "term": "<<협회>>"
+  },
+  {
+   "ident": "Hyeong",
+   "term": "<<형>>"
+  },
+  {
+   "ident": "Hyeongsajeolchapihae",
+   "term": "<<형사절차피해>>"
+  },
+  {
+   "ident": "Hyeongjejamae",
+   "term": "<<형제자매>>"
+  },
+  {
+   "ident": "Hongbo",
+   "term": "<<홍보>>"
+  },
+  {
+   "ident": "Hongbo1",
+   "term": "<<홍보/1>>"
+  },
+  {
+   "ident": "Hongbosaeop",
+   "term": "<<홍보사업>>"
+  },
+  {
+   "ident": "HongbosaeopnaeyongbangbeopDaetongryeongryeongwiim",
+   "term": "<<홍보사업내용방법(대통령령위임)>>"
+  },
+  {
+   "ident": "Hongboyeongsang",
+   "term": "<<홍보영상>>"
+  },
+  {
+   "ident": "Hwakbo",
+   "term": "<<확보>>"
+  },
+  {
+   "ident": "Hwakin",
+   "term": "<<확인>>"
+  },
+  {
+   "ident": "Hwakin1",
+   "term": "<<확인/1>>"
+  },
+  {
+   "ident": "Hwansu",
+   "term": "<<환수>>"
+  },
+  {
+   "ident": "Hwansu1",
+   "term": "<<환수/1>>"
+  },
+  {
+   "ident": "Hwansuganeung",
+   "term": "<<환수가능>>"
+  },
+  {
+   "ident": "Hwaldongbojoseobiseujiwon",
+   "term": "<<활동보조서비스지원>>"
+  },
+  {
+   "ident": "Hwaldongjiwongeupyeojiwon",
+   "term": "<<활동지원급여지원>>"
+  },
+  {
+   "ident": "Hwaldongchamyeo",
+   "term": "<<활동참여>>"
+  },
+  {
+   "ident": "Hoebokjochi",
+   "term": "<<회복조치>>"
+  },
+  {
+   "ident": "Hyoyulunyeongjiwon",
+   "term": "<<효율운영지원>>"
+  },
+  {
+   "ident": "Hugyeonin",
+   "term": "<<후견인>>"
+  },
+  {
+   "ident": "Hunryeonbogeupbanganganggu",
+   "term": "<<훈련보급방안강구>>"
+  },
+  {
+   "ident": "Hunryeonbijigeupdaechemulgeon",
+   "term": "<<훈련비지급대체물건>>"
+  },
+  {
+   "ident": "Hunryeonsilsi",
+   "term": "<<훈련실시>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

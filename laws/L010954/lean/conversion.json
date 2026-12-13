@@ -1,0 +1,917 @@
+{
+ "entries": [
+  {
+   "ident": "T1nyeon",
+   "term": "<<1년>>"
+  },
+  {
+   "ident": "T1hoehanjeong",
+   "term": "<<1회한정>>"
+  },
+  {
+   "ident": "T2nyeon",
+   "term": "<<2년>>"
+  },
+  {
+   "ident": "T3nyeon",
+   "term": "<<3년>>"
+  },
+  {
+   "ident": "T4wolmal",
+   "term": "<<4월말>>"
+  },
+  {
+   "ident": "Gamdokjochi",
+   "term": "<<감독조치>>"
+  },
+  {
+   "ident": "Gamdokjochi1",
+   "term": "<<감독조치/1>>"
+  },
+  {
+   "ident": "Gamsa",
+   "term": "<<감사>>"
+  },
+  {
+   "ident": "Gamsa1",
+   "term": "<<감사/1>>"
+  },
+  {
+   "ident": "Gamsajik",
+   "term": "<<감사직>>"
+  },
+  {
+   "ident": "Gaeui",
+   "term": "<<개의>>"
+  },
+  {
+   "ident": "Gaein",
+   "term": "<<개인>>"
+  },
+  {
+   "ident": "Geonmul",
+   "term": "<<건물>>"
+  },
+  {
+   "ident": "Geomsa",
+   "term": "<<검사>>"
+  },
+  {
+   "ident": "Gyeolgyeoksayu",
+   "term": "<<결격사유>>"
+  },
+  {
+   "ident": "Gyeolsanseo",
+   "term": "<<결산서>>"
+  },
+  {
+   "ident": "Gyeolsanseobangsik",
+   "term": "<<결산서방식>>"
+  },
+  {
+   "ident": "Gyeolsanseojakseong",
+   "term": "<<결산서작성>>"
+  },
+  {
+   "ident": "Gyeomjik",
+   "term": "<<겸직>>"
+  },
+  {
+   "ident": "Gyeomjik1",
+   "term": "<<겸직/1>>"
+  },
+  {
+   "ident": "Gyeomjikgyujeongsahang",
+   "term": "<<겸직규정사항>>"
+  },
+  {
+   "ident": "Gyeongbi",
+   "term": "<<경비>>"
+  },
+  {
+   "ident": "Gowiheomimsanbujiwon",
+   "term": "<<고위험임산부지원>>"
+  },
+  {
+   "ident": "Goui",
+   "term": "<<고의>>"
+  },
+  {
+   "ident": "Gouijungdaegwasilunyeongjijang",
+   "term": "<<고의중대과실운영지장>>"
+  },
+  {
+   "ident": "Gonggongbogeonuiryogigwan",
+   "term": "<<공공보건의료기관>>"
+  },
+  {
+   "ident": "Gonggongbogeonuiryoeopmujiwon",
+   "term": "<<공공보건의료업무지원>>"
+  },
+  {
+   "ident": "Gonggonguiryoseondo",
+   "term": "<<공공의료선도>>"
+  },
+  {
+   "ident": "Gonggonguiryohyoyulseong",
+   "term": "<<공공의료효율성>>"
+  },
+  {
+   "ident": "Gongmuwon",
+   "term": "<<공무원>>"
+  },
+  {
+   "ident": "Gwasil",
+   "term": "<<과실>>"
+  },
+  {
+   "ident": "Gwangyehaengjeonggigwanjang",
+   "term": "<<관계행정기관장>>"
+  },
+  {
+   "ident": "Gyoyukgongmuwon",
+   "term": "<<교육공무원>>"
+  },
+  {
+   "ident": "Guseongwon",
+   "term": "<<구성원>>"
+  },
+  {
+   "ident": "Gukga",
+   "term": "<<국가>>"
+  },
+  {
+   "ident": "Gukgagongmuwonbeopgyeolgyeok",
+   "term": "<<국가공무원법결격>>"
+  },
+  {
+   "ident": "Gukripjunganguiryowon",
+   "term": "<<국립중앙의료원>>"
+  },
+  {
+   "ident": "Gukripjunganguiryowonisahoe",
+   "term": "<<국립중앙의료원이사회>>"
+  },
+  {
+   "ident": "Gukmin",
+   "term": "<<국민>>"
+  },
+  {
+   "ident": "Gukmingeongangjeungjin",
+   "term": "<<국민건강증진>>"
+  },
+  {
+   "ident": "Gukmingeongangjeungjingigeum",
+   "term": "<<국민건강증진기금>>"
+  },
+  {
+   "ident": "Gwolwi",
+   "term": "<<궐위>>"
+  },
+  {
+   "ident": "Geunmu",
+   "term": "<<근무>>"
+  },
+  {
+   "ident": "Geumjeon",
+   "term": "<<금전>>"
+  },
+  {
+   "ident": "Gigan",
+   "term": "<<기간>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Gigujikwonseolchi",
+   "term": "<<기구직원설치>>"
+  },
+  {
+   "ident": "Gibugeumunyong",
+   "term": "<<기부금운용>>"
+  },
+  {
+   "ident": "Gibujogeonsiseol",
+   "term": "<<기부조건시설>>"
+  },
+  {
+   "ident": "Gisuljiwon",
+   "term": "<<기술지원>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Noinseongjilhwanyebanggwanri",
+   "term": "<<노인성질환예방관리>>"
+  },
+  {
+   "ident": "Nuseol",
+   "term": "<<누설>>"
+  },
+  {
+   "ident": "Daeumyeondo",
+   "term": "<<다음연도>>"
+  },
+  {
+   "ident": "Danwi",
+   "term": "<<단위>>"
+  },
+  {
+   "ident": "Danche",
+   "term": "<<단체>>"
+  },
+  {
+   "ident": "Daebu",
+   "term": "<<대부>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Daepyo",
+   "term": "<<대표>>"
+  },
+  {
+   "ident": "Daehak",
+   "term": "<<대학>>"
+  },
+  {
+   "ident": "Daehanmingukgukminanim",
+   "term": "<<대한민국국민아님>>"
+  },
+  {
+   "ident": "Doyong",
+   "term": "<<도용>>"
+  },
+  {
+   "ident": "Maenyeon",
+   "term": "<<매년>>"
+  },
+  {
+   "ident": "Maesaeopyeondo",
+   "term": "<<매사업연도>>"
+  },
+  {
+   "ident": "Myeongryeong",
+   "term": "<<명령>>"
+  },
+  {
+   "ident": "Mokjeok",
+   "term": "<<목적>>"
+  },
+  {
+   "ident": "Baleon",
+   "term": "<<발언>>"
+  },
+  {
+   "ident": "Beolgeum",
+   "term": "<<벌금>>"
+  },
+  {
+   "ident": "Beolgeumhyeong",
+   "term": "<<벌금형>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Beopin",
+   "term": "<<법인>>"
+  },
+  {
+   "ident": "Beopingyeok",
+   "term": "<<법인격>>"
+  },
+  {
+   "ident": "Byeongyeong",
+   "term": "<<변경>>"
+  },
+  {
+   "ident": "Byeongyeongsayumyeongsi",
+   "term": "<<변경사유명시>>"
+  },
+  {
+   "ident": "Bogeonbokjibujanggwan",
+   "term": "<<보건복지부장관>>"
+  },
+  {
+   "ident": "Bogeonuiryohyeopryeok",
+   "term": "<<보건의료협력>>"
+  },
+  {
+   "ident": "Bogomyeongryeong",
+   "term": "<<보고명령>>"
+  },
+  {
+   "ident": "Bogomyeongryeong1",
+   "term": "<<보고명령/1>>"
+  },
+  {
+   "ident": "Bonin",
+   "term": "<<본인>>"
+  },
+  {
+   "ident": "Boninuisabandae",
+   "term": "<<본인의사반대>>"
+  },
+  {
+   "ident": "Budeukisayu",
+   "term": "<<부득이사유>>"
+  },
+  {
+   "ident": "Buryeong",
+   "term": "<<부령>>"
+  },
+  {
+   "ident": "Busokbyeongwon",
+   "term": "<<부속병원>>"
+  },
+  {
+   "ident": "Bimil",
+   "term": "<<비밀>>"
+  },
+  {
+   "ident": "Bimilnuseol",
+   "term": "<<비밀누설>>"
+  },
+  {
+   "ident": "Bisanggeun",
+   "term": "<<비상근>>"
+  },
+  {
+   "ident": "Saeop",
+   "term": "<<사업>>"
+  },
+  {
+   "ident": "Saeopgyehoekseo",
+   "term": "<<사업계획서>>"
+  },
+  {
+   "ident": "Saeopgyehoekseojechulmul",
+   "term": "<<사업계획서제출물>>"
+  },
+  {
+   "ident": "Saeopsuhaeng",
+   "term": "<<사업수행>>"
+  },
+  {
+   "ident": "Saeopsuhaeng1",
+   "term": "<<사업수행/1>>"
+  },
+  {
+   "ident": "Saeopsuhaengpilyo",
+   "term": "<<사업수행필요>>"
+  },
+  {
+   "ident": "Saeopyeondo",
+   "term": "<<사업연도>>"
+  },
+  {
+   "ident": "Saeopyeondogaesijeon",
+   "term": "<<사업연도개시전>>"
+  },
+  {
+   "ident": "Saeopjaesangeomsa",
+   "term": "<<사업재산검사>>"
+  },
+  {
+   "ident": "Saeopjaesangeomsa1",
+   "term": "<<사업재산검사/1>>"
+  },
+  {
+   "ident": "Saeopjiwonmokjeok",
+   "term": "<<사업지원목적>>"
+  },
+  {
+   "ident": "Saeophaengham",
+   "term": "<<사업행함>>"
+  },
+  {
+   "ident": "Saeophaengham1",
+   "term": "<<사업행함/1>>"
+  },
+  {
+   "ident": "Sayongsuik",
+   "term": "<<사용수익>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Saeseonim",
+   "term": "<<새선임>>"
+  },
+  {
+   "ident": "Seolripunyeong",
+   "term": "<<설립운영>>"
+  },
+  {
+   "ident": "Sebugijunjeolcha",
+   "term": "<<세부기준절차>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Sosok",
+   "term": "<<소속>>"
+  },
+  {
+   "ident": "Sosokdaehak",
+   "term": "<<소속대학>>"
+  },
+  {
+   "ident": "Sojip",
+   "term": "<<소집>>"
+  },
+  {
+   "ident": "Sojip3",
+   "term": "<<소집/3>>"
+  },
+  {
+   "ident": "Suryeonhunryeon",
+   "term": "<<수련훈련>>"
+  },
+  {
+   "ident": "Suipgeum",
+   "term": "<<수입금>>"
+  },
+  {
+   "ident": "Seungin",
+   "term": "<<승인>>"
+  },
+  {
+   "ident": "Seungingigwan",
+   "term": "<<승인기관>>"
+  },
+  {
+   "ident": "Simsinjangaejikmugonran",
+   "term": "<<심신장애직무곤란>>"
+  },
+  {
+   "ident": "Simuiuigyeol",
+   "term": "<<심의의결>>"
+  },
+  {
+   "ident": "Angeon",
+   "term": "<<안건>>"
+  },
+  {
+   "ident": "Eopmu",
+   "term": "<<업무>>"
+  },
+  {
+   "ident": "Eopmusuhaengpilyo",
+   "term": "<<업무수행필요>>"
+  },
+  {
+   "ident": "Eopmusuhaengpilyoyocheong",
+   "term": "<<업무수행필요요청>>"
+  },
+  {
+   "ident": "Eopmusuhaengpilyoyocheong1",
+   "term": "<<업무수행필요요청/1>>"
+  },
+  {
+   "ident": "Eopmuchujin",
+   "term": "<<업무추진>>"
+  },
+  {
+   "ident": "Yeonim",
+   "term": "<<연임>>"
+  },
+  {
+   "ident": "Yeonimhoetsu",
+   "term": "<<연임횟수>>"
+  },
+  {
+   "ident": "Yesangyeolsan",
+   "term": "<<예산결산>>"
+  },
+  {
+   "ident": "Yesanseo",
+   "term": "<<예산서>>"
+  },
+  {
+   "ident": "Yesanseojechulmul",
+   "term": "<<예산서제출물>>"
+  },
+  {
+   "ident": "Oebuinsa",
+   "term": "<<외부인사>>"
+  },
+  {
+   "ident": "Yocheongbateum",
+   "term": "<<요청받음>>"
+  },
+  {
+   "ident": "Unyeong",
+   "term": "<<운영>>"
+  },
+  {
+   "ident": "Unyeongpyeongga",
+   "term": "<<운영평가>>"
+  },
+  {
+   "ident": "Unyeongpyeonggagijun",
+   "term": "<<운영평가기준>>"
+  },
+  {
+   "ident": "Unyeongpyeonggagijunhangmok",
+   "term": "<<운영평가기준항목>>"
+  },
+  {
+   "ident": "Unyeongpyeonggabujin",
+   "term": "<<운영평가부진>>"
+  },
+  {
+   "ident": "Unyeongpyeonggasilsi",
+   "term": "<<운영평가실시>>"
+  },
+  {
+   "ident": "Wonjang",
+   "term": "<<원장>>"
+  },
+  {
+   "ident": "Wiban",
+   "term": "<<위반>>"
+  },
+  {
+   "ident": "Witaksaeop",
+   "term": "<<위탁사업>>"
+  },
+  {
+   "ident": "Eunggeupuiryosaeopjiwon",
+   "term": "<<응급의료사업지원>>"
+  },
+  {
+   "ident": "Uigyeol",
+   "term": "<<의결>>"
+  },
+  {
+   "ident": "Uigyeol1",
+   "term": "<<의결/1>>"
+  },
+  {
+   "ident": "Uigyeol3",
+   "term": "<<의결/3>>"
+  },
+  {
+   "ident": "Uijang",
+   "term": "<<의장>>"
+  },
+  {
+   "ident": "Uijang3",
+   "term": "<<의장/3>>"
+  },
+  {
+   "ident": "Uihakhanuihakyeongu",
+   "term": "<<의학한의학연구>>"
+  },
+  {
+   "ident": "Isa",
+   "term": "<<이사>>"
+  },
+  {
+   "ident": "Isa1",
+   "term": "<<이사/1>>"
+  },
+  {
+   "ident": "Isawagamsaimmyeong",
+   "term": "<<이사와감사임명>>"
+  },
+  {
+   "ident": "Isajeongsuchanseong",
+   "term": "<<이사정수찬성>>"
+  },
+  {
+   "ident": "Isajeongsuchanseong1",
+   "term": "<<이사정수찬성/1>>"
+  },
+  {
+   "ident": "Isajik",
+   "term": "<<이사직>>"
+  },
+  {
+   "ident": "Isahoe",
+   "term": "<<이사회>>"
+  },
+  {
+   "ident": "Isahoe1",
+   "term": "<<이사회/1>>"
+  },
+  {
+   "ident": "Isahoeguseong",
+   "term": "<<이사회구성>>"
+  },
+  {
+   "ident": "Isahoegwonhansahang",
+   "term": "<<이사회권한사항>>"
+  },
+  {
+   "ident": "Imgi",
+   "term": "<<임기>>"
+  },
+  {
+   "ident": "Imgigaesi",
+   "term": "<<임기개시>>"
+  },
+  {
+   "ident": "Imgijung",
+   "term": "<<임기중>>"
+  },
+  {
+   "ident": "Immyeon",
+   "term": "<<임면>>"
+  },
+  {
+   "ident": "Immyeong",
+   "term": "<<임명>>"
+  },
+  {
+   "ident": "Immyeong1",
+   "term": "<<임명/1>>"
+  },
+  {
+   "ident": "Imsangjinryojichimgaebalbogeup",
+   "term": "<<임상진료지침개발보급>>"
+  },
+  {
+   "ident": "Imwon",
+   "term": "<<임원>>"
+  },
+  {
+   "ident": "Imjikwon",
+   "term": "<<임직원>>"
+  },
+  {
+   "ident": "Jakseong",
+   "term": "<<작성>>"
+  },
+  {
+   "ident": "Jakseong1",
+   "term": "<<작성/1>>"
+  },
+  {
+   "ident": "Jaedanbeopin",
+   "term": "<<재단법인>>"
+  },
+  {
+   "ident": "Jaejeokwiwon",
+   "term": "<<재적위원>>"
+  },
+  {
+   "ident": "Jeondae",
+   "term": "<<전대>>"
+  },
+  {
+   "ident": "Jeondaebateunja",
+   "term": "<<전대받은자>>"
+  },
+  {
+   "ident": "Jeondaebateum",
+   "term": "<<전대받음>>"
+  },
+  {
+   "ident": "Jeondaesahang",
+   "term": "<<전대사항>>"
+  },
+  {
+   "ident": "Jeonggwan",
+   "term": "<<정관>>"
+  },
+  {
+   "ident": "Jeonggwanbyeongyeong",
+   "term": "<<정관변경>>"
+  },
+  {
+   "ident": "Jeonggwanjeongham",
+   "term": "<<정관정함>>"
+  },
+  {
+   "ident": "Jeongbu",
+   "term": "<<정부>>"
+  },
+  {
+   "ident": "Jechul",
+   "term": "<<제출>>"
+  },
+  {
+   "ident": "Jechul1",
+   "term": "<<제출/1>>"
+  },
+  {
+   "ident": "Jechulbangsik",
+   "term": "<<제출방식>>"
+  },
+  {
+   "ident": "Jogeon",
+   "term": "<<조건>>"
+  },
+  {
+   "ident": "Jonghapgamsabogoseo",
+   "term": "<<종합감사보고서>>"
+  },
+  {
+   "ident": "Junyong",
+   "term": "<<준용>>"
+  },
+  {
+   "ident": "Jungdaegwasil",
+   "term": "<<중대과실>>"
+  },
+  {
+   "ident": "Jungyonaeyong",
+   "term": "<<중요내용>>"
+  },
+  {
+   "ident": "Jiwonmokjeok",
+   "term": "<<지원목적>>"
+  },
+  {
+   "ident": "Jihwigamdok",
+   "term": "<<지휘감독>>"
+  },
+  {
+   "ident": "Jikmudaehaeng",
+   "term": "<<직무대행>>"
+  },
+  {
+   "ident": "Jikmusangalgedoem",
+   "term": "<<직무상알게됨>>"
+  },
+  {
+   "ident": "Jikmusangalgedoem1",
+   "term": "<<직무상알게됨/1>>"
+  },
+  {
+   "ident": "Jikmusuhaengbulga",
+   "term": "<<직무수행불가>>"
+  },
+  {
+   "ident": "Jikwon",
+   "term": "<<직원>>"
+  },
+  {
+   "ident": "Jikwonimmyeonbangsik",
+   "term": "<<직원임면방식>>"
+  },
+  {
+   "ident": "Jinryoeopmu",
+   "term": "<<진료업무>>"
+  },
+  {
+   "ident": "Jingyeok",
+   "term": "<<징역>>"
+  },
+  {
+   "ident": "Jingyeokhyeong",
+   "term": "<<징역형>>"
+  },
+  {
+   "ident": "Chonggwal",
+   "term": "<<총괄>>"
+  },
+  {
+   "ident": "Chukjo",
+   "term": "<<축조>>"
+  },
+  {
+   "ident": "Chulseok",
+   "term": "<<출석>>"
+  },
+  {
+   "ident": "Chulseok3",
+   "term": "<<출석/3>>"
+  },
+  {
+   "ident": "Chulyeon",
+   "term": "<<출연>>"
+  },
+  {
+   "ident": "Chulyeongeumyesanyoguseo",
+   "term": "<<출연금예산요구서>>"
+  },
+  {
+   "ident": "Chulyeonbojo",
+   "term": "<<출연보조>>"
+  },
+  {
+   "ident": "Teukjeongjilbyeonggwanri",
+   "term": "<<특정질병관리>>"
+  },
+  {
+   "ident": "Pagyeon",
+   "term": "<<파견>>"
+  },
+  {
+   "ident": "Pagyeon1",
+   "term": "<<파견/1>>"
+  },
+  {
+   "ident": "Poham",
+   "term": "<<포함>>"
+  },
+  {
+   "ident": "Poham1",
+   "term": "<<포함/1>>"
+  },
+  {
+   "ident": "Pilyo",
+   "term": "<<필요>>"
+  },
+  {
+   "ident": "Pilyo2",
+   "term": "<<필요/2>>"
+  },
+  {
+   "ident": "Pilyojochi",
+   "term": "<<필요조치>>"
+  },
+  {
+   "ident": "Haeim",
+   "term": "<<해임>>"
+  },
+  {
+   "ident": "Haeimgeonui",
+   "term": "<<해임건의>>"
+  },
+  {
+   "ident": "Haeimsayu",
+   "term": "<<해임사유>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Heoga",
+   "term": "<<허가>>"
+  },
+  {
+   "ident": "Heoga1",
+   "term": "<<허가/1>>"
+  },
+  {
+   "ident": "Heogabateum",
+   "term": "<<허가받음>>"
+  },
+  {
+   "ident": "Hyeopryeok",
+   "term": "<<협력>>"
+  },
+  {
+   "ident": "Hyeopyakchegyeol",
+   "term": "<<협약체결>>"
+  },
+  {
+   "ident": "Hyeong",
+   "term": "<<형>>"
+  },
+  {
+   "ident": "Hyeongbeop129to132jeokyong",
+   "term": "<<형법129to132적용>>"
+  },
+  {
+   "ident": "Hwanjajinryoyebanggwanri",
+   "term": "<<환자진료예방관리>>"
+  },
+  {
+   "ident": "Hoegyegamsabatda",
+   "term": "<<회계감사받다>>"
+  },
+  {
+   "ident": "Hoegyebeopin",
+   "term": "<<회계법인>>"
+  },
+  {
+   "ident": "Hoegyebujeong",
+   "term": "<<회계부정>>"
+  },
+  {
+   "ident": "Hoegyeyeondo",
+   "term": "<<회계연도>>"
+  },
+  {
+   "ident": "Hoegyeyeondojungeo",
+   "term": "<<회계연도준거>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

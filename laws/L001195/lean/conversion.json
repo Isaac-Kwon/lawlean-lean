@@ -1,0 +1,661 @@
+{
+ "entries": [
+  {
+   "ident": "T100wonmimanjeolsa",
+   "term": "<<100원미만절사>>"
+  },
+  {
+   "ident": "T1manwon",
+   "term": "<<1만원>>"
+  },
+  {
+   "ident": "T1cheonwon",
+   "term": "<<1천원>>"
+  },
+  {
+   "ident": "T1cheonwonmiman",
+   "term": "<<1천원미만>>"
+  },
+  {
+   "ident": "T2cheonwon",
+   "term": "<<2천원>>"
+  },
+  {
+   "ident": "T50manwon",
+   "term": "<<50만원>>"
+  },
+  {
+   "ident": "T5cheonwon",
+   "term": "<<5천원>>"
+  },
+  {
+   "ident": "Gaapryugacheobunsincheong",
+   "term": "<<가압류가처분신청>>"
+  },
+  {
+   "ident": "Gakhamyeongryeonghwakjeong",
+   "term": "<<각하명령확정>>"
+  },
+  {
+   "ident": "Gapsanjeongbulneung",
+   "term": "<<값산정불능>>"
+  },
+  {
+   "ident": "Gyeongjesajeongbyeondong",
+   "term": "<<경제사정변동>>"
+  },
+  {
+   "ident": "Gyesangeumaek",
+   "term": "<<계산금액>>"
+  },
+  {
+   "ident": "Guchejeolcha",
+   "term": "<<구체절차>>"
+  },
+  {
+   "ident": "Geumaekgyuchik",
+   "term": "<<금액규칙>>"
+  },
+  {
+   "ident": "Gigan",
+   "term": "<<기간>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Dareunbeopryulteukbyeolgyujeong",
+   "term": "<<다른법률특별규정>>"
+  },
+  {
+   "ident": "Dapbyeonseo",
+   "term": "<<답변서>>"
+  },
+  {
+   "ident": "Dangsaja",
+   "term": "<<당사자>>"
+  },
+  {
+   "ident": "Dangsaja1",
+   "term": "<<당사자/1>>"
+  },
+  {
+   "ident": "Daebeopwon",
+   "term": "<<대법원>>"
+  },
+  {
+   "ident": "Daebeopwongyuchik",
+   "term": "<<대법원규칙>>"
+  },
+  {
+   "ident": "Daebeopwongyuchikgapjeongham",
+   "term": "<<대법원규칙값정함>>"
+  },
+  {
+   "ident": "Daebeopwongyuchiksanjeonggijun",
+   "term": "<<대법원규칙산정기준>>"
+  },
+  {
+   "ident": "Daebeopwongyuchiksincheongseo",
+   "term": "<<대법원규칙신청서>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daechenapbu",
+   "term": "<<대체납부>>"
+  },
+  {
+   "ident": "Deungroksayongja",
+   "term": "<<등록사용자>>"
+  },
+  {
+   "ident": "Deungbonchobonmunseo",
+   "term": "<<등본초본문서>>"
+  },
+  {
+   "ident": "Deungbonchoboncheonggu",
+   "term": "<<등본초본청구>>"
+  },
+  {
+   "ident": "Deungbonchoboncheonggu1",
+   "term": "<<등본초본청구/1>>"
+  },
+  {
+   "ident": "Myeongryeong",
+   "term": "<<명령>>"
+  },
+  {
+   "ident": "Munseo",
+   "term": "<<문서>>"
+  },
+  {
+   "ident": "Minso402joui3gakha",
+   "term": "<<민소402조의3각하>>"
+  },
+  {
+   "ident": "Minso429jogigak",
+   "term": "<<민소429조기각>>"
+  },
+  {
+   "ident": "Banso",
+   "term": "<<반소>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Beopwon",
+   "term": "<<법원>>"
+  },
+  {
+   "ident": "Byeongyeongjeoninjiaek",
+   "term": "<<변경전인지액>>"
+  },
+  {
+   "ident": "Byeongyeongjeoncheonggu",
+   "term": "<<변경전청구>>"
+  },
+  {
+   "ident": "Byeongyeonghucheonggu",
+   "term": "<<변경후청구>>"
+  },
+  {
+   "ident": "Byeonron",
+   "term": "<<변론>>"
+  },
+  {
+   "ident": "Byeonghap",
+   "term": "<<병합>>"
+  },
+  {
+   "ident": "Byeonghap3",
+   "term": "<<병합/3>>"
+  },
+  {
+   "ident": "Boryugijunmidal",
+   "term": "<<보류기준미달>>"
+  },
+  {
+   "ident": "Bojeong",
+   "term": "<<보정>>"
+  },
+  {
+   "ident": "Bojeongmyeongryeong",
+   "term": "<<보정명령>>"
+  },
+  {
+   "ident": "Bojeongihaeng",
+   "term": "<<보정이행>>"
+  },
+  {
+   "ident": "Bonanso",
+   "term": "<<본안소>>"
+  },
+  {
+   "ident": "Bujeokbeop",
+   "term": "<<부적법>>"
+  },
+  {
+   "ident": "Butim",
+   "term": "<<붙임>>"
+  },
+  {
+   "ident": "Bijaesangwonsosong",
+   "term": "<<비재산권소송>>"
+  },
+  {
+   "ident": "Sageon",
+   "term": "<<사건>>"
+  },
+  {
+   "ident": "Sageonbudeungjaesincheong",
+   "term": "<<사건부등재신청>>"
+  },
+  {
+   "ident": "Saram",
+   "term": "<<사람>>"
+  },
+  {
+   "ident": "Sayongja",
+   "term": "<<사용자>>"
+  },
+  {
+   "ident": "Sanggo",
+   "term": "<<상고>>"
+  },
+  {
+   "ident": "Sanggosimteukryegigak",
+   "term": "<<상고심특례기각>>"
+  },
+  {
+   "ident": "Sanggoiyuseogigannaesanggochwiha",
+   "term": "<<상고이유서기간내상고취하>>"
+  },
+  {
+   "ident": "Sanggojangjechul",
+   "term": "<<상고장제출>>"
+  },
+  {
+   "ident": "Sangso",
+   "term": "<<상소>>"
+  },
+  {
+   "ident": "Sangsojang",
+   "term": "<<상소장>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Sosong",
+   "term": "<<소송>>"
+  },
+  {
+   "ident": "Sosongmokjeokgap",
+   "term": "<<소송목적값>>"
+  },
+  {
+   "ident": "Sosongmokjeokgap2",
+   "term": "<<소송목적값/2>>"
+  },
+  {
+   "ident": "Sosongjeolcha",
+   "term": "<<소송절차>>"
+  },
+  {
+   "ident": "Sosongjeolchauidangsaja",
+   "term": "<<소송절차의당사자>>"
+  },
+  {
+   "ident": "Sojang",
+   "term": "<<소장>>"
+  },
+  {
+   "ident": "Sojang1",
+   "term": "<<소장/1>>"
+  },
+  {
+   "ident": "Sojangdeung",
+   "term": "<<소장등>>"
+  },
+  {
+   "ident": "Sojangbutilinjiaek",
+   "term": "<<소장붙일인지액>>"
+  },
+  {
+   "ident": "Sojangjechul",
+   "term": "<<소장제출>>"
+  },
+  {
+   "ident": "Sojangjechulja",
+   "term": "<<소장제출자>>"
+  },
+  {
+   "ident": "Sojegi",
+   "term": "<<소제기>>"
+  },
+  {
+   "ident": "Sojegidoengeoteurobom",
+   "term": "<<소제기된것으로봄>>"
+  },
+  {
+   "ident": "Su1000",
+   "term": "<<수1000>>"
+  },
+  {
+   "ident": "Sincheong",
+   "term": "<<신청>>"
+  },
+  {
+   "ident": "Sincheongseo",
+   "term": "<<신청서>>"
+  },
+  {
+   "ident": "Sincheongseobutininjiaek",
+   "term": "<<신청서붙인인지액>>"
+  },
+  {
+   "ident": "Sincheongyuhyeong",
+   "term": "<<신청유형>>"
+  },
+  {
+   "ident": "Sincheongin",
+   "term": "<<신청인>>"
+  },
+  {
+   "ident": "Sincheongin1",
+   "term": "<<신청인/1>>"
+  },
+  {
+   "ident": "Sincheongjeopsu",
+   "term": "<<신청접수>>"
+  },
+  {
+   "ident": "Simgeup",
+   "term": "<<심급>>"
+  },
+  {
+   "ident": "Simgeupgeumaekinji",
+   "term": "<<심급금액인지>>"
+  },
+  {
+   "ident": "Simgeupnaechwiha",
+   "term": "<<심급내취하>>"
+  },
+  {
+   "ident": "Wongo",
+   "term": "<<원고>>"
+  },
+  {
+   "ident": "Wongo1",
+   "term": "<<원고/1>>"
+  },
+  {
+   "ident": "Woninsasilbalsaengjaesangwon",
+   "term": "<<원인사실발생재산권>>"
+  },
+  {
+   "ident": "Yuhyeong",
+   "term": "<<유형>>"
+  },
+  {
+   "ident": "Igyeongu",
+   "term": "<<이경우>>"
+  },
+  {
+   "ident": "Ijunginjiaek",
+   "term": "<<이중인지액>>"
+  },
+  {
+   "ident": "Inji",
+   "term": "<<인지>>"
+  },
+  {
+   "ident": "Inji15bae",
+   "term": "<<인지1.5배>>"
+  },
+  {
+   "ident": "Injigyuchikjeopsu",
+   "term": "<<인지규칙접수>>"
+  },
+  {
+   "ident": "Injinapbusahang",
+   "term": "<<인지납부사항>>"
+  },
+  {
+   "ident": "Injibuchakdaesang",
+   "term": "<<인지부착대상>>"
+  },
+  {
+   "ident": "Injibuchakuimu",
+   "term": "<<인지부착의무>>"
+  },
+  {
+   "ident": "Injisanghan",
+   "term": "<<인지상한>>"
+  },
+  {
+   "ident": "Injiaek",
+   "term": "<<인지액>>"
+  },
+  {
+   "ident": "Injiaek1",
+   "term": "<<인지액/1>>"
+  },
+  {
+   "ident": "Injiaekbyeongyeong",
+   "term": "<<인지액변경>>"
+  },
+  {
+   "ident": "Injiaeksanjeong",
+   "term": "<<인지액산정>>"
+  },
+  {
+   "ident": "Injiaekchungjok",
+   "term": "<<인지액충족>>"
+  },
+  {
+   "ident": "Injichagamaek",
+   "term": "<<인지차감액>>"
+  },
+  {
+   "ident": "Injicheombu",
+   "term": "<<인지첨부>>"
+  },
+  {
+   "ident": "Injicheombu1",
+   "term": "<<인지첨부/1>>"
+  },
+  {
+   "ident": "Injicheombuyejeong",
+   "term": "<<인지첨부예정>>"
+  },
+  {
+   "ident": "Injicheopbu",
+   "term": "<<인지첩부>>"
+  },
+  {
+   "ident": "Imsijiwigacheobun",
+   "term": "<<임시지위가처분>>"
+  },
+  {
+   "ident": "Jaesangwon",
+   "term": "<<재산권>>"
+  },
+  {
+   "ident": "Jaesangwonso",
+   "term": "<<재산권소>>"
+  },
+  {
+   "ident": "Jaesim",
+   "term": "<<재심>>"
+  },
+  {
+   "ident": "Jaesimsojang",
+   "term": "<<재심소장>>"
+  },
+  {
+   "ident": "Jaesimsojangjechul",
+   "term": "<<재심소장제출>>"
+  },
+  {
+   "ident": "Jaesiminjiaek",
+   "term": "<<재심인지액>>"
+  },
+  {
+   "ident": "Jaepan",
+   "term": "<<재판>>"
+  },
+  {
+   "ident": "Jaepansanghwahae",
+   "term": "<<재판상화해>>"
+  },
+  {
+   "ident": "Jaepansanghwahaejojeongseongrip",
+   "term": "<<재판상화해조정성립>>"
+  },
+  {
+   "ident": "Jaepanseo",
+   "term": "<<재판서>>"
+  },
+  {
+   "ident": "Jeonjamunseo",
+   "term": "<<전자문서>>"
+  },
+  {
+   "ident": "Jeonjasosong",
+   "term": "<<전자소송>>"
+  },
+  {
+   "ident": "Jeopsuboryu",
+   "term": "<<접수보류>>"
+  },
+  {
+   "ident": "Je1sim",
+   "term": "<<제1심>>"
+  },
+  {
+   "ident": "Je1hanghanggojangoe",
+   "term": "<<제1항항고장외>>"
+  },
+  {
+   "ident": "Je2jogeumaek",
+   "term": "<<제2조금액>>"
+  },
+  {
+   "ident": "Je2johaedang",
+   "term": "<<제2조해당>>"
+  },
+  {
+   "ident": "Je9je10josincheongjaepan",
+   "term": "<<제9제10조신청재판>>"
+  },
+  {
+   "ident": "Jechul",
+   "term": "<<제출>>"
+  },
+  {
+   "ident": "Jechul2",
+   "term": "<<제출/2>>"
+  },
+  {
+   "ident": "Joseo",
+   "term": "<<조서>>"
+  },
+  {
+   "ident": "Joseojunjaesim",
+   "term": "<<조서준재심>>"
+  },
+  {
+   "ident": "Junyongdaesang",
+   "term": "<<준용대상>>"
+  },
+  {
+   "ident": "Junjaesimjoseo",
+   "term": "<<준재심조서>>"
+  },
+  {
+   "ident": "Junhaneunsincheong",
+   "term": "<<준하는신청>>"
+  },
+  {
+   "ident": "Jeunggeo",
+   "term": "<<증거>>"
+  },
+  {
+   "ident": "Jeunggeosincheongseo",
+   "term": "<<증거신청서>>"
+  },
+  {
+   "ident": "Jigeupmyeongryeong",
+   "term": "<<지급명령>>"
+  },
+  {
+   "ident": "Jigeupmyeongryeongsincheongseo",
+   "term": "<<지급명령신청서>>"
+  },
+  {
+   "ident": "Jigeupmyeongryeongsincheongin",
+   "term": "<<지급명령신청인>>"
+  },
+  {
+   "ident": "Jikgwon",
+   "term": "<<직권>>"
+  },
+  {
+   "ident": "Jikgwonbaldongchokgusincheongseo",
+   "term": "<<직권발동촉구신청서>>"
+  },
+  {
+   "ident": "Cheonwoninji",
+   "term": "<<천원인지>>"
+  },
+  {
+   "ident": "Cheonggu",
+   "term": "<<청구>>"
+  },
+  {
+   "ident": "Cheonggugeumaekinji",
+   "term": "<<청구금액인지>>"
+  },
+  {
+   "ident": "Cheonggubyeongyeongsincheongseo",
+   "term": "<<청구변경신청서>>"
+  },
+  {
+   "ident": "Cheonggubyeongyeongsincheongin",
+   "term": "<<청구변경신청인>>"
+  },
+  {
+   "ident": "Cheonggusayubalsaeng",
+   "term": "<<청구사유발생>>"
+  },
+  {
+   "ident": "Cheonggupogiinnak",
+   "term": "<<청구포기인낙>>"
+  },
+  {
+   "ident": "Hanggo",
+   "term": "<<항고>>"
+  },
+  {
+   "ident": "Hanggojang",
+   "term": "<<항고장>>"
+  },
+  {
+   "ident": "Hangso",
+   "term": "<<항소>>"
+  },
+  {
+   "ident": "Hangsosim",
+   "term": "<<항소심>>"
+  },
+  {
+   "ident": "Hangsojangjechul",
+   "term": "<<항소장제출>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Hwahae",
+   "term": "<<화해>>"
+  },
+  {
+   "ident": "Hwahaettoneunjigeupmyeongryeongsincheong",
+   "term": "<<화해또는지급명령신청>>"
+  },
+  {
+   "ident": "Hwahaesincheongseo",
+   "term": "<<화해신청서>>"
+  },
+  {
+   "ident": "Hwahaesincheongin",
+   "term": "<<화해신청인>>"
+  },
+  {
+   "ident": "Hwangeupjeolchagyuchik",
+   "term": "<<환급절차규칙>>"
+  },
+  {
+   "ident": "Hwangeupcheonggu",
+   "term": "<<환급청구>>"
+  },
+  {
+   "ident": "Hwangeupcheonggu1",
+   "term": "<<환급청구/1>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

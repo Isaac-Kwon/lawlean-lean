@@ -1,0 +1,777 @@
+{
+ "entries": [
+  {
+   "ident": "Gaebalbogeup",
+   "term": "<<개발보급>>"
+  },
+  {
+   "ident": "Gaeseol",
+   "term": "<<개설>>"
+  },
+  {
+   "ident": "Gaeseol3",
+   "term": "<<개설/3>>"
+  },
+  {
+   "ident": "Gaeindangpamokjeok",
+   "term": "<<개인당파목적>>"
+  },
+  {
+   "ident": "Geojitbujeongjijeong",
+   "term": "<<거짓부정지정>>"
+  },
+  {
+   "ident": "Gyeongmisahang",
+   "term": "<<경미사항>>"
+  },
+  {
+   "ident": "Gyeongbi",
+   "term": "<<경비>>"
+  },
+  {
+   "ident": "Gyeongbimokjeokoesayong",
+   "term": "<<경비목적외사용>>"
+  },
+  {
+   "ident": "Gyeongbijiwon",
+   "term": "<<경비지원>>"
+  },
+  {
+   "ident": "Gyeongbijiwonganeung",
+   "term": "<<경비지원가능>>"
+  },
+  {
+   "ident": "Godeunggyoyukhakgyo",
+   "term": "<<고등교육학교>>"
+  },
+  {
+   "ident": "Gobal",
+   "term": "<<고발>>"
+  },
+  {
+   "ident": "Gonggonggigwanjang",
+   "term": "<<공공기관장>>"
+  },
+  {
+   "ident": "Gonggongsiseol",
+   "term": "<<공공시설>>"
+  },
+  {
+   "ident": "Gongmuwon",
+   "term": "<<공무원>>"
+  },
+  {
+   "ident": "Gwangyegigwanjang",
+   "term": "<<관계기관장>>"
+  },
+  {
+   "ident": "Gyoyuk",
+   "term": "<<교육>>"
+  },
+  {
+   "ident": "Gyoyukgam",
+   "term": "<<교육감>>"
+  },
+  {
+   "ident": "Gyoyukgwajeong",
+   "term": "<<교육과정>>"
+  },
+  {
+   "ident": "Gyoyukhunryeongwajeong",
+   "term": "<<교육훈련과정>>"
+  },
+  {
+   "ident": "Gyoyukhunryeongigwan",
+   "term": "<<교육훈련기관>>"
+  },
+  {
+   "ident": "Guchesahang",
+   "term": "<<구체사항>>"
+  },
+  {
+   "ident": "Guchesahang1",
+   "term": "<<구체사항/1>>"
+  },
+  {
+   "ident": "Guchuk",
+   "term": "<<구축>>"
+  },
+  {
+   "ident": "Gukga",
+   "term": "<<국가>>"
+  },
+  {
+   "ident": "Gukgagyoyukwiwonhoe",
+   "term": "<<국가교육위원회>>"
+  },
+  {
+   "ident": "Gukgasichaek",
+   "term": "<<국가시책>>"
+  },
+  {
+   "ident": "Gukmin",
+   "term": "<<국민>>"
+  },
+  {
+   "ident": "Gukhoe",
+   "term": "<<국회>>"
+  },
+  {
+   "ident": "Gigan",
+   "term": "<<기간>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Gigwandeung",
+   "term": "<<기관등>>"
+  },
+  {
+   "ident": "Gibongyehoek",
+   "term": "<<기본계획>>"
+  },
+  {
+   "ident": "Gibonsahang",
+   "term": "<<기본사항>>"
+  },
+  {
+   "ident": "Gibonsahangpoham",
+   "term": "<<기본사항포함>>"
+  },
+  {
+   "ident": "Gibonwonchikwiban",
+   "term": "<<기본원칙위반>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Daetongryeongryeongwiim",
+   "term": "<<대통령령위임>>"
+  },
+  {
+   "ident": "Maenyeon",
+   "term": "<<매년>>"
+  },
+  {
+   "ident": "Myeongryeong",
+   "term": "<<명령>>"
+  },
+  {
+   "ident": "Mokjeokgyujeong",
+   "term": "<<목적규정>>"
+  },
+  {
+   "ident": "Banyeong",
+   "term": "<<반영>>"
+  },
+  {
+   "ident": "Banyeongganeung",
+   "term": "<<반영가능>>"
+  },
+  {
+   "ident": "Banyeongnoryeok",
+   "term": "<<반영노력>>"
+  },
+  {
+   "ident": "Banyeonguimu",
+   "term": "<<반영의무>>"
+  },
+  {
+   "ident": "Beopin",
+   "term": "<<법인>>"
+  },
+  {
+   "ident": "Byeongyeong",
+   "term": "<<변경>>"
+  },
+  {
+   "ident": "Byeongyeongdoenjungyosahang",
+   "term": "<<변경된중요사항>>"
+  },
+  {
+   "ident": "Byeongyeongsingomiihaeng",
+   "term": "<<변경신고미이행>>"
+  },
+  {
+   "ident": "Byeongyeongtongbobulihaeng",
+   "term": "<<변경통보불이행>>"
+  },
+  {
+   "ident": "Bujeongjijeong",
+   "term": "<<부정지정>>"
+  },
+  {
+   "ident": "Biwisasil",
+   "term": "<<비위사실>>"
+  },
+  {
+   "ident": "Sagi",
+   "term": "<<사기>>"
+  },
+  {
+   "ident": "Saram",
+   "term": "<<사람>>"
+  },
+  {
+   "ident": "Sajeonhyeopui",
+   "term": "<<사전협의>>"
+  },
+  {
+   "ident": "Sajeonhyeopui1",
+   "term": "<<사전협의/1>>"
+  },
+  {
+   "ident": "Sahoegyoyukgigwan",
+   "term": "<<사회교육기관>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Sangimwiwonhoe",
+   "term": "<<상임위원회>>"
+  },
+  {
+   "ident": "Sangho",
+   "term": "<<상호>>"
+  },
+  {
+   "ident": "Sanghohyeopryeokcheje",
+   "term": "<<상호협력체제>>"
+  },
+  {
+   "ident": "Seonjeong",
+   "term": "<<선정>>"
+  },
+  {
+   "ident": "Seonhaeng",
+   "term": "<<선행>>"
+  },
+  {
+   "ident": "Seolrip",
+   "term": "<<설립>>"
+  },
+  {
+   "ident": "Seolrip1",
+   "term": "<<설립/1>>"
+  },
+  {
+   "ident": "Seolchiunyeonggwonjang",
+   "term": "<<설치운영권장>>"
+  },
+  {
+   "ident": "Seolchiunyeongja",
+   "term": "<<설치운영자>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Su1",
+   "term": "<<수1>>"
+  },
+  {
+   "ident": "Su10",
+   "term": "<<수10>>"
+  },
+  {
+   "ident": "Su11",
+   "term": "<<수11>>"
+  },
+  {
+   "ident": "Su12",
+   "term": "<<수12>>"
+  },
+  {
+   "ident": "Su2",
+   "term": "<<수2>>"
+  },
+  {
+   "ident": "Su3",
+   "term": "<<수3>>"
+  },
+  {
+   "ident": "Su4",
+   "term": "<<수4>>"
+  },
+  {
+   "ident": "Su5",
+   "term": "<<수5>>"
+  },
+  {
+   "ident": "Su6",
+   "term": "<<수6>>"
+  },
+  {
+   "ident": "Su7",
+   "term": "<<수7>>"
+  },
+  {
+   "ident": "Su8",
+   "term": "<<수8>>"
+  },
+  {
+   "ident": "Su9",
+   "term": "<<수9>>"
+  },
+  {
+   "ident": "Suryo",
+   "term": "<<수료>>"
+  },
+  {
+   "ident": "Surip",
+   "term": "<<수립>>"
+  },
+  {
+   "ident": "Susa",
+   "term": "<<수사>>"
+  },
+  {
+   "ident": "Susagigwan",
+   "term": "<<수사기관>>"
+  },
+  {
+   "ident": "Suho",
+   "term": "<<수호>>"
+  },
+  {
+   "ident": "Siseoliyongjeongham",
+   "term": "<<시설이용정함>>"
+  },
+  {
+   "ident": "Sijeongmyeongryeong",
+   "term": "<<시정명령>>"
+  },
+  {
+   "ident": "Sijeongyogu",
+   "term": "<<시정요구>>"
+  },
+  {
+   "ident": "Sijeongyogu1",
+   "term": "<<시정요구/1>>"
+  },
+  {
+   "ident": "Sichaek",
+   "term": "<<시책>>"
+  },
+  {
+   "ident": "Sihaenggyehoek",
+   "term": "<<시행계획>>"
+  },
+  {
+   "ident": "Singo",
+   "term": "<<신고>>"
+  },
+  {
+   "ident": "Singo1",
+   "term": "<<신고/1>>"
+  },
+  {
+   "ident": "Siltaejosa",
+   "term": "<<실태조사>>"
+  },
+  {
+   "ident": "Siltaejosaganeung",
+   "term": "<<실태조사가능>>"
+  },
+  {
+   "ident": "Eopmujeongji",
+   "term": "<<업무정지>>"
+  },
+  {
+   "ident": "Yocheongganeung",
+   "term": "<<요청가능>>"
+  },
+  {
+   "ident": "Wichok",
+   "term": "<<위촉>>"
+  },
+  {
+   "ident": "Uigyeoncheongchwi",
+   "term": "<<의견청취>>"
+  },
+  {
+   "ident": "Iyong",
+   "term": "<<이용>>"
+  },
+  {
+   "ident": "Iyong1",
+   "term": "<<이용/1>>"
+  },
+  {
+   "ident": "Ihaeng",
+   "term": "<<이행>>"
+  },
+  {
+   "ident": "Ihaengbulihaeng",
+   "term": "<<이행불이행>>"
+  },
+  {
+   "ident": "Inga",
+   "term": "<<인가>>"
+  },
+  {
+   "ident": "Jagyeokbuyeo",
+   "term": "<<자격부여>>"
+  },
+  {
+   "ident": "Jagyeokbuyeo1",
+   "term": "<<자격부여/1>>"
+  },
+  {
+   "ident": "Jagyeokbuyeo3",
+   "term": "<<자격부여/3>>"
+  },
+  {
+   "ident": "Jayuminjujeokgibonjilseo",
+   "term": "<<자유민주적기본질서>>"
+  },
+  {
+   "ident": "Jajingonranuisa",
+   "term": "<<자진곤란의사>>"
+  },
+  {
+   "ident": "Jangryeo",
+   "term": "<<장려>>"
+  },
+  {
+   "ident": "Jaegyoyukgwanri",
+   "term": "<<재교육관리>>"
+  },
+  {
+   "ident": "Jaegyoyukgwanri1",
+   "term": "<<재교육관리/1>>"
+  },
+  {
+   "ident": "Jaejeonghaengjeongjiwon",
+   "term": "<<재정행정지원>>"
+  },
+  {
+   "ident": "Jeonnyeondo",
+   "term": "<<전년도>>"
+  },
+  {
+   "ident": "Jeonmungangsa",
+   "term": "<<전문강사>>"
+  },
+  {
+   "ident": "Jeonmungangsajagyeok",
+   "term": "<<전문강사자격>>"
+  },
+  {
+   "ident": "Jeonmungwajeong",
+   "term": "<<전문과정>>"
+  },
+  {
+   "ident": "Jeongdang",
+   "term": "<<정당>>"
+  },
+  {
+   "ident": "Jeongbu",
+   "term": "<<정부>>"
+  },
+  {
+   "ident": "Jeonghangigan",
+   "term": "<<정한기간>>"
+  },
+  {
+   "ident": "Jechul",
+   "term": "<<제출>>"
+  },
+  {
+   "ident": "Joryewiim",
+   "term": "<<조례위임>>"
+  },
+  {
+   "ident": "Jojikunyeongsahang",
+   "term": "<<조직운영사항>>"
+  },
+  {
+   "ident": "Junganghaengjeonggigwanuijang",
+   "term": "<<중앙행정기관의장>>"
+  },
+  {
+   "ident": "Junganghaengjeonggigwanjang",
+   "term": "<<중앙행정기관장>>"
+  },
+  {
+   "ident": "Jungyosahang",
+   "term": "<<중요사항>>"
+  },
+  {
+   "ident": "Jibangjachidanche",
+   "term": "<<지방자치단체>>"
+  },
+  {
+   "ident": "Jibangjachidanchejang",
+   "term": "<<지방자치단체장>>"
+  },
+  {
+   "ident": "Jiyeoksichaeksurip",
+   "term": "<<지역시책수립>>"
+  },
+  {
+   "ident": "Jiyeokjumindaesanggyoyuk",
+   "term": "<<지역주민대상교육>>"
+  },
+  {
+   "ident": "Jiyeokjumindaesanggyoyuk1",
+   "term": "<<지역주민대상교육/1>>"
+  },
+  {
+   "ident": "Jiyeoktongilgyoyuksenteo",
+   "term": "<<지역통일교육센터>>"
+  },
+  {
+   "ident": "Jiyeokteukseong",
+   "term": "<<지역특성>>"
+  },
+  {
+   "ident": "Jiwonganeung",
+   "term": "<<지원가능>>"
+  },
+  {
+   "ident": "Jijeong",
+   "term": "<<지정>>"
+  },
+  {
+   "ident": "Jijeong1",
+   "term": "<<지정/1>>"
+  },
+  {
+   "ident": "Jijeongsiseol",
+   "term": "<<지정시설>>"
+  },
+  {
+   "ident": "Jijeongyogeonchungjok",
+   "term": "<<지정요건충족>>"
+  },
+  {
+   "ident": "Jijeongchwiso",
+   "term": "<<지정취소>>"
+  },
+  {
+   "ident": "Jijeongchwiso1",
+   "term": "<<지정취소/1>>"
+  },
+  {
+   "ident": "Jihyang",
+   "term": "<<지향>>"
+  },
+  {
+   "ident": "Cheongmun",
+   "term": "<<청문>>"
+  },
+  {
+   "ident": "Cheongmun1",
+   "term": "<<청문/1>>"
+  },
+  {
+   "ident": "Cheheomgyoyukgangjwa",
+   "term": "<<체험교육강좌>>"
+  },
+  {
+   "ident": "Chojungdeunghakgyo",
+   "term": "<<초중등학교>>"
+  },
+  {
+   "ident": "Chujinsiljeok",
+   "term": "<<추진실적>>"
+  },
+  {
+   "ident": "Chujinpyeongga",
+   "term": "<<추진평가>>"
+  },
+  {
+   "ident": "Chwiso",
+   "term": "<<취소>>"
+  },
+  {
+   "ident": "Tongilgwan",
+   "term": "<<통일관>>"
+  },
+  {
+   "ident": "Tongilgwanjang",
+   "term": "<<통일관장>>"
+  },
+  {
+   "ident": "Tongilgyoyuk",
+   "term": "<<통일교육>>"
+  },
+  {
+   "ident": "Tongilgyoyukgyeolgwa",
+   "term": "<<통일교육결과>>"
+  },
+  {
+   "ident": "Tongilgyoyukgyehoekhangmok",
+   "term": "<<통일교육계획항목>>"
+  },
+  {
+   "ident": "Tongilgyoyukgyojae",
+   "term": "<<통일교육교재>>"
+  },
+  {
+   "ident": "Tongilgyoyukdaesangja",
+   "term": "<<통일교육대상자>>"
+  },
+  {
+   "ident": "Tongilgyoyukbangbeopdeung",
+   "term": "<<통일교육방법등>>"
+  },
+  {
+   "ident": "Tongilgyoyuksugangyocheong",
+   "term": "<<통일교육수강요청>>"
+  },
+  {
+   "ident": "Tongilgyoyuksugangyocheong1",
+   "term": "<<통일교육수강요청/1>>"
+  },
+  {
+   "ident": "Tongilgyoyuksilsi",
+   "term": "<<통일교육실시>>"
+  },
+  {
+   "ident": "Tongilgyoyuksilsigigwan",
+   "term": "<<통일교육실시기관>>"
+  },
+  {
+   "ident": "Tongilgyoyukwonchikwibae",
+   "term": "<<통일교육원칙위배>>"
+  },
+  {
+   "ident": "Tongilgyoyukwiban",
+   "term": "<<통일교육위반>>"
+  },
+  {
+   "ident": "Tongilgyoyukwiwon",
+   "term": "<<통일교육위원>>"
+  },
+  {
+   "ident": "Tongilgyoyukwiwonjikmu",
+   "term": "<<통일교육위원직무>>"
+  },
+  {
+   "ident": "Tongilgyoyukeulhaneunja",
+   "term": "<<통일교육을하는자>>"
+  },
+  {
+   "ident": "Tongilgyoyukja",
+   "term": "<<통일교육자>>"
+  },
+  {
+   "ident": "Tongilgyoyukjeonmungwajeongsuryo",
+   "term": "<<통일교육전문과정수료>>"
+  },
+  {
+   "ident": "Tongilgyoyukjugan",
+   "term": "<<통일교육주간>>"
+  },
+  {
+   "ident": "Tongilgyoyukjinheungnoryeok",
+   "term": "<<통일교육진흥노력>>"
+  },
+  {
+   "ident": "Tongilgyoyukpilyo",
+   "term": "<<통일교육필요>>"
+  },
+  {
+   "ident": "Tongilgyoyukpilyo1",
+   "term": "<<통일교육필요/1>>"
+  },
+  {
+   "ident": "Tongilgyoyukhaneunja",
+   "term": "<<통일교육하는자>>"
+  },
+  {
+   "ident": "Tongilgyoyukhyeopuihoe",
+   "term": "<<통일교육협의회>>"
+  },
+  {
+   "ident": "Tongilgyoyukhwaldong",
+   "term": "<<통일교육활동>>"
+  },
+  {
+   "ident": "Tongilmunjejisikgyeongheom",
+   "term": "<<통일문제지식경험>>"
+  },
+  {
+   "ident": "Tongilmunjehakgwadeung",
+   "term": "<<통일문제학과등>>"
+  },
+  {
+   "ident": "Tongilbujanggwan",
+   "term": "<<통일부장관>>"
+  },
+  {
+   "ident": "Pyeonghwajeoktongil",
+   "term": "<<평화적통일>>"
+  },
+  {
+   "ident": "Pilyosahang",
+   "term": "<<필요사항>>"
+  },
+  {
+   "ident": "Haechok",
+   "term": "<<해촉>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Haengjeonggigwanjang",
+   "term": "<<행정기관장>>"
+  },
+  {
+   "ident": "Haengjeongjeokjiwon",
+   "term": "<<행정적지원>>"
+  },
+  {
+   "ident": "Hyeopui",
+   "term": "<<협의>>"
+  },
+  {
+   "ident": "Hyeopjoyocheong",
+   "term": "<<협조요청>>"
+  },
+  {
+   "ident": "Hyeopjoyocheongsahang",
+   "term": "<<협조요청사항>>"
+  },
+  {
+   "ident": "Hyeopjojegong",
+   "term": "<<협조제공>>"
+  },
+  {
+   "ident": "Hwaldongsuhaeng",
+   "term": "<<활동수행>>"
+  },
+  {
+   "ident": "Hwalseonghwa",
+   "term": "<<활성화>>"
+  },
+  {
+   "ident": "Hwalseonghwa1",
+   "term": "<<활성화/1>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

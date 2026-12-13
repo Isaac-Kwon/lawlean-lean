@@ -1,0 +1,179 @@
+{
+ "decls": [
+  {
+   "article": "L001213.A1",
+   "human": {
+    "end": 135,
+    "file": "laws/L001213/lean/human.lean",
+    "start": 125
+   },
+   "name": "Lawlean.Sym.L001213.A1.N1",
+   "norm_id": "A1.N1",
+   "pure": {
+    "end": 127,
+    "file": "laws/L001213/lean/pure.lean",
+    "start": 122
+   }
+  },
+  {
+   "article": "L001213.A2",
+   "human": {
+    "end": 147,
+    "file": "laws/L001213/lean/human.lean",
+    "start": 137
+   },
+   "name": "Lawlean.Sym.L001213.A2.N1",
+   "norm_id": "A2.N1",
+   "pure": {
+    "end": 134,
+    "file": "laws/L001213/lean/pure.lean",
+    "start": 129
+   }
+  },
+  {
+   "article": "L001213.A2",
+   "human": {
+    "end": 159,
+    "file": "laws/L001213/lean/human.lean",
+    "start": 149
+   },
+   "name": "Lawlean.Sym.L001213.A2.N2",
+   "norm_id": "A2.N2",
+   "pure": {
+    "end": 141,
+    "file": "laws/L001213/lean/pure.lean",
+    "start": 136
+   }
+  },
+  {
+   "article": "L001213.A3",
+   "human": {
+    "end": 171,
+    "file": "laws/L001213/lean/human.lean",
+    "start": 161
+   },
+   "name": "Lawlean.Sym.L001213.A3.N1",
+   "norm_id": "A3.N1",
+   "pure": {
+    "end": 148,
+    "file": "laws/L001213/lean/pure.lean",
+    "start": 143
+   }
+  },
+  {
+   "article": "L001213",
+   "human": {
+    "end": 214,
+    "file": "laws/L001213/lean/human.lean",
+    "start": 209
+   },
+   "name": "Lawlean.Sym.L001213.A4",
+   "norm_id": "A4",
+   "pure": {
+    "end": 174,
+    "file": "laws/L001213/lean/pure.lean",
+    "start": 171
+   }
+  },
+  {
+   "article": "L001213.A5",
+   "fixes": {
+    "auto_declared": 1,
+    "implicit_exists": 1
+   },
+   "human": {
+    "end": 183,
+    "file": "laws/L001213/lean/human.lean",
+    "start": 173
+   },
+   "name": "Lawlean.Sym.L001213.A5.N1",
+   "norm_id": "A5.N1",
+   "pure": {
+    "end": 155,
+    "file": "laws/L001213/lean/pure.lean",
+    "start": 150
+   }
+  },
+  {
+   "article": "L001213.A6",
+   "fixes": {
+    "arity_variant": 5,
+    "implicit_exists": 1,
+    "shadow": 4
+   },
+   "human": {
+    "end": 195,
+    "file": "laws/L001213/lean/human.lean",
+    "start": 185
+   },
+   "name": "Lawlean.Sym.L001213.A6.N1",
+   "norm_id": "A6.N1",
+   "pure": {
+    "end": 162,
+    "file": "laws/L001213/lean/pure.lean",
+    "start": 157
+   }
+  },
+  {
+   "article": "L001213.A7",
+   "fixes": {
+    "auto_declared": 2
+   },
+   "human": {
+    "end": 207,
+    "file": "laws/L001213/lean/human.lean",
+    "start": 197
+   },
+   "name": "Lawlean.Sym.L001213.A7.N1",
+   "norm_id": "A7.N1",
+   "pure": {
+    "end": 169,
+    "file": "laws/L001213/lean/pure.lean",
+    "start": 164
+   }
+  },
+  {
+   "article": "L001213.A2",
+   "human": {
+    "end": 123,
+    "file": "laws/L001213/lean/human.lean",
+    "start": 121
+   },
+   "name": "Lawlean.Sym.L001213.원격영상재판",
+   "pure": {
+    "end": 120,
+    "file": "laws/L001213/lean/pure.lean",
+    "start": 119
+   }
+  },
+  {
+   "article": "L001213.A2",
+   "human": {
+    "end": 119,
+    "file": "laws/L001213/lean/human.lean",
+    "start": 117
+   },
+   "name": "Lawlean.Sym.L001213.재판관계인",
+   "pure": {
+    "end": 117,
+    "file": "laws/L001213/lean/pure.lean",
+    "start": 116
+   }
+  },
+  {
+   "article": "L001213.A2",
+   "human": {
+    "end": 115,
+    "file": "laws/L001213/lean/human.lean",
+    "start": 113
+   },
+   "name": "Lawlean.Sym.L001213.재판절차참여자",
+   "pure": {
+    "end": 114,
+    "file": "laws/L001213/lean/pure.lean",
+    "start": 113
+   }
+  }
+ ],
+ "schema": "lawlean.lean_index/v1"
+}

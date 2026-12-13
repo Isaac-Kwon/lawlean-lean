@@ -1,0 +1,773 @@
+{
+ "entries": [
+  {
+   "ident": "Gamdokpilyomyeongryeong",
+   "term": "<<감독필요명령>>"
+  },
+  {
+   "ident": "Gamdokpilyoinjeong",
+   "term": "<<감독필요인정>>"
+  },
+  {
+   "ident": "Gaein",
+   "term": "<<개인>>"
+  },
+  {
+   "ident": "Geomsa",
+   "term": "<<검사>>"
+  },
+  {
+   "ident": "Geomsagyeolgwa",
+   "term": "<<검사결과>>"
+  },
+  {
+   "ident": "Geomsagyeolgwatongbo",
+   "term": "<<검사결과통보>>"
+  },
+  {
+   "ident": "Geomsagyeolgwatongbo1",
+   "term": "<<검사결과통보/1>>"
+  },
+  {
+   "ident": "Geomsadaesang",
+   "term": "<<검사대상>>"
+  },
+  {
+   "ident": "Geomsayocheong",
+   "term": "<<검사요청>>"
+  },
+  {
+   "ident": "Geomsayocheong3",
+   "term": "<<검사요청/3>>"
+  },
+  {
+   "ident": "Geomsaja",
+   "term": "<<검사자>>"
+  },
+  {
+   "ident": "Geomsahageham",
+   "term": "<<검사하게함>>"
+  },
+  {
+   "ident": "Gyeolsansonsil",
+   "term": "<<결산손실>>"
+  },
+  {
+   "ident": "Gyeongyeonggeonjeonseonggamdok",
+   "term": "<<경영건전성감독>>"
+  },
+  {
+   "ident": "Gyeongyeonggeonjeonseonggeomsa",
+   "term": "<<경영건전성검사>>"
+  },
+  {
+   "ident": "Gyeongjaengryeokganghwa",
+   "term": "<<경쟁력강화>>"
+  },
+  {
+   "ident": "Goui",
+   "term": "<<고의>>"
+  },
+  {
+   "ident": "Gonggobangbeopsahang",
+   "term": "<<공고방법사항>>"
+  },
+  {
+   "ident": "Gonggongdanche",
+   "term": "<<공공단체>>"
+  },
+  {
+   "ident": "Gongmuwon",
+   "term": "<<공무원>>"
+  },
+  {
+   "ident": "Gongsa",
+   "term": "<<공사>>"
+  },
+  {
+   "ident": "Gongsagamdok",
+   "term": "<<공사감독>>"
+  },
+  {
+   "ident": "Gongsamyeongching",
+   "term": "<<공사명칭>>"
+  },
+  {
+   "ident": "Gongsachaemu",
+   "term": "<<공사채무>>"
+  },
+  {
+   "ident": "Gwangyein",
+   "term": "<<관계인>>"
+  },
+  {
+   "ident": "Gukga",
+   "term": "<<국가>>"
+  },
+  {
+   "ident": "Gukgagyeongjebaljeon",
+   "term": "<<국가경제발전>>"
+  },
+  {
+   "ident": "Geumyunggigwanpoham",
+   "term": "<<금융기관포함>>"
+  },
+  {
+   "ident": "Geumyungwiwonhoe",
+   "term": "<<금융위원회>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Nuseol",
+   "term": "<<누설>>"
+  },
+  {
+   "ident": "Daeri",
+   "term": "<<대리>>"
+  },
+  {
+   "ident": "Daeriin",
+   "term": "<<대리인>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Daetongryeongryeongsahang",
+   "term": "<<대통령령사항>>"
+  },
+  {
+   "ident": "Daetongryeongryeongettara",
+   "term": "<<대통령령에따라>>"
+  },
+  {
+   "ident": "Daehangganeung",
+   "term": "<<대항가능>>"
+  },
+  {
+   "ident": "Deunggi",
+   "term": "<<등기>>"
+  },
+  {
+   "ident": "Deunggipilyosahang",
+   "term": "<<등기필요사항>>"
+  },
+  {
+   "ident": "Deunggihu",
+   "term": "<<등기후>>"
+  },
+  {
+   "ident": "Myeongryeong",
+   "term": "<<명령>>"
+  },
+  {
+   "ident": "Myeongching",
+   "term": "<<명칭>>"
+  },
+  {
+   "ident": "Myeongchingsayong",
+   "term": "<<명칭사용>>"
+  },
+  {
+   "ident": "Myeongchingsayong1",
+   "term": "<<명칭사용/1>>"
+  },
+  {
+   "ident": "Mokjeok",
+   "term": "<<목적>>"
+  },
+  {
+   "ident": "Mulgeon",
+   "term": "<<물건>>"
+  },
+  {
+   "ident": "Balhaengseungin",
+   "term": "<<발행승인>>"
+  },
+  {
+   "ident": "Beolgeum",
+   "term": "<<벌금>>"
+  },
+  {
+   "ident": "Beolgeumhyeong",
+   "term": "<<벌금형>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Beopin",
+   "term": "<<법인>>"
+  },
+  {
+   "ident": "Byeongyeong",
+   "term": "<<변경>>"
+  },
+  {
+   "ident": "Bogoseojechulyogu",
+   "term": "<<보고서제출요구>>"
+  },
+  {
+   "ident": "Bogoseojechulyogu1",
+   "term": "<<보고서제출요구/1>>"
+  },
+  {
+   "ident": "Bojeungganeung",
+   "term": "<<보증가능>>"
+  },
+  {
+   "ident": "Bojeungihaengjunbigeumjeokrip",
+   "term": "<<보증이행준비금적립>>"
+  },
+  {
+   "ident": "Bojeunghaengwi",
+   "term": "<<보증행위>>"
+  },
+  {
+   "ident": "Bojeunghaengwi1",
+   "term": "<<보증행위/1>>"
+  },
+  {
+   "ident": "Bujokgeumaek",
+   "term": "<<부족금액>>"
+  },
+  {
+   "ident": "Bunhal",
+   "term": "<<분할>>"
+  },
+  {
+   "ident": "Bunhal1",
+   "term": "<<분할/1>>"
+  },
+  {
+   "ident": "Bisuiksaeop",
+   "term": "<<비수익사업>>"
+  },
+  {
+   "ident": "Biyongbojo",
+   "term": "<<비용보조>>"
+  },
+  {
+   "ident": "Biyongyungja",
+   "term": "<<비용융자>>"
+  },
+  {
+   "ident": "Saram",
+   "term": "<<사람>>"
+  },
+  {
+   "ident": "Samusosahang",
+   "term": "<<사무소사항>>"
+  },
+  {
+   "ident": "Sajang",
+   "term": "<<사장>>"
+  },
+  {
+   "ident": "Sachae",
+   "term": "<<사채>>"
+  },
+  {
+   "ident": "Sachae1",
+   "term": "<<사채/1>>"
+  },
+  {
+   "ident": "Sachaebalhaeng",
+   "term": "<<사채발행>>"
+  },
+  {
+   "ident": "Sachaebalhaengsahang",
+   "term": "<<사채발행사항>>"
+  },
+  {
+   "ident": "Sachaebalhaengaek",
+   "term": "<<사채발행액>>"
+  },
+  {
+   "ident": "Sachaebalhaengpilyosahang",
+   "term": "<<사채발행필요사항>>"
+  },
+  {
+   "ident": "Sachaewonrigeum",
+   "term": "<<사채원리금>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Seobiseujegong",
+   "term": "<<서비스제공>>"
+  },
+  {
+   "ident": "Seonbak",
+   "term": "<<선박>>"
+  },
+  {
+   "ident": "Seonim",
+   "term": "<<선임>>"
+  },
+  {
+   "ident": "Seonim1",
+   "term": "<<선임/1>>"
+  },
+  {
+   "ident": "Seolrip",
+   "term": "<<설립>>"
+  },
+  {
+   "ident": "Seolrip1",
+   "term": "<<설립/1>>"
+  },
+  {
+   "ident": "Seolripdeunggi",
+   "term": "<<설립등기>>"
+  },
+  {
+   "ident": "Seolripdeunggiham",
+   "term": "<<설립등기함>>"
+  },
+  {
+   "ident": "Seongrip",
+   "term": "<<성립>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Somyeolsihyo",
+   "term": "<<소멸시효>>"
+  },
+  {
+   "ident": "Somyeolsihyowanseong",
+   "term": "<<소멸시효완성>>"
+  },
+  {
+   "ident": "Suniikbalsaeng",
+   "term": "<<순이익발생>>"
+  },
+  {
+   "ident": "Sijeongyogu",
+   "term": "<<시정요구>>"
+  },
+  {
+   "ident": "Sinyongjeongbobeop",
+   "term": "<<신용정보법>>"
+  },
+  {
+   "ident": "Eopmujiphaengsahang",
+   "term": "<<업무집행사항>>"
+  },
+  {
+   "ident": "Eopmuhaengwigwonhan",
+   "term": "<<업무행위권한>>"
+  },
+  {
+   "ident": "Eopmuhaengwigwonhan1",
+   "term": "<<업무행위권한/1>>"
+  },
+  {
+   "ident": "Ojowon",
+   "term": "<<오조원>>"
+  },
+  {
+   "ident": "Yocheong",
+   "term": "<<요청>>"
+  },
+  {
+   "ident": "Wongeum",
+   "term": "<<원금>>"
+  },
+  {
+   "ident": "Wibeopbudanghaengwi",
+   "term": "<<위법부당행위>>"
+  },
+  {
+   "ident": "Witak",
+   "term": "<<위탁>>"
+  },
+  {
+   "ident": "Witak1",
+   "term": "<<위탁/1>>"
+  },
+  {
+   "ident": "Witakeopmu",
+   "term": "<<위탁업무>>"
+  },
+  {
+   "ident": "Uigyeol",
+   "term": "<<의결>>"
+  },
+  {
+   "ident": "I",
+   "term": "<<이>>"
+  },
+  {
+   "ident": "Ibaji",
+   "term": "<<이바지>>"
+  },
+  {
+   "ident": "Isa",
+   "term": "<<이사>>"
+  },
+  {
+   "ident": "Isahoe",
+   "term": "<<이사회>>"
+  },
+  {
+   "ident": "Isahoe1",
+   "term": "<<이사회/1>>"
+  },
+  {
+   "ident": "Isahoesahang",
+   "term": "<<이사회사항>>"
+  },
+  {
+   "ident": "Iwolgyeolsongeum",
+   "term": "<<이월결손금>>"
+  },
+  {
+   "ident": "Iwolgyeolsongeumbojeon",
+   "term": "<<이월결손금보전>>"
+  },
+  {
+   "ident": "Iikjunbigeumjeokrip",
+   "term": "<<이익준비금적립>>"
+  },
+  {
+   "ident": "Ija",
+   "term": "<<이자>>"
+  },
+  {
+   "ident": "Ihaeng",
+   "term": "<<이행>>"
+  },
+  {
+   "ident": "Inga",
+   "term": "<<인가>>"
+  },
+  {
+   "ident": "Inga1",
+   "term": "<<인가/1>>"
+  },
+  {
+   "ident": "Imwonjikwonsahang",
+   "term": "<<임원직원사항>>"
+  },
+  {
+   "ident": "Imjikwon",
+   "term": "<<임직원>>"
+  },
+  {
+   "ident": "Jageum",
+   "term": "<<자금>>"
+  },
+  {
+   "ident": "Jageumjodalpilyo",
+   "term": "<<자금조달필요>>"
+  },
+  {
+   "ident": "Jaryogwanri",
+   "term": "<<자료관리>>"
+  },
+  {
+   "ident": "Jaryosakje",
+   "term": "<<자료삭제>>"
+  },
+  {
+   "ident": "Jaryoyocheong",
+   "term": "<<자료요청>>"
+  },
+  {
+   "ident": "Jaryojegong",
+   "term": "<<자료제공>>"
+  },
+  {
+   "ident": "Jabon",
+   "term": "<<자본>>"
+  },
+  {
+   "ident": "Jabongeum",
+   "term": "<<자본금>>"
+  },
+  {
+   "ident": "Jabongeumdodal",
+   "term": "<<자본금도달>>"
+  },
+  {
+   "ident": "Jabongeumsahang",
+   "term": "<<자본금사항>>"
+  },
+  {
+   "ident": "Jabongeumaek",
+   "term": "<<자본금액>>"
+  },
+  {
+   "ident": "Jabongeumjeonip",
+   "term": "<<자본금전입>>"
+  },
+  {
+   "ident": "Jabonjeokriphapgye",
+   "term": "<<자본적립합계>>"
+  },
+  {
+   "ident": "Jangso",
+   "term": "<<장소>>"
+  },
+  {
+   "ident": "Jaemugeonjeonseong",
+   "term": "<<재무건전성>>"
+  },
+  {
+   "ident": "Jaemugeonjeonseongyujinoryeok",
+   "term": "<<재무건전성유지노력>>"
+  },
+  {
+   "ident": "Jaejeonggyeongjebujanggwan",
+   "term": "<<재정경제부장관>>"
+  },
+  {
+   "ident": "Jaepan",
+   "term": "<<재판>>"
+  },
+  {
+   "ident": "Jaepansanghaengwi",
+   "term": "<<재판상행위>>"
+  },
+  {
+   "ident": "Jaepanoehaengwi",
+   "term": "<<재판외행위>>"
+  },
+  {
+   "ident": "Jeokripgeum",
+   "term": "<<적립금>>"
+  },
+  {
+   "ident": "Jeokripgeumbojeon",
+   "term": "<<적립금보전>>"
+  },
+  {
+   "ident": "Jeonggwan",
+   "term": "<<정관>>"
+  },
+  {
+   "ident": "Jeonggwan1",
+   "term": "<<정관/1>>"
+  },
+  {
+   "ident": "Jeonggwanbangsikjisaseolchi",
+   "term": "<<정관방식지사설치>>"
+  },
+  {
+   "ident": "Jeonggwanbyeongyeongsahang",
+   "term": "<<정관변경사항>>"
+  },
+  {
+   "ident": "Jeonggwanjeongham",
+   "term": "<<정관정함>>"
+  },
+  {
+   "ident": "Jeonggwanpohamsahang",
+   "term": "<<정관포함사항>>"
+  },
+  {
+   "ident": "Jeongbu",
+   "term": "<<정부>>"
+  },
+  {
+   "ident": "Jeongbudeung",
+   "term": "<<정부등>>"
+  },
+  {
+   "ident": "Jeongbubojeon",
+   "term": "<<정부보전>>"
+  },
+  {
+   "ident": "Jeongbuchuljajusik",
+   "term": "<<정부출자주식>>"
+  },
+  {
+   "ident": "Je1hangje3hangoe",
+   "term": "<<제1항제3항외>>"
+  },
+  {
+   "ident": "Je3ja",
+   "term": "<<제3자>>"
+  },
+  {
+   "ident": "Jegongjaryo",
+   "term": "<<제공자료>>"
+  },
+  {
+   "ident": "Jejeong",
+   "term": "<<제정>>"
+  },
+  {
+   "ident": "Jugwon",
+   "term": "<<주권>>"
+  },
+  {
+   "ident": "Judoensamusosojaeji",
+   "term": "<<주된사무소소재지>>"
+  },
+  {
+   "ident": "Jusik",
+   "term": "<<주식>>"
+  },
+  {
+   "ident": "Jusikjongryu",
+   "term": "<<주식종류>>"
+  },
+  {
+   "ident": "Juju",
+   "term": "<<주주>>"
+  },
+  {
+   "ident": "Jujugwonhaengsa",
+   "term": "<<주주권행사>>"
+  },
+  {
+   "ident": "Jujugwonhaengsa2",
+   "term": "<<주주권행사/2>>"
+  },
+  {
+   "ident": "Jujubaedang",
+   "term": "<<주주배당>>"
+  },
+  {
+   "ident": "Jujuchonghoe",
+   "term": "<<주주총회>>"
+  },
+  {
+   "ident": "Jujuchonghoesahang",
+   "term": "<<주주총회사항>>"
+  },
+  {
+   "ident": "Junbigeum",
+   "term": "<<준비금>>"
+  },
+  {
+   "ident": "Jeungpyojesi",
+   "term": "<<증표제시>>"
+  },
+  {
+   "ident": "Jeungpyojesi1",
+   "term": "<<증표제시/1>>"
+  },
+  {
+   "ident": "Jeungpyojinim",
+   "term": "<<증표지님>>"
+  },
+  {
+   "ident": "Jibangjachidanche",
+   "term": "<<지방자치단체>>"
+  },
+  {
+   "ident": "Jisachuljangsoseolchi",
+   "term": "<<지사출장소설치>>"
+  },
+  {
+   "ident": "Jiwon",
+   "term": "<<지원>>"
+  },
+  {
+   "ident": "Jikmusangalgedoem",
+   "term": "<<직무상알게됨>>"
+  },
+  {
+   "ident": "Jiphaeng",
+   "term": "<<집행>>"
+  },
+  {
+   "ident": "Jingyeok",
+   "term": "<<징역>>"
+  },
+  {
+   "ident": "Jingyeokhyeong",
+   "term": "<<징역형>>"
+  },
+  {
+   "ident": "Chaip",
+   "term": "<<차입>>"
+  },
+  {
+   "ident": "Chaip1",
+   "term": "<<차입/1>>"
+  },
+  {
+   "ident": "Chaipgeum",
+   "term": "<<차입금>>"
+  },
+  {
+   "ident": "Cheorisunseo",
+   "term": "<<처리순서>>"
+  },
+  {
+   "ident": "Chulja",
+   "term": "<<출자>>"
+  },
+  {
+   "ident": "Hangukeunhaengbeopjeokyong",
+   "term": "<<한국은행법적용>>"
+  },
+  {
+   "ident": "Hangukhaeyangjinheunggongsa",
+   "term": "<<한국해양진흥공사>>"
+  },
+  {
+   "ident": "Haeyangsusanbujanggwan",
+   "term": "<<해양수산부장관>>"
+  },
+  {
+   "ident": "Haeungieop",
+   "term": "<<해운기업>>"
+  },
+  {
+   "ident": "Haeunsaneop",
+   "term": "<<해운산업>>"
+  },
+  {
+   "ident": "Haeunhangmansaeopja",
+   "term": "<<해운항만사업자>>"
+  },
+  {
+   "ident": "Haeunhangmaneop",
+   "term": "<<해운항만업>>"
+  },
+  {
+   "ident": "Haengwi",
+   "term": "<<행위>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Hyeopui",
+   "term": "<<협의>>"
+  },
+  {
+   "ident": "Hoegyesahang",
+   "term": "<<회계사항>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

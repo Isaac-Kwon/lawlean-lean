@@ -1,0 +1,941 @@
+{
+ "entries": [
+  {
+   "ident": "Gamsa",
+   "term": "<<감사>>"
+  },
+  {
+   "ident": "Gamsa1",
+   "term": "<<감사/1>>"
+  },
+  {
+   "ident": "Geonmul",
+   "term": "<<건물>>"
+  },
+  {
+   "ident": "Geomsa",
+   "term": "<<검사>>"
+  },
+  {
+   "ident": "Geomsagwonhan",
+   "term": "<<검사권한>>"
+  },
+  {
+   "ident": "Geomsayogu",
+   "term": "<<검사요구>>"
+  },
+  {
+   "ident": "Geomsayogu1",
+   "term": "<<검사요구/1>>"
+  },
+  {
+   "ident": "Gyeolsan",
+   "term": "<<결산>>"
+  },
+  {
+   "ident": "Gongdan",
+   "term": "<<공단>>"
+  },
+  {
+   "ident": "Gongdandaepyo",
+   "term": "<<공단대표>>"
+  },
+  {
+   "ident": "Gongdanbeopin",
+   "term": "<<공단법인>>"
+  },
+  {
+   "ident": "Gongdansaeop",
+   "term": "<<공단사업>>"
+  },
+  {
+   "ident": "Gongdansaeopdaesang",
+   "term": "<<공단사업대상>>"
+  },
+  {
+   "ident": "Gongdansaeopchwideuk",
+   "term": "<<공단사업취득>>"
+  },
+  {
+   "ident": "Gongdananinja",
+   "term": "<<공단아닌자>>"
+  },
+  {
+   "ident": "Gongdanwitakeopmuja",
+   "term": "<<공단위탁업무자>>"
+  },
+  {
+   "ident": "Gongdanigeonseol",
+   "term": "<<공단이건설>>"
+  },
+  {
+   "ident": "Gongdanisajang",
+   "term": "<<공단이사장>>"
+  },
+  {
+   "ident": "Gongdanimjikwon",
+   "term": "<<공단임직원>>"
+  },
+  {
+   "ident": "Gongdanjikwon",
+   "term": "<<공단직원>>"
+  },
+  {
+   "ident": "Gongmuwon",
+   "term": "<<공무원>>"
+  },
+  {
+   "ident": "Gongmuwongeomsa",
+   "term": "<<공무원검사>>"
+  },
+  {
+   "ident": "Gwataeryo",
+   "term": "<<과태료>>"
+  },
+  {
+   "ident": "Gwataeryobugwa",
+   "term": "<<과태료부과>>"
+  },
+  {
+   "ident": "Gwataeryojingsu",
+   "term": "<<과태료징수>>"
+  },
+  {
+   "ident": "Gwangyebeopryeongmaeipmyeonje",
+   "term": "<<관계법령매입면제>>"
+  },
+  {
+   "ident": "Gwangyein",
+   "term": "<<관계인>>"
+  },
+  {
+   "ident": "Gyotongpyeonuijeungjin",
+   "term": "<<교통편의증진>>"
+  },
+  {
+   "ident": "Gukga",
+   "term": "<<국가>>"
+  },
+  {
+   "ident": "Gukgagigwan",
+   "term": "<<국가기관>>"
+  },
+  {
+   "ident": "Gukgagigwanye",
+   "term": "<<국가기관예>>"
+  },
+  {
+   "ident": "Gukgacheoldogongdan",
+   "term": "<<국가철도공단>>"
+  },
+  {
+   "ident": "Gukgacheoldogongdanmyeongching",
+   "term": "<<국가철도공단명칭>>"
+  },
+  {
+   "ident": "Gukgacheoldogongdanbeop",
+   "term": "<<국가철도공단법>>"
+  },
+  {
+   "ident": "Gukgo",
+   "term": "<<국고>>"
+  },
+  {
+   "ident": "Gukmin",
+   "term": "<<국민>>"
+  },
+  {
+   "ident": "Gukmingyeongjebaljeon",
+   "term": "<<국민경제발전>>"
+  },
+  {
+   "ident": "Gukyujaesan",
+   "term": "<<국유재산>>"
+  },
+  {
+   "ident": "Gukyujaesansayongryojeomyongryo",
+   "term": "<<국유재산사용료점용료>>"
+  },
+  {
+   "ident": "Guktogyotongbujanggwan",
+   "term": "<<국토교통부장관>>"
+  },
+  {
+   "ident": "Gwonri",
+   "term": "<<권리>>"
+  },
+  {
+   "ident": "Gwonhanboyu",
+   "term": "<<권한보유>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Gibujogeonbusiseol",
+   "term": "<<기부조건부시설>>"
+  },
+  {
+   "ident": "Gitasuipgeum",
+   "term": "<<기타수입금>>"
+  },
+  {
+   "ident": "Napip",
+   "term": "<<납입>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Nuseol",
+   "term": "<<누설>>"
+  },
+  {
+   "ident": "Daeri",
+   "term": "<<대리>>"
+  },
+  {
+   "ident": "Daeriin",
+   "term": "<<대리인>>"
+  },
+  {
+   "ident": "Daebu",
+   "term": "<<대부>>"
+  },
+  {
+   "ident": "Daebu1",
+   "term": "<<대부/1>>"
+  },
+  {
+   "ident": "Daebuheogajogeon",
+   "term": "<<대부허가조건>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daejiphaenggwonhan",
+   "term": "<<대집행권한>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Daetongryeongryeongwiim",
+   "term": "<<대통령령위임>>"
+  },
+  {
+   "ident": "Doyong",
+   "term": "<<도용>>"
+  },
+  {
+   "ident": "Dongsan",
+   "term": "<<동산>>"
+  },
+  {
+   "ident": "Maeipuimu",
+   "term": "<<매입의무>>"
+  },
+  {
+   "ident": "Myeonje",
+   "term": "<<면제>>"
+  },
+  {
+   "ident": "Myeongchingsayong",
+   "term": "<<명칭사용>>"
+  },
+  {
+   "ident": "Mokjeok",
+   "term": "<<목적>>"
+  },
+  {
+   "ident": "Musangdaebuganeung",
+   "term": "<<무상대부가능>>"
+  },
+  {
+   "ident": "Mulgeon",
+   "term": "<<물건>>"
+  },
+  {
+   "ident": "Mingantujasaeop",
+   "term": "<<민간투자사업>>"
+  },
+  {
+   "ident": "Beopryeong",
+   "term": "<<법령>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Beopin",
+   "term": "<<법인>>"
+  },
+  {
+   "ident": "Byeongyeong",
+   "term": "<<변경>>"
+  },
+  {
+   "ident": "Bogoyogu",
+   "term": "<<보고요구>>"
+  },
+  {
+   "ident": "Bogoyogu1",
+   "term": "<<보고요구/1>>"
+  },
+  {
+   "ident": "Bojeon",
+   "term": "<<보전>>"
+  },
+  {
+   "ident": "Bojo",
+   "term": "<<보조>>"
+  },
+  {
+   "ident": "Budongsan",
+   "term": "<<부동산>>"
+  },
+  {
+   "ident": "Budongsanchwideukgonggeupgwanri",
+   "term": "<<부동산취득공급관리>>"
+  },
+  {
+   "ident": "Buryeong",
+   "term": "<<부령>>"
+  },
+  {
+   "ident": "Buisajang",
+   "term": "<<부이사장>>"
+  },
+  {
+   "ident": "Buchae",
+   "term": "<<부채>>"
+  },
+  {
+   "ident": "Bimil",
+   "term": "<<비밀>>"
+  },
+  {
+   "ident": "Bisangimimwon",
+   "term": "<<비상임임원>>"
+  },
+  {
+   "ident": "Saram",
+   "term": "<<사람>>"
+  },
+  {
+   "ident": "Saeop",
+   "term": "<<사업>>"
+  },
+  {
+   "ident": "Saeop2",
+   "term": "<<사업/2>>"
+  },
+  {
+   "ident": "Saeopgyehoek",
+   "term": "<<사업계획>>"
+  },
+  {
+   "ident": "Saeopgwanryeonsaeop",
+   "term": "<<사업관련사업>>"
+  },
+  {
+   "ident": "Saeopsuikgeum",
+   "term": "<<사업수익금>>"
+  },
+  {
+   "ident": "Saeopsuhaeng",
+   "term": "<<사업수행>>"
+  },
+  {
+   "ident": "Saeopsuhaengpilyo",
+   "term": "<<사업수행필요>>"
+  },
+  {
+   "ident": "Saeopsihaeng",
+   "term": "<<사업시행>>"
+  },
+  {
+   "ident": "Saeopettalrim",
+   "term": "<<사업에딸림>>"
+  },
+  {
+   "ident": "Saeopyeondo",
+   "term": "<<사업연도>>"
+  },
+  {
+   "ident": "Saeopwitak",
+   "term": "<<사업위탁>>"
+  },
+  {
+   "ident": "Saeopjeokjeongsuhaeng",
+   "term": "<<사업적정수행>>"
+  },
+  {
+   "ident": "Sayongryo",
+   "term": "<<사용료>>"
+  },
+  {
+   "ident": "Sayongsuikhagehada",
+   "term": "<<사용수익하게하다>>"
+  },
+  {
+   "ident": "Sayongsuikhagehada1",
+   "term": "<<사용수익하게하다/1>>"
+  },
+  {
+   "ident": "Sayongsuikheogabateum",
+   "term": "<<사용수익허가받음>>"
+  },
+  {
+   "ident": "Sajeon",
+   "term": "<<사전>>"
+  },
+  {
+   "ident": "Sahang",
+   "term": "<<사항>>"
+  },
+  {
+   "ident": "Saneopdanjigaebalsaeop",
+   "term": "<<산업단지개발사업>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Sangimisa",
+   "term": "<<상임이사>>"
+  },
+  {
+   "ident": "Sangho",
+   "term": "<<상호>>"
+  },
+  {
+   "ident": "Seonim",
+   "term": "<<선임>>"
+  },
+  {
+   "ident": "Seolripdoem",
+   "term": "<<설립됨>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Seunggyesigipyeonggagijun",
+   "term": "<<승계시기평가기준>>"
+  },
+  {
+   "ident": "Seungin",
+   "term": "<<승인>>"
+  },
+  {
+   "ident": "Siseolgwanri",
+   "term": "<<시설관리>>"
+  },
+  {
+   "ident": "Siseolsayong",
+   "term": "<<시설사용>>"
+  },
+  {
+   "ident": "Siseoljunbigeum",
+   "term": "<<시설준비금>>"
+  },
+  {
+   "ident": "Sijanggunsugucheongjang",
+   "term": "<<시장군수구청장>>"
+  },
+  {
+   "ident": "Sijeongmyeongryeong",
+   "term": "<<시정명령>>"
+  },
+  {
+   "ident": "Sijeongmyeongryeong1",
+   "term": "<<시정명령/1>>"
+  },
+  {
+   "ident": "Eopmu",
+   "term": "<<업무>>"
+  },
+  {
+   "ident": "Eopmugwanryeon",
+   "term": "<<업무관련>>"
+  },
+  {
+   "ident": "Eopmuchonggwal",
+   "term": "<<업무총괄>>"
+  },
+  {
+   "ident": "Yeoksegwongaebal",
+   "term": "<<역세권개발>>"
+  },
+  {
+   "ident": "Yeoksegwongaebal1",
+   "term": "<<역세권개발/1>>"
+  },
+  {
+   "ident": "Yeonggusiseolmul",
+   "term": "<<영구시설물>>"
+  },
+  {
+   "ident": "Yesanan",
+   "term": "<<예산안>>"
+  },
+  {
+   "ident": "Yeoegyujeong",
+   "term": "<<예외규정>>"
+  },
+  {
+   "ident": "Yocheongbateunja",
+   "term": "<<요청받은자>>"
+  },
+  {
+   "ident": "Yocheongbateum",
+   "term": "<<요청받음>>"
+  },
+  {
+   "ident": "Wibanja",
+   "term": "<<위반자>>"
+  },
+  {
+   "ident": "Wibeopbudangsasil",
+   "term": "<<위법부당사실>>"
+  },
+  {
+   "ident": "Wiimsahang",
+   "term": "<<위임사항>>"
+  },
+  {
+   "ident": "Witak",
+   "term": "<<위탁>>"
+  },
+  {
+   "ident": "Witak1",
+   "term": "<<위탁/1>>"
+  },
+  {
+   "ident": "Witakganeungja",
+   "term": "<<위탁가능자>>"
+  },
+  {
+   "ident": "Witakbangbeop",
+   "term": "<<위탁방법>>"
+  },
+  {
+   "ident": "Witaksaeop",
+   "term": "<<위탁사업>>"
+  },
+  {
+   "ident": "Witaksusuryojigeup",
+   "term": "<<위탁수수료지급>>"
+  },
+  {
+   "ident": "Witakseungin",
+   "term": "<<위탁승인>>"
+  },
+  {
+   "ident": "Yungja",
+   "term": "<<융자>>"
+  },
+  {
+   "ident": "Uimu",
+   "term": "<<의무>>"
+  },
+  {
+   "ident": "Isa",
+   "term": "<<이사>>"
+  },
+  {
+   "ident": "Isajang",
+   "term": "<<이사장>>"
+  },
+  {
+   "ident": "Iwolgyeolsongeum",
+   "term": "<<이월결손금>>"
+  },
+  {
+   "ident": "Ingyeseoryu",
+   "term": "<<인계서류>>"
+  },
+  {
+   "ident": "Insu",
+   "term": "<<인수>>"
+  },
+  {
+   "ident": "Immyeon",
+   "term": "<<임면>>"
+  },
+  {
+   "ident": "Imwon",
+   "term": "<<임원>>"
+  },
+  {
+   "ident": "Ingyeogeum",
+   "term": "<<잉여금>>"
+  },
+  {
+   "ident": "Jageum",
+   "term": "<<자금>>"
+  },
+  {
+   "ident": "Jageumjodal",
+   "term": "<<자금조달>>"
+  },
+  {
+   "ident": "Jageumjodal1",
+   "term": "<<자금조달/1>>"
+  },
+  {
+   "ident": "Jageumchaip",
+   "term": "<<자금차입>>"
+  },
+  {
+   "ident": "Jaryoyocheongdaesang",
+   "term": "<<자료요청대상>>"
+  },
+  {
+   "ident": "Jaryojegong",
+   "term": "<<자료제공>>"
+  },
+  {
+   "ident": "Jaryojegongyocheong",
+   "term": "<<자료제공요청>>"
+  },
+  {
+   "ident": "Jasan",
+   "term": "<<자산>>"
+  },
+  {
+   "ident": "Jasanunyeongsuikgeum",
+   "term": "<<자산운영수익금>>"
+  },
+  {
+   "ident": "Jakseong",
+   "term": "<<작성>>"
+  },
+  {
+   "ident": "Janyeoingyeogeum",
+   "term": "<<잔여잉여금>>"
+  },
+  {
+   "ident": "Jangbuseoryusiseolmulgeon",
+   "term": "<<장부서류시설물건>>"
+  },
+  {
+   "ident": "Jaedanbeopin",
+   "term": "<<재단법인>>"
+  },
+  {
+   "ident": "Jaedanbeopingyujeong",
+   "term": "<<재단법인규정>>"
+  },
+  {
+   "ident": "Jaesan",
+   "term": "<<재산>>"
+  },
+  {
+   "ident": "Jaewon",
+   "term": "<<재원>>"
+  },
+  {
+   "ident": "Jaejeongjageum",
+   "term": "<<재정자금>>"
+  },
+  {
+   "ident": "Jaepan",
+   "term": "<<재판>>"
+  },
+  {
+   "ident": "Jaepansanghaengwi",
+   "term": "<<재판상행위>>"
+  },
+  {
+   "ident": "Jaepanoehaengwi",
+   "term": "<<재판외행위>>"
+  },
+  {
+   "ident": "Jeokrip",
+   "term": "<<적립>>"
+  },
+  {
+   "ident": "Jeondae",
+   "term": "<<전대>>"
+  },
+  {
+   "ident": "Jeondae1",
+   "term": "<<전대/1>>"
+  },
+  {
+   "ident": "Jeondaebatda",
+   "term": "<<전대받다>>"
+  },
+  {
+   "ident": "Jeondaeheoga",
+   "term": "<<전대허가>>"
+  },
+  {
+   "ident": "Jeondaeheoga1",
+   "term": "<<전대허가/1>>"
+  },
+  {
+   "ident": "Jeonggwan",
+   "term": "<<정관>>"
+  },
+  {
+   "ident": "Jeonggwaneurojeonghaneunbattara",
+   "term": "<<정관으로정하는바따라>>"
+  },
+  {
+   "ident": "Jeonggwanjeongham",
+   "term": "<<정관정함>>"
+  },
+  {
+   "ident": "Jeongbu",
+   "term": "<<정부>>"
+  },
+  {
+   "ident": "Jeongbuchulyeongeumjigeupgwanrisayong",
+   "term": "<<정부출연금지급관리사용>>"
+  },
+  {
+   "ident": "Je36jowiban",
+   "term": "<<제36조위반>>"
+  },
+  {
+   "ident": "Jesi",
+   "term": "<<제시>>"
+  },
+  {
+   "ident": "Jesi1",
+   "term": "<<제시/1>>"
+  },
+  {
+   "ident": "Jogeon",
+   "term": "<<조건>>"
+  },
+  {
+   "ident": "Judoensamusosojaeji",
+   "term": "<<주된사무소소재지>>"
+  },
+  {
+   "ident": "Junbigeum",
+   "term": "<<준비금>>"
+  },
+  {
+   "ident": "Junyong",
+   "term": "<<준용>>"
+  },
+  {
+   "ident": "Junganghaengjeonggigwanjang",
+   "term": "<<중앙행정기관장>>"
+  },
+  {
+   "ident": "Junganghaengjeonggigwanjanghyeopui",
+   "term": "<<중앙행정기관장협의>>"
+  },
+  {
+   "ident": "Junganghaengjeonggigwanjanghyeopui1",
+   "term": "<<중앙행정기관장협의/1>>"
+  },
+  {
+   "ident": "Jeungpyo",
+   "term": "<<증표>>"
+  },
+  {
+   "ident": "Jidogamdok",
+   "term": "<<지도감독>>"
+  },
+  {
+   "ident": "Jidogamdok1",
+   "term": "<<지도감독/1>>"
+  },
+  {
+   "ident": "Jibangjachidanche",
+   "term": "<<지방자치단체>>"
+  },
+  {
+   "ident": "Jisa",
+   "term": "<<지사>>"
+  },
+  {
+   "ident": "Jiwon",
+   "term": "<<지원>>"
+  },
+  {
+   "ident": "Jikmusangalgedoem",
+   "term": "<<직무상알게됨>>"
+  },
+  {
+   "ident": "Jikwon",
+   "term": "<<직원>>"
+  },
+  {
+   "ident": "Jikjeopgwanryeonbuchae",
+   "term": "<<직접관련부채>>"
+  },
+  {
+   "ident": "Jiphaeng",
+   "term": "<<집행>>"
+  },
+  {
+   "ident": "Jingsu",
+   "term": "<<징수>>"
+  },
+  {
+   "ident": "Jingsu1",
+   "term": "<<징수/1>>"
+  },
+  {
+   "ident": "Jingsudaesanggeumaekjeolcha",
+   "term": "<<징수대상금액절차>>"
+  },
+  {
+   "ident": "Chaipgeum",
+   "term": "<<차입금>>"
+  },
+  {
+   "ident": "Chaipseungin",
+   "term": "<<차입승인>>"
+  },
+  {
+   "ident": "Chaipseunginyocheong",
+   "term": "<<차입승인요청>>"
+  },
+  {
+   "ident": "Chaegwon",
+   "term": "<<채권>>"
+  },
+  {
+   "ident": "Chaemu",
+   "term": "<<채무>>"
+  },
+  {
+   "ident": "Cheobunsunseo",
+   "term": "<<처분순서>>"
+  },
+  {
+   "ident": "Cheoldo",
+   "term": "<<철도>>"
+  },
+  {
+   "ident": "Cheoldomang",
+   "term": "<<철도망>>"
+  },
+  {
+   "ident": "Cheoldosaneopbaljeongibonbeopjeongui",
+   "term": "<<철도산업발전기본법정의>>"
+  },
+  {
+   "ident": "Cheoldosaneopyukseong",
+   "term": "<<철도산업육성>>"
+  },
+  {
+   "ident": "Cheoldosiseol",
+   "term": "<<철도시설>>"
+  },
+  {
+   "ident": "Cheoldosiseolgwanrigwon",
+   "term": "<<철도시설관리권>>"
+  },
+  {
+   "ident": "Cheoldosiseolgwanrigwonseoljeong",
+   "term": "<<철도시설관리권설정>>"
+  },
+  {
+   "ident": "Cheoldosiseolchaegwon",
+   "term": "<<철도시설채권>>"
+  },
+  {
+   "ident": "Cheoldosiseolchaegwonbalhaengjageum",
+   "term": "<<철도시설채권발행자금>>"
+  },
+  {
+   "ident": "Chukjo",
+   "term": "<<축조>>"
+  },
+  {
+   "ident": "Chukjo1",
+   "term": "<<축조/1>>"
+  },
+  {
+   "ident": "Chukjo3",
+   "term": "<<축조/3>>"
+  },
+  {
+   "ident": "Chulyeon",
+   "term": "<<출연>>"
+  },
+  {
+   "ident": "Chulyeon1",
+   "term": "<<출연/1>>"
+  },
+  {
+   "ident": "Chulyeongeumbojogeum",
+   "term": "<<출연금보조금>>"
+  },
+  {
+   "ident": "Chulja",
+   "term": "<<출자>>"
+  },
+  {
+   "ident": "Chulja1",
+   "term": "<<출자/1>>"
+  },
+  {
+   "ident": "Chuljachulyeonsahang",
+   "term": "<<출자출연사항>>"
+  },
+  {
+   "ident": "Tain",
+   "term": "<<타인>>"
+  },
+  {
+   "ident": "Toji",
+   "term": "<<토지>>"
+  },
+  {
+   "ident": "Pogwalseunggye",
+   "term": "<<포괄승계>>"
+  },
+  {
+   "ident": "Pilyosahang",
+   "term": "<<필요사항>>"
+  },
+  {
+   "ident": "Haengwi",
+   "term": "<<행위>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Heogabateum",
+   "term": "<<허가받음>>"
+  },
+  {
+   "ident": "Hyeopryeokchegyeguchuk",
+   "term": "<<협력체계구축>>"
+  },
+  {
+   "ident": "Hyeopui",
+   "term": "<<협의>>"
+  },
+  {
+   "ident": "Hyeopui1",
+   "term": "<<협의/1>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

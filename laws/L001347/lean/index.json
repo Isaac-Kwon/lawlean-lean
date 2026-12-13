@@ -1,0 +1,25 @@
+{
+ "decls": [
+  {
+   "article": "L001347.A1",
+   "fixes": {
+    "auto_declared": 1,
+    "implicit_exists": 1,
+    "shadow": 2
+   },
+   "human": {
+    "end": 42,
+    "file": "laws/L001347/lean/human.lean",
+    "start": 32
+   },
+   "name": "Lawlean.Sym.L001347.A1.N1",
+   "norm_id": "A1.N1",
+   "pure": {
+    "end": 37,
+    "file": "laws/L001347/lean/pure.lean",
+    "start": 32
+   }
+  }
+ ],
+ "schema": "lawlean.lean_index/v1"
+}

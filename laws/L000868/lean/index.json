@@ -1,0 +1,119 @@
+{
+ "decls": [
+  {
+   "article": "L000868.A1",
+   "human": {
+    "end": 104,
+    "file": "laws/L000868/lean/human.lean",
+    "start": 94
+   },
+   "name": "Lawlean.Sym.L000868.A1.N1",
+   "norm_id": "A1.N1",
+   "pure": {
+    "end": 98,
+    "file": "laws/L000868/lean/pure.lean",
+    "start": 93
+   }
+  },
+  {
+   "article": "L000868.A3",
+   "human": {
+    "end": 116,
+    "file": "laws/L000868/lean/human.lean",
+    "start": 106
+   },
+   "name": "Lawlean.Sym.L000868.A3.N1",
+   "norm_id": "A3.N1",
+   "pure": {
+    "end": 105,
+    "file": "laws/L000868/lean/pure.lean",
+    "start": 100
+   }
+  },
+  {
+   "article": "L000868.A3",
+   "human": {
+    "end": 128,
+    "file": "laws/L000868/lean/human.lean",
+    "start": 118
+   },
+   "name": "Lawlean.Sym.L000868.A3.N2",
+   "norm_id": "A3.N2",
+   "pure": {
+    "end": 112,
+    "file": "laws/L000868/lean/pure.lean",
+    "start": 107
+   }
+  },
+  {
+   "article": "L000868.A4",
+   "fixes": {
+    "shadow": 1
+   },
+   "human": {
+    "end": 140,
+    "file": "laws/L000868/lean/human.lean",
+    "start": 130
+   },
+   "name": "Lawlean.Sym.L000868.A4.N1",
+   "norm_id": "A4.N1",
+   "pure": {
+    "end": 119,
+    "file": "laws/L000868/lean/pure.lean",
+    "start": 114
+   }
+  },
+  {
+   "article": "L000868.A4",
+   "fixes": {
+    "shadow": 1
+   },
+   "human": {
+    "end": 152,
+    "file": "laws/L000868/lean/human.lean",
+    "start": 142
+   },
+   "name": "Lawlean.Sym.L000868.A4.N2",
+   "norm_id": "A4.N2",
+   "pure": {
+    "end": 126,
+    "file": "laws/L000868/lean/pure.lean",
+    "start": 121
+   }
+  },
+  {
+   "article": "L000868.A5",
+   "fixes": {
+    "arity_variant": 1,
+    "implicit_exists": 2
+   },
+   "human": {
+    "end": 164,
+    "file": "laws/L000868/lean/human.lean",
+    "start": 154
+   },
+   "name": "Lawlean.Sym.L000868.A5.N1",
+   "norm_id": "A5.N1",
+   "pure": {
+    "end": 133,
+    "file": "laws/L000868/lean/pure.lean",
+    "start": 128
+   }
+  },
+  {
+   "article": "L000868.A2",
+   "human": {
+    "end": 92,
+    "file": "laws/L000868/lean/human.lean",
+    "start": 90
+   },
+   "name": "Lawlean.Sym.L000868.도서벽지",
+   "pure": {
+    "end": 91,
+    "file": "laws/L000868/lean/pure.lean",
+    "start": 90
+   }
+  }
+ ],
+ "schema": "lawlean.lean_index/v1"
+}

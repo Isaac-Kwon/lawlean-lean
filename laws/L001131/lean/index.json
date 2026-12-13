@@ -1,0 +1,209 @@
+{
+ "decls": [
+  {
+   "article": "L001131.A1",
+   "fixes": {
+    "constant_arg": 2
+   },
+   "human": {
+    "end": 186,
+    "file": "laws/L001131/lean/human.lean",
+    "start": 176
+   },
+   "name": "Lawlean.Sym.L001131.A1.N1",
+   "norm_id": "A1.N1",
+   "pure": {
+    "end": 177,
+    "file": "laws/L001131/lean/pure.lean",
+    "start": 172
+   }
+  },
+  {
+   "article": "L001131.A3",
+   "fixes": {
+    "arity_variant": 1,
+    "auto_declared": 3
+   },
+   "human": {
+    "end": 200,
+    "file": "laws/L001131/lean/human.lean",
+    "start": 188
+   },
+   "name": "Lawlean.Sym.L001131.A3.N2",
+   "norm_id": "A3.N2",
+   "pure": {
+    "end": 185,
+    "file": "laws/L001131/lean/pure.lean",
+    "start": 179
+   }
+  },
+  {
+   "article": "L001131.A4",
+   "fixes": {
+    "arity_variant": 2
+   },
+   "human": {
+    "end": 214,
+    "file": "laws/L001131/lean/human.lean",
+    "start": 202
+   },
+   "name": "Lawlean.Sym.L001131.A4.N1",
+   "norm_id": "A4.N1",
+   "pure": {
+    "end": 193,
+    "file": "laws/L001131/lean/pure.lean",
+    "start": 187
+   }
+  },
+  {
+   "article": "L001131.A4",
+   "fixes": {
+    "auto_declared": 1,
+    "implicit_exists": 1
+   },
+   "human": {
+    "end": 226,
+    "file": "laws/L001131/lean/human.lean",
+    "start": 216
+   },
+   "name": "Lawlean.Sym.L001131.A4.N3",
+   "norm_id": "A4.N3",
+   "pure": {
+    "end": 200,
+    "file": "laws/L001131/lean/pure.lean",
+    "start": 195
+   }
+  },
+  {
+   "article": "L001131.A5",
+   "fixes": {
+    "implicit_exists": 2
+   },
+   "human": {
+    "end": 250,
+    "file": "laws/L001131/lean/human.lean",
+    "start": 242
+   },
+   "name": "Lawlean.Sym.L001131.A5.P1",
+   "norm_id": "A5.P1",
+   "pure": {
+    "end": 215,
+    "file": "laws/L001131/lean/pure.lean",
+    "start": 210
+   }
+  },
+  {
+   "article": "L001131.A5",
+   "fixes": {
+    "auto_declared": 1,
+    "implicit_exists": 2
+   },
+   "human": {
+    "end": 260,
+    "file": "laws/L001131/lean/human.lean",
+    "start": 252
+   },
+   "name": "Lawlean.Sym.L001131.A5.P2",
+   "norm_id": "A5.P2",
+   "pure": {
+    "end": 222,
+    "file": "laws/L001131/lean/pure.lean",
+    "start": 217
+   }
+  },
+  {
+   "article": "L001131.A5",
+   "fixes": {
+    "implicit_exists": 1
+   },
+   "human": {
+    "end": 270,
+    "file": "laws/L001131/lean/human.lean",
+    "start": 262
+   },
+   "name": "Lawlean.Sym.L001131.A5.P3",
+   "norm_id": "A5.P3",
+   "pure": {
+    "end": 229,
+    "file": "laws/L001131/lean/pure.lean",
+    "start": 224
+   }
+  },
+  {
+   "article": "L001131.A6",
+   "fixes": {
+    "arity_variant": 2,
+    "auto_declared": 1
+   },
+   "human": {
+    "end": 240,
+    "file": "laws/L001131/lean/human.lean",
+    "start": 228
+   },
+   "name": "Lawlean.Sym.L001131.A6.N1",
+   "norm_id": "A6.N1",
+   "pure": {
+    "end": 208,
+    "file": "laws/L001131/lean/pure.lean",
+    "start": 202
+   }
+  },
+  {
+   "article": "L001131",
+   "human": {
+    "end": 166,
+    "file": "laws/L001131/lean/human.lean",
+    "start": 164
+   },
+   "name": "Lawlean.Sym.L001131.교통사고",
+   "pure": {
+    "end": 164,
+    "file": "laws/L001131/lean/pure.lean",
+    "start": 163
+   }
+  },
+  {
+   "article": "L001131.A4",
+   "human": {
+    "end": 170,
+    "file": "laws/L001131/lean/human.lean",
+    "start": 168
+   },
+   "name": "Lawlean.Sym.L001131.보험또는공제",
+   "pure": {
+    "end": 167,
+    "file": "laws/L001131/lean/pure.lean",
+    "start": 166
+   }
+  },
+  {
+   "article": "L001131.A6",
+   "human": {
+    "end": 174,
+    "file": "laws/L001131/lean/human.lean",
+    "start": 172
+   },
+   "name": "Lawlean.Sym.L001131.양벌",
+   "pure": {
+    "end": 170,
+    "file": "laws/L001131/lean/pure.lean",
+    "start": 169
+   }
+  },
+  {
+   "article": "L001131",
+   "human": {
+    "end": 34,
+    "file": "laws/L001131/lean/human.lean",
+    "start": 33
+   },
+   "name": "Lawlean.Sym.L001131.차",
+   "pure": {
+    "end": 33,
+    "file": "laws/L001131/lean/pure.lean",
+    "start": 33
+   }
+  }
+ ],
+ "schema": "lawlean.lean_index/v1"
+}

@@ -1,0 +1,965 @@
+{
+ "entries": [
+  {
+   "ident": "Geomsa",
+   "term": "<<검사>>"
+  },
+  {
+   "ident": "Geomsagongmuwon",
+   "term": "<<검사공무원>>"
+  },
+  {
+   "ident": "Geomsahageham",
+   "term": "<<검사하게함>>"
+  },
+  {
+   "ident": "Geomsahageham1",
+   "term": "<<검사하게함/1>>"
+  },
+  {
+   "ident": "Gyeolgwatongbo",
+   "term": "<<결과통보>>"
+  },
+  {
+   "ident": "Gyeolgwatongbo1",
+   "term": "<<결과통보/1>>"
+  },
+  {
+   "ident": "Gyeolsanbogoseo",
+   "term": "<<결산보고서>>"
+  },
+  {
+   "ident": "Gyeoljeong",
+   "term": "<<결정>>"
+  },
+  {
+   "ident": "Gyeoljeongeiuiiteum",
+   "term": "<<결정에이의있음>>"
+  },
+  {
+   "ident": "Gyeonggwa5nyeon",
+   "term": "<<경과5년>>"
+  },
+  {
+   "ident": "Gosi",
+   "term": "<<고시>>"
+  },
+  {
+   "ident": "Gonggogiganjongryo",
+   "term": "<<공고기간종료>>"
+  },
+  {
+   "ident": "Gonggottoneuntongbo",
+   "term": "<<공고또는통보>>"
+  },
+  {
+   "ident": "Gongmuwon",
+   "term": "<<공무원>>"
+  },
+  {
+   "ident": "Gongyu",
+   "term": "<<공유>>"
+  },
+  {
+   "ident": "Gongyusumyeonjeomyongsayongheoga",
+   "term": "<<공유수면점용사용허가>>"
+  },
+  {
+   "ident": "Gwangyein",
+   "term": "<<관계인>>"
+  },
+  {
+   "ident": "Gwangyejunganghaengjeonggigwan",
+   "term": "<<관계중앙행정기관>>"
+  },
+  {
+   "ident": "Gwangyehaengjeonggigwanhyeopui",
+   "term": "<<관계행정기관협의>>"
+  },
+  {
+   "ident": "Gwanhal",
+   "term": "<<관할>>"
+  },
+  {
+   "ident": "Gwanhalsoeumsiltaejosapilyo",
+   "term": "<<관할소음실태조사필요>>"
+  },
+  {
+   "ident": "Gwanhaljijachejang",
+   "term": "<<관할지자체장>>"
+  },
+  {
+   "ident": "Guseong",
+   "term": "<<구성>>"
+  },
+  {
+   "ident": "Guseongsusanghan",
+   "term": "<<구성수상한>>"
+  },
+  {
+   "ident": "Guseongunyeonggyujeong",
+   "term": "<<구성운영규정>>"
+  },
+  {
+   "ident": "Guseongunyeongsahang",
+   "term": "<<구성운영사항>>"
+  },
+  {
+   "ident": "Guseongwonsusanghan",
+   "term": "<<구성원수상한>>"
+  },
+  {
+   "ident": "Guyeokjijeonggijun",
+   "term": "<<구역지정기준>>"
+  },
+  {
+   "ident": "Gukga",
+   "term": "<<국가>>"
+  },
+  {
+   "ident": "Gukbangburyeongbangbeop",
+   "term": "<<국방부령방법>>"
+  },
+  {
+   "ident": "Gukbangburyeongjeongham",
+   "term": "<<국방부령정함>>"
+  },
+  {
+   "ident": "Gukbangbujanggwan",
+   "term": "<<국방부장관>>"
+  },
+  {
+   "ident": "Gukbangbujanggwangwonhan",
+   "term": "<<국방부장관권한>>"
+  },
+  {
+   "ident": "Gukbangbuchagwan",
+   "term": "<<국방부차관>>"
+  },
+  {
+   "ident": "Guktogyotongbujanggwan",
+   "term": "<<국토교통부장관>>"
+  },
+  {
+   "ident": "Gunsagyeoksiseol",
+   "term": "<<군사격시설>>"
+  },
+  {
+   "ident": "Gunsagyeokjang",
+   "term": "<<군사격장>>"
+  },
+  {
+   "ident": "Gunsagibanjoseong",
+   "term": "<<군사기반조성>>"
+  },
+  {
+   "ident": "Gunyongbihaengjang",
+   "term": "<<군용비행장>>"
+  },
+  {
+   "ident": "Gunyongbihaengjangmitgunsagyeokjangunyong",
+   "term": "<<군용비행장및군사격장운용>>"
+  },
+  {
+   "ident": "Gunyonghanggonggi",
+   "term": "<<군용항공기>>"
+  },
+  {
+   "ident": "Gunyonghanggonggijeongui",
+   "term": "<<군용항공기정의>>"
+  },
+  {
+   "ident": "Gwonri",
+   "term": "<<권리>>"
+  },
+  {
+   "ident": "Gwonrigwisok",
+   "term": "<<권리귀속>>"
+  },
+  {
+   "ident": "Gwonhanilbu",
+   "term": "<<권한일부>>"
+  },
+  {
+   "ident": "Gwonhanjeungpyo",
+   "term": "<<권한증표>>"
+  },
+  {
+   "ident": "Gigan",
+   "term": "<<기간>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Gibongyehoek",
+   "term": "<<기본계획>>"
+  },
+  {
+   "ident": "Gibongyehoekeulsuriphalttae",
+   "term": "<<기본계획을수립할때>>"
+  },
+  {
+   "ident": "Gibonbanghyang",
+   "term": "<<기본방향>>"
+  },
+  {
+   "ident": "Giyeo",
+   "term": "<<기여>>"
+  },
+  {
+   "ident": "Gihan",
+   "term": "<<기한>>"
+  },
+  {
+   "ident": "Gihannaenapbu",
+   "term": "<<기한내납부>>"
+  },
+  {
+   "ident": "Gihueneojihwangyeongbujanggwan",
+   "term": "<<기후에너지환경부장관>>"
+  },
+  {
+   "ident": "Naeboim",
+   "term": "<<내보임>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daechaekjaewon",
+   "term": "<<대책재원>>"
+  },
+  {
+   "ident": "Daechaekjaewon1",
+   "term": "<<대책재원/1>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Dorojeomyongheoga",
+   "term": "<<도로점용허가>>"
+  },
+  {
+   "ident": "Domyeon",
+   "term": "<<도면>>"
+  },
+  {
+   "ident": "Dongui",
+   "term": "<<동의>>"
+  },
+  {
+   "ident": "Donguiseojechul",
+   "term": "<<동의서제출>>"
+  },
+  {
+   "ident": "Miri",
+   "term": "<<미리>>"
+  },
+  {
+   "ident": "Misu",
+   "term": "<<미수>>"
+  },
+  {
+   "ident": "Misubeom",
+   "term": "<<미수범>>"
+  },
+  {
+   "ident": "Mingungongyongbihaengjangminganhanggonggi",
+   "term": "<<민군공용비행장민간항공기>>"
+  },
+  {
+   "ident": "Banyeong",
+   "term": "<<반영>>"
+  },
+  {
+   "ident": "Banyeong3",
+   "term": "<<반영/3>>"
+  },
+  {
+   "ident": "Banhwanuimuja",
+   "term": "<<반환의무자>>"
+  },
+  {
+   "ident": "Bangeumjogeon",
+   "term": "<<방음조건>>"
+  },
+  {
+   "ident": "Bangjisiseolbowanmyeongryeong",
+   "term": "<<방지시설보완명령>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Byeongyeong",
+   "term": "<<변경>>"
+  },
+  {
+   "ident": "Byeongyeongjijeong",
+   "term": "<<변경지정>>"
+  },
+  {
+   "ident": "Bogohageham",
+   "term": "<<보고하게함>>"
+  },
+  {
+   "ident": "Bogohageham1",
+   "term": "<<보고하게함/1>>"
+  },
+  {
+   "ident": "Bosanggeum",
+   "term": "<<보상금>>"
+  },
+  {
+   "ident": "Bosanggeumdatum",
+   "term": "<<보상금다툼>>"
+  },
+  {
+   "ident": "Bosanggeumaek",
+   "term": "<<보상금액>>"
+  },
+  {
+   "ident": "Bosanggeumaekbudang",
+   "term": "<<보상금액부당>>"
+  },
+  {
+   "ident": "Bosanggeumjigeup",
+   "term": "<<보상금지급>>"
+  },
+  {
+   "ident": "Bosanggeumjigeupgwonri",
+   "term": "<<보상금지급권리>>"
+  },
+  {
+   "ident": "Bosanggeumjigeupdaesanggyeoljeong",
+   "term": "<<보상금지급대상결정>>"
+  },
+  {
+   "ident": "Bosanggeumjigeupdaesangja",
+   "term": "<<보상금지급대상자>>"
+  },
+  {
+   "ident": "Bosanggeumjigeupdaesangjeoe",
+   "term": "<<보상금지급대상제외>>"
+  },
+  {
+   "ident": "Bosanggeumjigeupbateuryeoham",
+   "term": "<<보상금지급받으려함>>"
+  },
+  {
+   "ident": "Bosanggeumjigeupbateum",
+   "term": "<<보상금지급받음>>"
+  },
+  {
+   "ident": "Bosangbangan",
+   "term": "<<보상방안>>"
+  },
+  {
+   "ident": "Buryeong",
+   "term": "<<부령>>"
+  },
+  {
+   "ident": "Bujeongbangbeop",
+   "term": "<<부정방법>>"
+  },
+  {
+   "ident": "Bujeongjigeup",
+   "term": "<<부정지급>>"
+  },
+  {
+   "ident": "Bigongmuwonwiwon",
+   "term": "<<비공무원위원>>"
+  },
+  {
+   "ident": "Saram",
+   "term": "<<사람>>"
+  },
+  {
+   "ident": "Sahang",
+   "term": "<<사항>>"
+  },
+  {
+   "ident": "Sanjeonggap",
+   "term": "<<산정값>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Saenghwalhwangyeongbojang",
+   "term": "<<생활환경보장>>"
+  },
+  {
+   "ident": "Seomyeon",
+   "term": "<<서면>>"
+  },
+  {
+   "ident": "Seolchi",
+   "term": "<<설치>>"
+  },
+  {
+   "ident": "Seolchi1",
+   "term": "<<설치/1>>"
+  },
+  {
+   "ident": "Seolchigyehoek",
+   "term": "<<설치계획>>"
+  },
+  {
+   "ident": "Seolchigyehoekgosi",
+   "term": "<<설치계획고시>>"
+  },
+  {
+   "ident": "Seolchigyehoeksurip",
+   "term": "<<설치계획수립>>"
+  },
+  {
+   "ident": "Seolchijehan",
+   "term": "<<설치제한>>"
+  },
+  {
+   "ident": "Seolchihagojaham",
+   "term": "<<설치하고자함>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Somyeol",
+   "term": "<<소멸>>"
+  },
+  {
+   "ident": "Sosok",
+   "term": "<<소속>>"
+  },
+  {
+   "ident": "Sosokgongmuwon",
+   "term": "<<소속공무원>>"
+  },
+  {
+   "ident": "Soeumdaechaekjiyeok",
+   "term": "<<소음대책지역>>"
+  },
+  {
+   "ident": "Soeumdaechaekjiyeokjumin",
+   "term": "<<소음대책지역주민>>"
+  },
+  {
+   "ident": "Soeumbalsaeng",
+   "term": "<<소음발생>>"
+  },
+  {
+   "ident": "Soeumbangjisahang",
+   "term": "<<소음방지사항>>"
+  },
+  {
+   "ident": "Soeumbangjihwaldong",
+   "term": "<<소음방지활동>>"
+  },
+  {
+   "ident": "Soeumyeonghyang",
+   "term": "<<소음영향>>"
+  },
+  {
+   "ident": "Soeumyeonghyangdo",
+   "term": "<<소음영향도>>"
+  },
+  {
+   "ident": "Soeumyeonghyangbangji",
+   "term": "<<소음영향방지>>"
+  },
+  {
+   "ident": "Soeumyeonghyangbangji1",
+   "term": "<<소음영향방지/1>>"
+  },
+  {
+   "ident": "Soeumcheukjeongmang",
+   "term": "<<소음측정망>>"
+  },
+  {
+   "ident": "Soeumpihaebosang",
+   "term": "<<소음피해보상>>"
+  },
+  {
+   "ident": "Soeumpihaebosanggeum",
+   "term": "<<소음피해보상금>>"
+  },
+  {
+   "ident": "Soeumpihaejiyeok",
+   "term": "<<소음피해지역>>"
+  },
+  {
+   "ident": "Soeumpihaehwaksan",
+   "term": "<<소음피해확산>>"
+  },
+  {
+   "ident": "Su9",
+   "term": "<<수9>>"
+  },
+  {
+   "ident": "Surip",
+   "term": "<<수립>>"
+  },
+  {
+   "ident": "Surip3",
+   "term": "<<수립/3>>"
+  },
+  {
+   "ident": "Sigungucheongjang",
+   "term": "<<시군구청장>>"
+  },
+  {
+   "ident": "Sidojisa",
+   "term": "<<시도지사>>"
+  },
+  {
+   "ident": "Siseolmul",
+   "term": "<<시설물>>"
+  },
+  {
+   "ident": "Sijanggunsugucheongjang",
+   "term": "<<시장군수구청장>>"
+  },
+  {
+   "ident": "Sihaeng",
+   "term": "<<시행>>"
+  },
+  {
+   "ident": "Sihaenggyujeong",
+   "term": "<<시행규정>>"
+  },
+  {
+   "ident": "Sincheong",
+   "term": "<<신청>>"
+  },
+  {
+   "ident": "Siltaepaak",
+   "term": "<<실태파악>>"
+  },
+  {
+   "ident": "Simui",
+   "term": "<<심의>>"
+  },
+  {
+   "ident": "Simui1",
+   "term": "<<심의/1>>"
+  },
+  {
+   "ident": "Simuisahang",
+   "term": "<<심의사항>>"
+  },
+  {
+   "ident": "Yaganbihaengjehan",
+   "term": "<<야간비행제한>>"
+  },
+  {
+   "ident": "Yagansagyeokjehan",
+   "term": "<<야간사격제한>>"
+  },
+  {
+   "ident": "Yeolramganeung",
+   "term": "<<열람가능>>"
+  },
+  {
+   "ident": "Yeonghyangjeogampilyo",
+   "term": "<<영향저감필요>>"
+  },
+  {
+   "ident": "Yongdobyeongyeongmyeongryeong",
+   "term": "<<용도변경명령>>"
+  },
+  {
+   "ident": "Useonjeokyong",
+   "term": "<<우선적용>>"
+  },
+  {
+   "ident": "Unhangjehanyocheong",
+   "term": "<<운항제한요청>>"
+  },
+  {
+   "ident": "Wiwon",
+   "term": "<<위원>>"
+  },
+  {
+   "ident": "Wiwon2",
+   "term": "<<위원/2>>"
+  },
+  {
+   "ident": "Wiwonjang",
+   "term": "<<위원장>>"
+  },
+  {
+   "ident": "Wiim",
+   "term": "<<위임>>"
+  },
+  {
+   "ident": "Wiimdaesangilbu",
+   "term": "<<위임대상일부>>"
+  },
+  {
+   "ident": "Uigyeon",
+   "term": "<<의견>>"
+  },
+  {
+   "ident": "Uigyeonsuryeom",
+   "term": "<<의견수렴>>"
+  },
+  {
+   "ident": "Uiroe",
+   "term": "<<의뢰>>"
+  },
+  {
+   "ident": "Iryukchakryukjeolcha",
+   "term": "<<이륙착륙절차>>"
+  },
+  {
+   "ident": "Iuisincheong",
+   "term": "<<이의신청>>"
+  },
+  {
+   "ident": "Iuisincheong1",
+   "term": "<<이의신청/1>>"
+  },
+  {
+   "ident": "Iuisincheonggyeoljeong",
+   "term": "<<이의신청결정>>"
+  },
+  {
+   "ident": "Iuisincheonggyeoljeong1",
+   "term": "<<이의신청결정/1>>"
+  },
+  {
+   "ident": "Iuisincheonggyeoljeonggihan30il",
+   "term": "<<이의신청결정기한30일>>"
+  },
+  {
+   "ident": "Iuisincheonggihan60il",
+   "term": "<<이의신청기한60일>>"
+  },
+  {
+   "ident": "Iuisincheongbangbeop",
+   "term": "<<이의신청방법>>"
+  },
+  {
+   "ident": "Iuisincheongin",
+   "term": "<<이의신청인>>"
+  },
+  {
+   "ident": "Iuisincheongin1",
+   "term": "<<이의신청인/1>>"
+  },
+  {
+   "ident": "Ihaeng",
+   "term": "<<이행>>"
+  },
+  {
+   "ident": "Immyeongwichok",
+   "term": "<<임명위촉>>"
+  },
+  {
+   "ident": "Ipjeung",
+   "term": "<<입증>>"
+  },
+  {
+   "ident": "Jadongsoeumcheukjeongmang",
+   "term": "<<자동소음측정망>>"
+  },
+  {
+   "ident": "Jaryojechulmyeongryeong",
+   "term": "<<자료제출명령>>"
+  },
+  {
+   "ident": "Jaryojechulmyeongryeong1",
+   "term": "<<자료제출명령/1>>"
+  },
+  {
+   "ident": "Jakseong",
+   "term": "<<작성>>"
+  },
+  {
+   "ident": "Jalmotjigeup",
+   "term": "<<잘못지급>>"
+  },
+  {
+   "ident": "Jangso",
+   "term": "<<장소>>"
+  },
+  {
+   "ident": "Jaesim",
+   "term": "<<재심>>"
+  },
+  {
+   "ident": "Jaesimuisincheong",
+   "term": "<<재심의신청>>"
+  },
+  {
+   "ident": "Jaesimuisincheong1",
+   "term": "<<재심의신청/1>>"
+  },
+  {
+   "ident": "Jaesimuisincheonggihan30il",
+   "term": "<<재심의신청기한30일>>"
+  },
+  {
+   "ident": "Jaesimuisincheongin",
+   "term": "<<재심의신청인>>"
+  },
+  {
+   "ident": "Jaesimuisincheongin1",
+   "term": "<<재심의신청인/1>>"
+  },
+  {
+   "ident": "Jaewonmaryeon",
+   "term": "<<재원마련>>"
+  },
+  {
+   "ident": "Jaewonmaryeon1",
+   "term": "<<재원마련/1>>"
+  },
+  {
+   "ident": "Jaewonjodalbangan",
+   "term": "<<재원조달방안>>"
+  },
+  {
+   "ident": "Jaewonhwakbonoryeok",
+   "term": "<<재원확보노력>>"
+  },
+  {
+   "ident": "Jeogambangan",
+   "term": "<<저감방안>>"
+  },
+  {
+   "ident": "Jeonsulhanggongjakjeongiji",
+   "term": "<<전술항공작전기지>>"
+  },
+  {
+   "ident": "Jeolchagaeseonnoryeok",
+   "term": "<<절차개선노력>>"
+  },
+  {
+   "ident": "Jeolchabangbeop",
+   "term": "<<절차방법>>"
+  },
+  {
+   "ident": "Jechulgihan",
+   "term": "<<제출기한>>"
+  },
+  {
+   "ident": "Jechulgihan1",
+   "term": "<<제출기한/1>>"
+  },
+  {
+   "ident": "Jehanjochittareum",
+   "term": "<<제한조치따름>>"
+  },
+  {
+   "ident": "Jogeon",
+   "term": "<<조건>>"
+  },
+  {
+   "ident": "Jogeonbuheoyong",
+   "term": "<<조건부허용>>"
+  },
+  {
+   "ident": "Jogeonihaeng",
+   "term": "<<조건이행>>"
+  },
+  {
+   "ident": "Josa",
+   "term": "<<조사>>"
+  },
+  {
+   "ident": "Jugi5nyeon",
+   "term": "<<주기5년>>"
+  },
+  {
+   "ident": "Jumin",
+   "term": "<<주민>>"
+  },
+  {
+   "ident": "Jubyeonjiyeok",
+   "term": "<<주변지역>>"
+  },
+  {
+   "ident": "Jungangsimuiwiwon",
+   "term": "<<중앙심의위원>>"
+  },
+  {
+   "ident": "Jungangsimuiwiwonhoe",
+   "term": "<<중앙심의위원회>>"
+  },
+  {
+   "ident": "Jigeup",
+   "term": "<<지급>>"
+  },
+  {
+   "ident": "Jigeup1",
+   "term": "<<지급/1>>"
+  },
+  {
+   "ident": "Jigeupgigan",
+   "term": "<<지급기간>>"
+  },
+  {
+   "ident": "Jigeupbateum",
+   "term": "<<지급받음>>"
+  },
+  {
+   "ident": "Jigeupjeolchasahang",
+   "term": "<<지급절차사항>>"
+  },
+  {
+   "ident": "Jibangjachidanche",
+   "term": "<<지방자치단체>>"
+  },
+  {
+   "ident": "Jiyeoksoeumdaechaeksimuiwiwonhoe",
+   "term": "<<지역소음대책심의위원회>>"
+  },
+  {
+   "ident": "Jiyeoksimuiwiwon",
+   "term": "<<지역심의위원>>"
+  },
+  {
+   "ident": "Jiyeoksimuiwiwonhoe",
+   "term": "<<지역심의위원회>>"
+  },
+  {
+   "ident": "Jiyeoksimuiwiwonhoesimui",
+   "term": "<<지역심의위원회심의>>"
+  },
+  {
+   "ident": "Jiwonhanggongjakjeongiji",
+   "term": "<<지원항공작전기지>>"
+  },
+  {
+   "ident": "Jijeong",
+   "term": "<<지정>>"
+  },
+  {
+   "ident": "Jijeonggosi",
+   "term": "<<지정고시>>"
+  },
+  {
+   "ident": "Jihwigyetonggyeongyu",
+   "term": "<<지휘계통경유>>"
+  },
+  {
+   "ident": "Cheobeol",
+   "term": "<<처벌>>"
+  },
+  {
+   "ident": "Chenapcheobun",
+   "term": "<<체납처분>>"
+  },
+  {
+   "ident": "Chenapcheobun1",
+   "term": "<<체납처분/1>>"
+  },
+  {
+   "ident": "Chugayocheong",
+   "term": "<<추가요청>>"
+  },
+  {
+   "ident": "Cheukjeongmangseolchi",
+   "term": "<<측정망설치>>"
+  },
+  {
+   "ident": "Cheukjeongmangiyongganeung",
+   "term": "<<측정망이용가능>>"
+  },
+  {
+   "ident": "Toji",
+   "term": "<<토지>>"
+  },
+  {
+   "ident": "Tojichwideukja",
+   "term": "<<토지취득자>>"
+  },
+  {
+   "ident": "Tongbobateum",
+   "term": "<<통보받음>>"
+  },
+  {
+   "ident": "Tongbosuryeong",
+   "term": "<<통보수령>>"
+  },
+  {
+   "ident": "Poham",
+   "term": "<<포함>>"
+  },
+  {
+   "ident": "Poham3",
+   "term": "<<포함/3>>"
+  },
+  {
+   "ident": "Pihaebosangchujin",
+   "term": "<<피해보상추진>>"
+  },
+  {
+   "ident": "Hacheongongsasihaengheoga",
+   "term": "<<하천공사시행허가>>"
+  },
+  {
+   "ident": "Hacheonjeomyongheoga",
+   "term": "<<하천점용허가>>"
+  },
+  {
+   "ident": "Hanggonggi",
+   "term": "<<항공기>>"
+  },
+  {
+   "ident": "Haengsa",
+   "term": "<<행사>>"
+  },
+  {
+   "ident": "Haengsa3",
+   "term": "<<행사/3>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Heogabateumganju",
+   "term": "<<허가받음간주>>"
+  },
+  {
+   "ident": "Heogasahangpoham",
+   "term": "<<허가사항포함>>"
+  },
+  {
+   "ident": "Helgijeonyongjakjeongiji",
+   "term": "<<헬기전용작전기지>>"
+  },
+  {
+   "ident": "Hyeopui",
+   "term": "<<협의>>"
+  },
+  {
+   "ident": "Hwansu",
+   "term": "<<환수>>"
+  },
+  {
+   "ident": "Hwansudaesang",
+   "term": "<<환수대상>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

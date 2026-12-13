@@ -1,0 +1,985 @@
+{
+ "entries": [
+  {
+   "ident": "T1deunggeupgijun",
+   "term": "<<1등급기준>>"
+  },
+  {
+   "ident": "T2deunggeupgijun",
+   "term": "<<2등급기준>>"
+  },
+  {
+   "ident": "T3deunggeupgijun",
+   "term": "<<3등급기준>>"
+  },
+  {
+   "ident": "T60sechogwa",
+   "term": "<<60세초과>>"
+  },
+  {
+   "ident": "Gajyeoonjangbi",
+   "term": "<<가져온장비>>"
+  },
+  {
+   "ident": "Gajok",
+   "term": "<<가족>>"
+  },
+  {
+   "ident": "Geobu",
+   "term": "<<거부>>"
+  },
+  {
+   "ident": "Geobusayu",
+   "term": "<<거부사유>>"
+  },
+  {
+   "ident": "Geomsa",
+   "term": "<<검사>>"
+  },
+  {
+   "ident": "Geomsadaesangja",
+   "term": "<<검사대상자>>"
+  },
+  {
+   "ident": "Gyeoljeong",
+   "term": "<<결정>>"
+  },
+  {
+   "ident": "Gyegeupdaeeung",
+   "term": "<<계급대응>>"
+  },
+  {
+   "ident": "Gyeyak",
+   "term": "<<계약>>"
+  },
+  {
+   "ident": "Gogunggongwonsiseol",
+   "term": "<<고궁공원시설>>"
+  },
+  {
+   "ident": "Goui",
+   "term": "<<고의>>"
+  },
+  {
+   "ident": "Gouipihae",
+   "term": "<<고의피해>>"
+  },
+  {
+   "ident": "Gwangyegigwanhyeopjo",
+   "term": "<<관계기관협조>>"
+  },
+  {
+   "ident": "Gwanryeon",
+   "term": "<<관련>>"
+  },
+  {
+   "ident": "Gyosa",
+   "term": "<<교사>>"
+  },
+  {
+   "ident": "Gyoseop",
+   "term": "<<교섭>>"
+  },
+  {
+   "ident": "Gyoseop1",
+   "term": "<<교섭/1>>"
+  },
+  {
+   "ident": "Gukga",
+   "term": "<<국가>>"
+  },
+  {
+   "ident": "Gukgunporo",
+   "term": "<<국군포로>>"
+  },
+  {
+   "ident": "Gukgunporogajok",
+   "term": "<<국군포로가족>>"
+  },
+  {
+   "ident": "Gukgunporosonghwan",
+   "term": "<<국군포로송환>>"
+  },
+  {
+   "ident": "Guknaesonghwan",
+   "term": "<<국내송환>>"
+  },
+  {
+   "ident": "Gukbangbujanggwan",
+   "term": "<<국방부장관>>"
+  },
+  {
+   "ident": "Gukbangbujanggwanjeongham",
+   "term": "<<국방부장관정함>>"
+  },
+  {
+   "ident": "Gukhoe",
+   "term": "<<국회>>"
+  },
+  {
+   "ident": "Gwongo",
+   "term": "<<권고>>"
+  },
+  {
+   "ident": "Gwonri",
+   "term": "<<권리>>"
+  },
+  {
+   "ident": "Gwigamgong",
+   "term": "<<귀감공>>"
+  },
+  {
+   "ident": "Gwigamhaengdong",
+   "term": "<<귀감행동>>"
+  },
+  {
+   "ident": "Gwihwan",
+   "term": "<<귀환>>"
+  },
+  {
+   "ident": "Gwihwanporo",
+   "term": "<<귀환포로>>"
+  },
+  {
+   "ident": "Geumjisasil",
+   "term": "<<금지사실>>"
+  },
+  {
+   "ident": "Gigan",
+   "term": "<<기간>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Girok",
+   "term": "<<기록>>"
+  },
+  {
+   "ident": "Gibonjeongchaek",
+   "term": "<<기본정책>>"
+  },
+  {
+   "ident": "Gibonjeongchaeksurip",
+   "term": "<<기본정책수립>>"
+  },
+  {
+   "ident": "Gibonjeongchaeksuripwanryo",
+   "term": "<<기본정책수립완료>>"
+  },
+  {
+   "ident": "Gibonjeongchaekpohamsahang",
+   "term": "<<기본정책포함사항>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Nuseol",
+   "term": "<<누설>>"
+  },
+  {
+   "ident": "Nuseol1",
+   "term": "<<누설/1>>"
+  },
+  {
+   "ident": "Dareunbeopryulgyujeongchungdol",
+   "term": "<<다른법률규정충돌>>"
+  },
+  {
+   "ident": "Dambojegong",
+   "term": "<<담보제공>>"
+  },
+  {
+   "ident": "Dambojegong1",
+   "term": "<<담보제공/1>>"
+  },
+  {
+   "ident": "Dambojegongganeung",
+   "term": "<<담보제공가능>>"
+  },
+  {
+   "ident": "Dangsaja",
+   "term": "<<당사자>>"
+  },
+  {
+   "ident": "Daeri",
+   "term": "<<대리>>"
+  },
+  {
+   "ident": "Daeriin",
+   "term": "<<대리인>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daesangja",
+   "term": "<<대상자>>"
+  },
+  {
+   "ident": "Daeubateulgwonri",
+   "term": "<<대우받을권리>>"
+  },
+  {
+   "ident": "Daeujiwongwonri",
+   "term": "<<대우지원권리>>"
+  },
+  {
+   "ident": "Daeujiwonsanghwang",
+   "term": "<<대우지원상황>>"
+  },
+  {
+   "ident": "Daeujiwonsichaek",
+   "term": "<<대우지원시책>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Daetongryeongryeongjugeojiwon",
+   "term": "<<대통령령주거지원>>"
+  },
+  {
+   "ident": "Dongui",
+   "term": "<<동의>>"
+  },
+  {
+   "ident": "Dongui1",
+   "term": "<<동의/1>>"
+  },
+  {
+   "ident": "Deunggeup",
+   "term": "<<등급>>"
+  },
+  {
+   "ident": "Deunggi",
+   "term": "<<등기>>"
+  },
+  {
+   "ident": "Deunggisincheong",
+   "term": "<<등기신청>>"
+  },
+  {
+   "ident": "Deunggisincheongseo",
+   "term": "<<등기신청서>>"
+  },
+  {
+   "ident": "Deungrok",
+   "term": "<<등록>>"
+  },
+  {
+   "ident": "Deungrok2",
+   "term": "<<등록/2>>"
+  },
+  {
+   "ident": "Deungrokgyeoljeong",
+   "term": "<<등록결정>>"
+  },
+  {
+   "ident": "Deungrokdoenporogajok",
+   "term": "<<등록된포로가족>>"
+  },
+  {
+   "ident": "Deungrokbujeokdang",
+   "term": "<<등록부적당>>"
+  },
+  {
+   "ident": "Deungroksinbun",
+   "term": "<<등록신분>>"
+  },
+  {
+   "ident": "Deungroksincheong",
+   "term": "<<등록신청>>"
+  },
+  {
+   "ident": "Deungrokyeobugyeoljeongjeon",
+   "term": "<<등록여부결정전>>"
+  },
+  {
+   "ident": "Deungrokjeolchasebusahang",
+   "term": "<<등록절차세부사항>>"
+  },
+  {
+   "ident": "Deungrokchwiso",
+   "term": "<<등록취소>>"
+  },
+  {
+   "ident": "Deungrokporo",
+   "term": "<<등록포로>>"
+  },
+  {
+   "ident": "Myeongyejingeup",
+   "term": "<<명예진급>>"
+  },
+  {
+   "ident": "Mokjeok",
+   "term": "<<목적>>"
+  },
+  {
+   "ident": "Muryoiyong",
+   "term": "<<무료이용>>"
+  },
+  {
+   "ident": "Musang",
+   "term": "<<무상>>"
+  },
+  {
+   "ident": "Miseongnyeonja",
+   "term": "<<미성년자>>"
+  },
+  {
+   "ident": "Misu",
+   "term": "<<미수>>"
+  },
+  {
+   "ident": "Misubeom",
+   "term": "<<미수범>>"
+  },
+  {
+   "ident": "Balsaeng",
+   "term": "<<발생>>"
+  },
+  {
+   "ident": "Baeuja",
+   "term": "<<배우자>>"
+  },
+  {
+   "ident": "Baeujadeunggukgunporo",
+   "term": "<<배우자등국군포로>>"
+  },
+  {
+   "ident": "Beomjoe",
+   "term": "<<범죄>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Beopjeongdaeriin",
+   "term": "<<법정대리인>>"
+  },
+  {
+   "ident": "Byeong",
+   "term": "<<병>>"
+  },
+  {
+   "ident": "Bogo",
+   "term": "<<보고>>"
+  },
+  {
+   "ident": "Bogo1",
+   "term": "<<보고/1>>"
+  },
+  {
+   "ident": "Bogodaesang",
+   "term": "<<보고대상>>"
+  },
+  {
+   "ident": "Bosu",
+   "term": "<<보수>>"
+  },
+  {
+   "ident": "Bosujigeuppilyosahang",
+   "term": "<<보수지급필요사항>>"
+  },
+  {
+   "ident": "Bokjihyangsang",
+   "term": "<<복지향상>>"
+  },
+  {
+   "ident": "Bonin",
+   "term": "<<본인>>"
+  },
+  {
+   "ident": "Bonindonguisaengryak",
+   "term": "<<본인동의생략>>"
+  },
+  {
+   "ident": "Bujeongdaeujiwon",
+   "term": "<<부정대우지원>>"
+  },
+  {
+   "ident": "Bujeongdeungrok",
+   "term": "<<부정등록>>"
+  },
+  {
+   "ident": "Bujeongchwideuk",
+   "term": "<<부정취득>>"
+  },
+  {
+   "ident": "Bulriyeonghyang",
+   "term": "<<불리영향>>"
+  },
+  {
+   "ident": "Saram",
+   "term": "<<사람>>"
+  },
+  {
+   "ident": "Samang",
+   "term": "<<사망>>"
+  },
+  {
+   "ident": "Sahoejeokeunggyoyuk",
+   "term": "<<사회적응교육>>"
+  },
+  {
+   "ident": "Sahoejeokeunggyoyuksilsibangbeop",
+   "term": "<<사회적응교육실시방법>>"
+  },
+  {
+   "ident": "Salindeungjungdaebeomjoe",
+   "term": "<<살인등중대범죄>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Saenghwalsiltae",
+   "term": "<<생활실태>>"
+  },
+  {
+   "ident": "Saenghwalanjeong",
+   "term": "<<생활안정>>"
+  },
+  {
+   "ident": "Seomyeondongui",
+   "term": "<<서면동의>>"
+  },
+  {
+   "ident": "Seomyeondongui1",
+   "term": "<<서면동의/1>>"
+  },
+  {
+   "ident": "Seongnyeon",
+   "term": "<<성년>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Somyeol",
+   "term": "<<소멸>>"
+  },
+  {
+   "ident": "Sojaehyeonhwang",
+   "term": "<<소재현황>>"
+  },
+  {
+   "ident": "Songhwandaechaek",
+   "term": "<<송환대책>>"
+  },
+  {
+   "ident": "Songhwanbiyong",
+   "term": "<<송환비용>>"
+  },
+  {
+   "ident": "Songhwananjang",
+   "term": "<<송환안장>>"
+  },
+  {
+   "ident": "Songhwanchamyeo",
+   "term": "<<송환참여>>"
+  },
+  {
+   "ident": "Siseoliyongdaesang",
+   "term": "<<시설이용대상>>"
+  },
+  {
+   "ident": "Sijeonggaeseon",
+   "term": "<<시정개선>>"
+  },
+  {
+   "ident": "Sihaengnoryeok",
+   "term": "<<시행노력>>"
+  },
+  {
+   "ident": "Sihaengnoryeok1",
+   "term": "<<시행노력/1>>"
+  },
+  {
+   "ident": "Sinbun",
+   "term": "<<신분>>"
+  },
+  {
+   "ident": "Sinbungubun",
+   "term": "<<신분구분>>"
+  },
+  {
+   "ident": "Sinsangjeongbo",
+   "term": "<<신상정보>>"
+  },
+  {
+   "ident": "Sinsangjeongbonuseol",
+   "term": "<<신상정보누설>>"
+  },
+  {
+   "ident": "Sinwonhwakin",
+   "term": "<<신원확인>>"
+  },
+  {
+   "ident": "Sinwonhwakin1",
+   "term": "<<신원확인/1>>"
+  },
+  {
+   "ident": "Sincheong",
+   "term": "<<신청>>"
+  },
+  {
+   "ident": "Silsi",
+   "term": "<<실시>>"
+  },
+  {
+   "ident": "Siltaepaak",
+   "term": "<<실태파악>>"
+  },
+  {
+   "ident": "Simsinmiyak",
+   "term": "<<심신미약>>"
+  },
+  {
+   "ident": "Simsinsangsil",
+   "term": "<<심신상실>>"
+  },
+  {
+   "ident": "Apryu",
+   "term": "<<압류>>"
+  },
+  {
+   "ident": "Apryu1",
+   "term": "<<압류/1>>"
+  },
+  {
+   "ident": "Apryuganeung",
+   "term": "<<압류가능>>"
+  },
+  {
+   "ident": "Aegukjeongsin",
+   "term": "<<애국정신>>"
+  },
+  {
+   "ident": "Yangdo",
+   "term": "<<양도>>"
+  },
+  {
+   "ident": "Yangdo1",
+   "term": "<<양도/1>>"
+  },
+  {
+   "ident": "Yangdoganeung",
+   "term": "<<양도가능>>"
+  },
+  {
+   "ident": "Eokryugukdeung",
+   "term": "<<억류국등>>"
+  },
+  {
+   "ident": "Eokryugigan",
+   "term": "<<억류기간>>"
+  },
+  {
+   "ident": "Eokryujongryoil",
+   "term": "<<억류종료일>>"
+  },
+  {
+   "ident": "Eokryujibeoteonam",
+   "term": "<<억류지벗어남>>"
+  },
+  {
+   "ident": "Eokryujisonghwan",
+   "term": "<<억류지송환>>"
+  },
+  {
+   "ident": "Eokryujisonghwan1",
+   "term": "<<억류지송환/1>>"
+  },
+  {
+   "ident": "Eokryujijiwonsahang",
+   "term": "<<억류지지원사항>>"
+  },
+  {
+   "ident": "Eokryujichulsinporogajok",
+   "term": "<<억류지출신포로가족>>"
+  },
+  {
+   "ident": "Yeu",
+   "term": "<<예우>>"
+  },
+  {
+   "ident": "Yeu1",
+   "term": "<<예우/1>>"
+  },
+  {
+   "ident": "Yeudaesang",
+   "term": "<<예우대상>>"
+  },
+  {
+   "ident": "Yeusincheonggijunbangbeop",
+   "term": "<<예우신청기준방법>>"
+  },
+  {
+   "ident": "Oegyojeoknoryeok",
+   "term": "<<외교적노력>>"
+  },
+  {
+   "ident": "Oegyojeoknoryeok1",
+   "term": "<<외교적노력/1>>"
+  },
+  {
+   "ident": "Yogeumhaliniyong",
+   "term": "<<요금할인이용>>"
+  },
+  {
+   "ident": "Useonjeokyong",
+   "term": "<<우선적용>>"
+  },
+  {
+   "ident": "Wirojiwongeum",
+   "term": "<<위로지원금>>"
+  },
+  {
+   "ident": "Yujeonjageomsa",
+   "term": "<<유전자검사>>"
+  },
+  {
+   "ident": "Yujeonjageomsa1",
+   "term": "<<유전자검사/1>>"
+  },
+  {
+   "ident": "Yujeonjageomsagigwan",
+   "term": "<<유전자검사기관>>"
+  },
+  {
+   "ident": "Yujeonjageomsadaesang",
+   "term": "<<유전자검사대상>>"
+  },
+  {
+   "ident": "Yujeonjageomsasahang",
+   "term": "<<유전자검사사항>>"
+  },
+  {
+   "ident": "Yujokjiwongeum",
+   "term": "<<유족지원금>>"
+  },
+  {
+   "ident": "Yuhae",
+   "term": "<<유해>>"
+  },
+  {
+   "ident": "Uiryojiwon",
+   "term": "<<의료지원>>"
+  },
+  {
+   "ident": "Uiryojiwon1",
+   "term": "<<의료지원/1>>"
+  },
+  {
+   "ident": "Uiryojiwonbangbeopjeolcha",
+   "term": "<<의료지원방법절차>>"
+  },
+  {
+   "ident": "Uisamuneungryeok",
+   "term": "<<의사무능력>>"
+  },
+  {
+   "ident": "Uisabanham",
+   "term": "<<의사반함>>"
+  },
+  {
+   "ident": "Ibeopgyujeong",
+   "term": "<<이법규정>>"
+  },
+  {
+   "ident": "Iyong",
+   "term": "<<이용>>"
+  },
+  {
+   "ident": "Iyong1",
+   "term": "<<이용/1>>"
+  },
+  {
+   "ident": "Imdaejutaek",
+   "term": "<<임대주택>>"
+  },
+  {
+   "ident": "Imdaecha",
+   "term": "<<임대차>>"
+  },
+  {
+   "ident": "Imdaechagyeyak",
+   "term": "<<임대차계약>>"
+  },
+  {
+   "ident": "Imchagwon",
+   "term": "<<임차권>>"
+  },
+  {
+   "ident": "Jaemul",
+   "term": "<<재물>>"
+  },
+  {
+   "ident": "Jeodanggwon",
+   "term": "<<저당권>>"
+  },
+  {
+   "ident": "Jeodanggwonseoljeong",
+   "term": "<<저당권설정>>"
+  },
+  {
+   "ident": "Jeokgeukdongjo",
+   "term": "<<적극동조>>"
+  },
+  {
+   "ident": "Jeonsegwon",
+   "term": "<<전세권>>"
+  },
+  {
+   "ident": "Jeonsegwondeung",
+   "term": "<<전세권등>>"
+  },
+  {
+   "ident": "Jeonipsingo",
+   "term": "<<전입신고>>"
+  },
+  {
+   "ident": "Jeonggihoe",
+   "term": "<<정기회>>"
+  },
+  {
+   "ident": "Jeonggihoejeon",
+   "term": "<<정기회전>>"
+  },
+  {
+   "ident": "Jeongbu",
+   "term": "<<정부>>"
+  },
+  {
+   "ident": "Jeongchakpilyo",
+   "term": "<<정착필요>>"
+  },
+  {
+   "ident": "Jeongchakpilyogyoyuk",
+   "term": "<<정착필요교육>>"
+  },
+  {
+   "ident": "Jegongjeongbo",
+   "term": "<<제공정보>>"
+  },
+  {
+   "ident": "Jugeojiwon",
+   "term": "<<주거지원>>"
+  },
+  {
+   "ident": "Jugeojiwon1",
+   "term": "<<주거지원/1>>"
+  },
+  {
+   "ident": "Jugeojiwonbateum",
+   "term": "<<주거지원받음>>"
+  },
+  {
+   "ident": "JunyongMyeongyejingeupcheou",
+   "term": "<<준용_명예진급처우>>"
+  },
+  {
+   "ident": "JunyongJeonyeokboryubyeongjeokjeoe",
+   "term": "<<준용_전역보류병적제외>>"
+  },
+  {
+   "ident": "Jungdaebeomjoe",
+   "term": "<<중대범죄>>"
+  },
+  {
+   "ident": "Jigeup",
+   "term": "<<지급>>"
+  },
+  {
+   "ident": "Jigeup1",
+   "term": "<<지급/1>>"
+  },
+  {
+   "ident": "Jigeupgigan",
+   "term": "<<지급기간>>"
+  },
+  {
+   "ident": "Jigeupsayubalsaeng",
+   "term": "<<지급사유발생>>"
+  },
+  {
+   "ident": "Jigeupsincheongdeungsahang",
+   "term": "<<지급신청등사항>>"
+  },
+  {
+   "ident": "Jibangjachidanche",
+   "term": "<<지방자치단체>>"
+  },
+  {
+   "ident": "Jiwon",
+   "term": "<<지원>>"
+  },
+  {
+   "ident": "Jiwon1",
+   "term": "<<지원/1>>"
+  },
+  {
+   "ident": "Jiwongeumsahang",
+   "term": "<<지원금사항>>"
+  },
+  {
+   "ident": "Jiwongeumjigeup",
+   "term": "<<지원금지급>>"
+  },
+  {
+   "ident": "Jiwongeumjigeupsageon",
+   "term": "<<지원금지급사건>>"
+  },
+  {
+   "ident": "Jiwongeumjigeupsageon1",
+   "term": "<<지원금지급사건/1>>"
+  },
+  {
+   "ident": "Jiwongeumjigeupsincheongjigeupgijunbangbeopsahang",
+   "term": "<<지원금지급신청지급기준방법사항>>"
+  },
+  {
+   "ident": "Jiwonbatgojaham",
+   "term": "<<지원받고자함>>"
+  },
+  {
+   "ident": "Jikgyejonsok",
+   "term": "<<직계존속>>"
+  },
+  {
+   "ident": "Jingeupgwonja",
+   "term": "<<진급권자>>"
+  },
+  {
+   "ident": "Jingyeok",
+   "term": "<<징역>>"
+  },
+  {
+   "ident": "Chujingyeolgwa",
+   "term": "<<추진결과>>"
+  },
+  {
+   "ident": "Chwiso",
+   "term": "<<취소>>"
+  },
+  {
+   "ident": "Chwieopjiwon",
+   "term": "<<취업지원>>"
+  },
+  {
+   "ident": "Chwieopjiwonbangbeopjeolcha",
+   "term": "<<취업지원방법절차>>"
+  },
+  {
+   "ident": "Tuhangporo",
+   "term": "<<투항포로>>"
+  },
+  {
+   "ident": "Teukbyeoljiwongeum",
+   "term": "<<특별지원금>>"
+  },
+  {
+   "ident": "Teukbyeoljingeup",
+   "term": "<<특별진급>>"
+  },
+  {
+   "ident": "Teukbyeoljingeup1",
+   "term": "<<특별진급/1>>"
+  },
+  {
+   "ident": "Teukbyeoljingeupdaesang",
+   "term": "<<특별진급대상>>"
+  },
+  {
+   "ident": "Porogadoem",
+   "term": "<<포로가됨>>"
+  },
+  {
+   "ident": "Porogajok",
+   "term": "<<포로가족>>"
+  },
+  {
+   "ident": "Porogajokdaeujiwon",
+   "term": "<<포로가족대우지원>>"
+  },
+  {
+   "ident": "Pilyo",
+   "term": "<<필요>>"
+  },
+  {
+   "ident": "Pilyohadagoinjeong",
+   "term": "<<필요하다고인정>>"
+  },
+  {
+   "ident": "Pilyohangyeongu",
+   "term": "<<필요한경우>>"
+  },
+  {
+   "ident": "Hasa",
+   "term": "<<하사>>"
+  },
+  {
+   "ident": "Hanggonggi",
+   "term": "<<항공기>>"
+  },
+  {
+   "ident": "Haeji",
+   "term": "<<해지>>"
+  },
+  {
+   "ident": "Haeji2",
+   "term": "<<해지/2>>"
+  },
+  {
+   "ident": "Haengsa",
+   "term": "<<행사>>"
+  },
+  {
+   "ident": "Haengwi",
+   "term": "<<행위>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Haengwijax",
+   "term": "<<행위자x>>"
+  },
+  {
+   "ident": "Heoga",
+   "term": "<<허가>>"
+  },
+  {
+   "ident": "Heoga1",
+   "term": "<<허가/1>>"
+  },
+  {
+   "ident": "Hyeong",
+   "term": "<<형>>"
+  },
+  {
+   "ident": "Hwalyonggachi",
+   "term": "<<활용가치>>"
+  },
+  {
+   "ident": "Hwalyonggachi1",
+   "term": "<<활용가치/1>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

@@ -1,0 +1,693 @@
+{
+ "entries": [
+  {
+   "ident": "Geoso",
+   "term": "<<거소>>"
+  },
+  {
+   "ident": "Gongmujiphaengmokjeokyeolram",
+   "term": "<<공무집행목적열람>>"
+  },
+  {
+   "ident": "Gwangyebeopryeonggeungeoyeolram",
+   "term": "<<관계법령근거열람>>"
+  },
+  {
+   "ident": "Gwangyebeopryeongjeolcha",
+   "term": "<<관계법령절차>>"
+  },
+  {
+   "ident": "Gwangyebeopindanche",
+   "term": "<<관계법인단체>>"
+  },
+  {
+   "ident": "Gwanryeonseomyeon",
+   "term": "<<관련서면>>"
+  },
+  {
+   "ident": "Gwanjang",
+   "term": "<<관장>>"
+  },
+  {
+   "ident": "Gwangyeokjachijang",
+   "term": "<<광역자치장>>"
+  },
+  {
+   "ident": "Guchukunyeonggwanri",
+   "term": "<<구축운영관리>>"
+  },
+  {
+   "ident": "Gukmin",
+   "term": "<<국민>>"
+  },
+  {
+   "ident": "Gunsu",
+   "term": "<<군수>>"
+  },
+  {
+   "ident": "Gwonhanwiim",
+   "term": "<<권한위임>>"
+  },
+  {
+   "ident": "Gwonhanwiim3",
+   "term": "<<권한위임/3>>"
+  },
+  {
+   "ident": "Gwonhanwitak",
+   "term": "<<권한위탁>>"
+  },
+  {
+   "ident": "Gwonhanwitak3",
+   "term": "<<권한위탁/3>>"
+  },
+  {
+   "ident": "Gwonhanilbu",
+   "term": "<<권한일부>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Gitapilyosahang",
+   "term": "<<기타필요사항>>"
+  },
+  {
+   "ident": "Nalin",
+   "term": "<<날인>>"
+  },
+  {
+   "ident": "Nalin1",
+   "term": "<<날인/1>>"
+  },
+  {
+   "ident": "Nalinpilyo",
+   "term": "<<날인필요>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Daeri",
+   "term": "<<대리>>"
+  },
+  {
+   "ident": "Daeriin",
+   "term": "<<대리인>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daesangja",
+   "term": "<<대상자>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Daetongryeongryeonggigwanbeopindanche",
+   "term": "<<대통령령기관법인단체>>"
+  },
+  {
+   "ident": "Daetongryeongryeongsayu",
+   "term": "<<대통령령사유>>"
+  },
+  {
+   "ident": "Daetongryeongryeongwiimsusuryo",
+   "term": "<<대통령령위임수수료>>"
+  },
+  {
+   "ident": "Dongui",
+   "term": "<<동의>>"
+  },
+  {
+   "ident": "Donguieopisincheong",
+   "term": "<<동의없이신청>>"
+  },
+  {
+   "ident": "Ttareum",
+   "term": "<<따름>>"
+  },
+  {
+   "ident": "Mokjeok",
+   "term": "<<목적>>"
+  },
+  {
+   "ident": "Munseo",
+   "term": "<<문서>>"
+  },
+  {
+   "ident": "Miseongnyeonja",
+   "term": "<<미성년자>>"
+  },
+  {
+   "ident": "Minwonin",
+   "term": "<<민원인>>"
+  },
+  {
+   "ident": "Balgeup",
+   "term": "<<발급>>"
+  },
+  {
+   "ident": "Balgeup1",
+   "term": "<<발급/1>>"
+  },
+  {
+   "ident": "Balgeupgwanrisamu",
+   "term": "<<발급관리사무>>"
+  },
+  {
+   "ident": "Balgeupgigwan",
+   "term": "<<발급기관>>"
+  },
+  {
+   "ident": "Balgeupgigwanhwakin",
+   "term": "<<발급기관확인>>"
+  },
+  {
+   "ident": "Balgeupbatda",
+   "term": "<<발급받다>>"
+  },
+  {
+   "ident": "Balgeupbeonhomitdaetongryeongryeongsahangpoham",
+   "term": "<<발급번호및대통령령사항포함>>"
+  },
+  {
+   "ident": "Balgeupsamu",
+   "term": "<<발급사무>>"
+  },
+  {
+   "ident": "Balgeupsasilhwakin",
+   "term": "<<발급사실확인>>"
+  },
+  {
+   "ident": "Balgeupsasilhwakin1",
+   "term": "<<발급사실확인/1>>"
+  },
+  {
+   "ident": "Balgeupsasilhwakinyocheong",
+   "term": "<<발급사실확인요청>>"
+  },
+  {
+   "ident": "Balgeupsahang",
+   "term": "<<발급사항>>"
+  },
+  {
+   "ident": "Balgeupsiseutem",
+   "term": "<<발급시스템>>"
+  },
+  {
+   "ident": "Balgeupsiseutemiyong",
+   "term": "<<발급시스템이용>>"
+  },
+  {
+   "ident": "Balgeupsiseutempyojunjeongbo",
+   "term": "<<발급시스템표준정보>>"
+  },
+  {
+   "ident": "Balgeupsincheong",
+   "term": "<<발급신청>>"
+  },
+  {
+   "ident": "Balgeupjaryo",
+   "term": "<<발급자료>>"
+  },
+  {
+   "ident": "Balgeupjeoesayu",
+   "term": "<<발급제외사유>>"
+  },
+  {
+   "ident": "Balgeupjeung",
+   "term": "<<발급증>>"
+  },
+  {
+   "ident": "Balgeupjeungjechulbateum",
+   "term": "<<발급증제출받음>>"
+  },
+  {
+   "ident": "Balgeupharyeoneun",
+   "term": "<<발급하려는>>"
+  },
+  {
+   "ident": "Bangmun",
+   "term": "<<방문>>"
+  },
+  {
+   "ident": "Bangmun1",
+   "term": "<<방문/1>>"
+  },
+  {
+   "ident": "Beopgwan",
+   "term": "<<법관>>"
+  },
+  {
+   "ident": "Beopryeong",
+   "term": "<<법령>>"
+  },
+  {
+   "ident": "Beopwon",
+   "term": "<<법원>>"
+  },
+  {
+   "ident": "Beopin",
+   "term": "<<법인>>"
+  },
+  {
+   "ident": "Beopjeongdaeriin",
+   "term": "<<법정대리인>>"
+  },
+  {
+   "ident": "Beopjeongdaeriindongui",
+   "term": "<<법정대리인동의>>"
+  },
+  {
+   "ident": "Bonin",
+   "term": "<<본인>>"
+  },
+  {
+   "ident": "Boningoyupilchegijae",
+   "term": "<<본인고유필체기재>>"
+  },
+  {
+   "ident": "Boninseomyeong",
+   "term": "<<본인서명>>"
+  },
+  {
+   "ident": "Boninseomyeongsasilhwakinseo",
+   "term": "<<본인서명사실확인서>>"
+  },
+  {
+   "ident": "Boninhwakinjeolcha",
+   "term": "<<본인확인절차>>"
+  },
+  {
+   "ident": "Saram",
+   "term": "<<사람>>"
+  },
+  {
+   "ident": "Samu",
+   "term": "<<사무>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Seomyeong",
+   "term": "<<서명>>"
+  },
+  {
+   "ident": "Seomyeong1",
+   "term": "<<서명/1>>"
+  },
+  {
+   "ident": "Seomyeongyocheong",
+   "term": "<<서명요청>>"
+  },
+  {
+   "ident": "Seomyeongyocheong1",
+   "term": "<<서명요청/1>>"
+  },
+  {
+   "ident": "Seomyeongihaeng",
+   "term": "<<서명이행>>"
+  },
+  {
+   "ident": "Seomyeongihaeng1",
+   "term": "<<서명이행/1>>"
+  },
+  {
+   "ident": "Seongnyeon",
+   "term": "<<성년>>"
+  },
+  {
+   "ident": "Seongnyeonhugyeonin",
+   "term": "<<성년후견인>>"
+  },
+  {
+   "ident": "Seongmyeongsikbyeolganeung",
+   "term": "<<성명식별가능>>"
+  },
+  {
+   "ident": "Seongmyeongsikbyeolgonran",
+   "term": "<<성명식별곤란>>"
+  },
+  {
+   "ident": "Seongmyeongje3jasikbyeolganeung",
+   "term": "<<성명제3자식별가능>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Sosong",
+   "term": "<<소송>>"
+  },
+  {
+   "ident": "Sojang",
+   "term": "<<소장>>"
+  },
+  {
+   "ident": "Sudan",
+   "term": "<<수단>>"
+  },
+  {
+   "ident": "Susa",
+   "term": "<<수사>>"
+  },
+  {
+   "ident": "Susuryo",
+   "term": "<<수수료>>"
+  },
+  {
+   "ident": "Susuryonapbuuimu",
+   "term": "<<수수료납부의무>>"
+  },
+  {
+   "ident": "Susuryonapbuuimu1",
+   "term": "<<수수료납부의무/1>>"
+  },
+  {
+   "ident": "Seungin",
+   "term": "<<승인>>"
+  },
+  {
+   "ident": "Seungin1",
+   "term": "<<승인/1>>"
+  },
+  {
+   "ident": "Seungingwonja",
+   "term": "<<승인권자>>"
+  },
+  {
+   "ident": "Seunginsincheong",
+   "term": "<<승인신청>>"
+  },
+  {
+   "ident": "Seunginjeolchasahang",
+   "term": "<<승인절차사항>>"
+  },
+  {
+   "ident": "Sijang",
+   "term": "<<시장>>"
+  },
+  {
+   "ident": "Sijanggunsugucheongjang",
+   "term": "<<시장군수구청장>>"
+  },
+  {
+   "ident": "Sinbunmihwakin",
+   "term": "<<신분미확인>>"
+  },
+  {
+   "ident": "Sinbunjeung",
+   "term": "<<신분증>>"
+  },
+  {
+   "ident": "Sinbunjeungjongryu",
+   "term": "<<신분증종류>>"
+  },
+  {
+   "ident": "Sinbunhwakin",
+   "term": "<<신분확인>>"
+  },
+  {
+   "ident": "Sinbunhwakin2",
+   "term": "<<신분확인/2>>"
+  },
+  {
+   "ident": "Sinbunhwakinbulneung",
+   "term": "<<신분확인불능>>"
+  },
+  {
+   "ident": "Sincheong",
+   "term": "<<신청>>"
+  },
+  {
+   "ident": "Sincheongbateum",
+   "term": "<<신청받음>>"
+  },
+  {
+   "ident": "Sincheongbateum1",
+   "term": "<<신청받음/1>>"
+  },
+  {
+   "ident": "Sincheongin",
+   "term": "<<신청인>>"
+  },
+  {
+   "ident": "Siljimyeonguihwakinganeung",
+   "term": "<<실지명의확인가능>>"
+  },
+  {
+   "ident": "Eopmuilbu",
+   "term": "<<업무일부>>"
+  },
+  {
+   "ident": "Yeolram",
+   "term": "<<열람>>"
+  },
+  {
+   "ident": "Yeolramsincheong",
+   "term": "<<열람신청>>"
+  },
+  {
+   "ident": "Yeongjang",
+   "term": "<<영장>>"
+  },
+  {
+   "ident": "Oegukin",
+   "term": "<<외국인>>"
+  },
+  {
+   "ident": "Yocheong",
+   "term": "<<요청>>"
+  },
+  {
+   "ident": "Yocheongbangbeop",
+   "term": "<<요청방법>>"
+  },
+  {
+   "ident": "Yocheongbuleung",
+   "term": "<<요청불응>>"
+  },
+  {
+   "ident": "Wiim",
+   "term": "<<위임>>"
+  },
+  {
+   "ident": "Wiimdaetongryeongryeong",
+   "term": "<<위임대통령령>>"
+  },
+  {
+   "ident": "Eupmyeondongjang",
+   "term": "<<읍면동장>>"
+  },
+  {
+   "ident": "Ingamjeungmyeong",
+   "term": "<<인감증명>>"
+  },
+  {
+   "ident": "Ingamjeungmyeongseo",
+   "term": "<<인감증명서>>"
+  },
+  {
+   "ident": "Jaryojegong",
+   "term": "<<자료제공>>"
+  },
+  {
+   "ident": "Jaryojegongyocheongbateum",
+   "term": "<<자료제공요청받음>>"
+  },
+  {
+   "ident": "Jachigugucheongjang",
+   "term": "<<자치구구청장>>"
+  },
+  {
+   "ident": "Jangso",
+   "term": "<<장소>>"
+  },
+  {
+   "ident": "Jeokyongbeomwi",
+   "term": "<<적용범위>>"
+  },
+  {
+   "ident": "Jeonjaboninseomyeonghwakinseo",
+   "term": "<<전자본인서명확인서>>"
+  },
+  {
+   "ident": "Jeonjaboninseomyeonghwakinseobalgeupsiseutem",
+   "term": "<<전자본인서명확인서발급시스템>>"
+  },
+  {
+   "ident": "Jeonjaboninseomyeonghwakinseobalgeupjeung",
+   "term": "<<전자본인서명확인서발급증>>"
+  },
+  {
+   "ident": "Jeonjaseomyeong",
+   "term": "<<전자서명>>"
+  },
+  {
+   "ident": "Jeonjaseomyeong1",
+   "term": "<<전자서명/1>>"
+  },
+  {
+   "ident": "Jeonjaseomyeongbeopje2joje2hohaedang",
+   "term": "<<전자서명법제2조제2호해당>>"
+  },
+  {
+   "ident": "Jeonjajeokbangbeop",
+   "term": "<<전자적방법>>"
+  },
+  {
+   "ident": "Jeolchabangbeop",
+   "term": "<<절차방법>>"
+  },
+  {
+   "ident": "Jechul",
+   "term": "<<제출>>"
+  },
+  {
+   "ident": "Jechul1",
+   "term": "<<제출/1>>"
+  },
+  {
+   "ident": "Jechul3",
+   "term": "<<제출/3>>"
+  },
+  {
+   "ident": "Jechulpilyo",
+   "term": "<<제출필요>>"
+  },
+  {
+   "ident": "Junyongdaesang",
+   "term": "<<준용대상>>"
+  },
+  {
+   "ident": "Junyongjeoesayu",
+   "term": "<<준용제외사유>>"
+  },
+  {
+   "ident": "Jidogamdok",
+   "term": "<<지도감독>>"
+  },
+  {
+   "ident": "Jidogamdok1",
+   "term": "<<지도감독/1>>"
+  },
+  {
+   "ident": "Jibangjachidanche",
+   "term": "<<지방자치단체>>"
+  },
+  {
+   "ident": "Jikjeopbangmun",
+   "term": "<<직접방문>>"
+  },
+  {
+   "ident": "Jikjeopbangmun1",
+   "term": "<<직접방문/1>>"
+  },
+  {
+   "ident": "Jinwihwakinpilyo",
+   "term": "<<진위확인필요>>"
+  },
+  {
+   "ident": "Jinwihwakinpilyo1",
+   "term": "<<진위확인필요/1>>"
+  },
+  {
+   "ident": "Jiphaeng",
+   "term": "<<집행>>"
+  },
+  {
+   "ident": "Chugahwakin",
+   "term": "<<추가확인>>"
+  },
+  {
+   "ident": "Chugahwakin1",
+   "term": "<<추가확인/1>>"
+  },
+  {
+   "ident": "Chulryeok",
+   "term": "<<출력>>"
+  },
+  {
+   "ident": "Pangyeol",
+   "term": "<<판결>>"
+  },
+  {
+   "ident": "Pyeonuijeungjin",
+   "term": "<<편의증진>>"
+  },
+  {
+   "ident": "Piseongnyeonhugyeonin",
+   "term": "<<피성년후견인>>"
+  },
+  {
+   "ident": "Pihanjeonghugyeonin",
+   "term": "<<피한정후견인>>"
+  },
+  {
+   "ident": "Hanjeonghugyeonin",
+   "term": "<<한정후견인>>"
+  },
+  {
+   "ident": "Hanjeonghugyeonindongui",
+   "term": "<<한정후견인동의>>"
+  },
+  {
+   "ident": "Hanjeonghugyeonindonguipilyo",
+   "term": "<<한정후견인동의필요>>"
+  },
+  {
+   "ident": "Haengwi",
+   "term": "<<행위>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Haengjeonggigwandeung",
+   "term": "<<행정기관등>>"
+  },
+  {
+   "ident": "Haengjeonganjeonbujanggwan",
+   "term": "<<행정안전부장관>>"
+  },
+  {
+   "ident": "Hwakin",
+   "term": "<<확인>>"
+  },
+  {
+   "ident": "Hwakinseobalgeup",
+   "term": "<<확인서발급>>"
+  },
+  {
+   "ident": "Hwakinjeolcha",
+   "term": "<<확인절차>>"
+  },
+  {
+   "ident": "Hyoryeokiteum",
+   "term": "<<효력있음>>"
+  },
+  {
+   "ident": "Hyoyulseongjeungjin",
+   "term": "<<효율성증진>>"
+  },
+  {
+   "ident": "Hugyeonin",
+   "term": "<<후견인>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

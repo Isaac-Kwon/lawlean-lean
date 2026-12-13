@@ -1,0 +1,38 @@
+{
+ "decls": [
+  {
+   "article": "L000730.A1",
+   "fixes": {
+    "constant_arg": 2
+   },
+   "human": {
+    "end": 52,
+    "file": "laws/L000730/lean/human.lean",
+    "start": 42
+   },
+   "name": "Lawlean.Sym.L000730.A1.N1",
+   "norm_id": "A1.N1",
+   "pure": {
+    "end": 47,
+    "file": "laws/L000730/lean/pure.lean",
+    "start": 42
+   }
+  },
+  {
+   "article": "L000730.A2",
+   "human": {
+    "end": 66,
+    "file": "laws/L000730/lean/human.lean",
+    "start": 54
+   },
+   "name": "Lawlean.Sym.L000730.A2.N1",
+   "norm_id": "A2.N1",
+   "pure": {
+    "end": 55,
+    "file": "laws/L000730/lean/pure.lean",
+    "start": 49
+   }
+  }
+ ],
+ "schema": "lawlean.lean_index/v1"
+}

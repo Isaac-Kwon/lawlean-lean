@@ -1,0 +1,119 @@
+{
+ "decls": [
+  {
+   "article": "L002035.A1",
+   "human": {
+    "end": 85,
+    "file": "laws/L002035/lean/human.lean",
+    "start": 75
+   },
+   "name": "Lawlean.Sym.L002035.A1.N1",
+   "norm_id": "A1.N1",
+   "pure": {
+    "end": 79,
+    "file": "laws/L002035/lean/pure.lean",
+    "start": 74
+   }
+  },
+  {
+   "article": "L002035.A4",
+   "human": {
+    "end": 97,
+    "file": "laws/L002035/lean/human.lean",
+    "start": 87
+   },
+   "name": "Lawlean.Sym.L002035.A4.N1",
+   "norm_id": "A4.N1",
+   "pure": {
+    "end": 86,
+    "file": "laws/L002035/lean/pure.lean",
+    "start": 81
+   }
+  },
+  {
+   "article": "L002035.A5",
+   "fixes": {
+    "auto_declared": 1
+   },
+   "human": {
+    "end": 109,
+    "file": "laws/L002035/lean/human.lean",
+    "start": 99
+   },
+   "name": "Lawlean.Sym.L002035.A5.N1",
+   "norm_id": "A5.N1",
+   "pure": {
+    "end": 93,
+    "file": "laws/L002035/lean/pure.lean",
+    "start": 88
+   }
+  },
+  {
+   "article": "L002035.A7",
+   "fixes": {
+    "auto_declared": 3,
+    "shadow": 2
+   },
+   "human": {
+    "end": 123,
+    "file": "laws/L002035/lean/human.lean",
+    "start": 111
+   },
+   "name": "Lawlean.Sym.L002035.A7.N1",
+   "norm_id": "A7.N1",
+   "pure": {
+    "end": 101,
+    "file": "laws/L002035/lean/pure.lean",
+    "start": 95
+   }
+  },
+  {
+   "article": "L002035.A8",
+   "human": {
+    "end": 135,
+    "file": "laws/L002035/lean/human.lean",
+    "start": 125
+   },
+   "name": "Lawlean.Sym.L002035.A8.N2",
+   "norm_id": "A8.N2",
+   "pure": {
+    "end": 108,
+    "file": "laws/L002035/lean/pure.lean",
+    "start": 103
+   }
+  },
+  {
+   "article": "L002035",
+   "fixes": {
+    "implicit_exists": 1
+   },
+   "human": {
+    "end": 145,
+    "file": "laws/L002035/lean/human.lean",
+    "start": 137
+   },
+   "name": "Lawlean.Sym.L002035.A8.P1",
+   "norm_id": "A8.P1",
+   "pure": {
+    "end": 115,
+    "file": "laws/L002035/lean/pure.lean",
+    "start": 110
+   }
+  },
+  {
+   "article": "L002035.A2",
+   "human": {
+    "end": 73,
+    "file": "laws/L002035/lean/human.lean",
+    "start": 71
+   },
+   "name": "Lawlean.Sym.L002035.유사수신행위",
+   "pure": {
+    "end": 72,
+    "file": "laws/L002035/lean/pure.lean",
+    "start": 71
+   }
+  }
+ ],
+ "schema": "lawlean.lean_index/v1"
+}

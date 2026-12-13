@@ -1,0 +1,68 @@
+{
+ "decls": [
+  {
+   "article": "L001180.A1",
+   "human": {
+    "end": 70,
+    "file": "laws/L001180/lean/human.lean",
+    "start": 60
+   },
+   "name": "Lawlean.Sym.L001180.A1.N1",
+   "norm_id": "A1.N1",
+   "pure": {
+    "end": 65,
+    "file": "laws/L001180/lean/pure.lean",
+    "start": 60
+   }
+  },
+  {
+   "article": "L001180.A2",
+   "human": {
+    "end": 84,
+    "file": "laws/L001180/lean/human.lean",
+    "start": 72
+   },
+   "name": "Lawlean.Sym.L001180.A2.N1",
+   "norm_id": "A2.N1",
+   "pure": {
+    "end": 73,
+    "file": "laws/L001180/lean/pure.lean",
+    "start": 67
+   }
+  },
+  {
+   "article": "L001180.A3",
+   "fixes": {
+    "shadow": 1
+   },
+   "human": {
+    "end": 96,
+    "file": "laws/L001180/lean/human.lean",
+    "start": 86
+   },
+   "name": "Lawlean.Sym.L001180.A3.N1",
+   "norm_id": "A3.N1",
+   "pure": {
+    "end": 80,
+    "file": "laws/L001180/lean/pure.lean",
+    "start": 75
+   }
+  },
+  {
+   "article": "L001180.A5",
+   "human": {
+    "end": 108,
+    "file": "laws/L001180/lean/human.lean",
+    "start": 98
+   },
+   "name": "Lawlean.Sym.L001180.A5.N1",
+   "norm_id": "A5.N1",
+   "pure": {
+    "end": 87,
+    "file": "laws/L001180/lean/pure.lean",
+    "start": 82
+   }
+  }
+ ],
+ "schema": "lawlean.lean_index/v1"
+}

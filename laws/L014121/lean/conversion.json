@@ -1,0 +1,837 @@
+{
+ "entries": [
+  {
+   "ident": "Gagongcheoribogwan",
+   "term": "<<가공처리보관>>"
+  },
+  {
+   "ident": "Gyeongmibyeongyeong",
+   "term": "<<경미변경>>"
+  },
+  {
+   "ident": "Goyong",
+   "term": "<<고용>>"
+  },
+  {
+   "ident": "Goui",
+   "term": "<<고의>>"
+  },
+  {
+   "ident": "Gwajinggeumbugwa",
+   "term": "<<과징금부과>>"
+  },
+  {
+   "ident": "Gwajinggeumyongdo",
+   "term": "<<과징금용도>>"
+  },
+  {
+   "ident": "Gwangyebeopryul",
+   "term": "<<관계법률>>"
+  },
+  {
+   "ident": "Gyoyukhongbojeongbo",
+   "term": "<<교육홍보정보>>"
+  },
+  {
+   "ident": "Gukga",
+   "term": "<<국가>>"
+  },
+  {
+   "ident": "Gwonhan",
+   "term": "<<권한>>"
+  },
+  {
+   "ident": "Gwonhanilbu",
+   "term": "<<권한일부>>"
+  },
+  {
+   "ident": "Gyujeongdoem",
+   "term": "<<규정됨>>"
+  },
+  {
+   "ident": "Geumgo",
+   "term": "<<금고>>"
+  },
+  {
+   "ident": "Gigan",
+   "term": "<<기간>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Gibongyehoek",
+   "term": "<<기본계획>>"
+  },
+  {
+   "ident": "Gibonmokpyochujinbanghyang",
+   "term": "<<기본목표추진방향>>"
+  },
+  {
+   "ident": "Gisulyeongugaebal",
+   "term": "<<기술연구개발>>"
+  },
+  {
+   "ident": "Gijunwiban",
+   "term": "<<기준위반>>"
+  },
+  {
+   "ident": "Gijunjunsu",
+   "term": "<<기준준수>>"
+  },
+  {
+   "ident": "Gitajosasahang",
+   "term": "<<기타조사사항>>"
+  },
+  {
+   "ident": "Gitajosasahang1",
+   "term": "<<기타조사사항/1>>"
+  },
+  {
+   "ident": "Gihan",
+   "term": "<<기한>>"
+  },
+  {
+   "ident": "Gihueneojihwangyeongbujanggwan",
+   "term": "<<기후에너지환경부장관>>"
+  },
+  {
+   "ident": "Napbugihannaeminap",
+   "term": "<<납부기한내미납>>"
+  },
+  {
+   "ident": "Napbuhayeoyahalja",
+   "term": "<<납부하여야할자>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Daryangbaechul",
+   "term": "<<다량배출>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Daetongryeongryeongsahang",
+   "term": "<<대통령령사항>>"
+  },
+  {
+   "ident": "Daetongryeongryeongjeongham",
+   "term": "<<대통령령정함>>"
+  },
+  {
+   "ident": "Daetongryeongryeongjeongham2",
+   "term": "<<대통령령정함2>>"
+  },
+  {
+   "ident": "Dongui",
+   "term": "<<동의>>"
+  },
+  {
+   "ident": "Myeongryeong",
+   "term": "<<명령>>"
+  },
+  {
+   "ident": "Mokjeok",
+   "term": "<<목적>>"
+  },
+  {
+   "ident": "Miseongnyeonja",
+   "term": "<<미성년자>>"
+  },
+  {
+   "ident": "Miseongnyeonpihugyeonin",
+   "term": "<<미성년피후견인>>"
+  },
+  {
+   "ident": "Balsaengryang",
+   "term": "<<발생량>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Beopin",
+   "term": "<<법인>>"
+  },
+  {
+   "ident": "Byeongyeong",
+   "term": "<<변경>>"
+  },
+  {
+   "ident": "Byeongyeongsingo",
+   "term": "<<변경신고>>"
+  },
+  {
+   "ident": "Byeongyeongharyeo",
+   "term": "<<변경하려>>"
+  },
+  {
+   "ident": "Boyu",
+   "term": "<<보유>>"
+  },
+  {
+   "ident": "Buryeong",
+   "term": "<<부령>>"
+  },
+  {
+   "ident": "Busubalsaengmul",
+   "term": "<<부수발생물>>"
+  },
+  {
+   "ident": "Bunri",
+   "term": "<<분리>>"
+  },
+  {
+   "ident": "Bunribaechul",
+   "term": "<<분리배출>>"
+  },
+  {
+   "ident": "Bunribaechulgijun",
+   "term": "<<분리배출기준>>"
+  },
+  {
+   "ident": "Bunribaechulsiseoljiwon",
+   "term": "<<분리배출시설지원>>"
+  },
+  {
+   "ident": "Bunribaechuluimujadaesang",
+   "term": "<<분리배출의무자대상>>"
+  },
+  {
+   "ident": "Bilryeojuda",
+   "term": "<<빌려주다>>"
+  },
+  {
+   "ident": "Bilryeojuda3",
+   "term": "<<빌려주다/3>>"
+  },
+  {
+   "ident": "Saram",
+   "term": "<<사람>>"
+  },
+  {
+   "ident": "Sayong",
+   "term": "<<사용>>"
+  },
+  {
+   "ident": "Sayong3",
+   "term": "<<사용/3>>"
+  },
+  {
+   "ident": "Sahang",
+   "term": "<<사항>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Sangho",
+   "term": "<<상호>>"
+  },
+  {
+   "ident": "Seolchiunyeong",
+   "term": "<<설치운영>>"
+  },
+  {
+   "ident": "Seolchiunyeong1",
+   "term": "<<설치운영/1>>"
+  },
+  {
+   "ident": "Seolchiunyeongjuche",
+   "term": "<<설치운영주체>>"
+  },
+  {
+   "ident": "Seolchiunyeongpilyosahang",
+   "term": "<<설치운영필요사항>>"
+  },
+  {
+   "ident": "Seongnyeon",
+   "term": "<<성년>>"
+  },
+  {
+   "ident": "Seongnyeonhugyeonin",
+   "term": "<<성년후견인>>"
+  },
+  {
+   "ident": "Seongmyeongsangho",
+   "term": "<<성명상호>>"
+  },
+  {
+   "ident": "Sebucheobungijun",
+   "term": "<<세부처분기준>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Sogakmaeripdaesang",
+   "term": "<<소각매립대상>>"
+  },
+  {
+   "ident": "Sosokgigwanjang",
+   "term": "<<소속기관장>>"
+  },
+  {
+   "ident": "Soyu",
+   "term": "<<소유>>"
+  },
+  {
+   "ident": "Surip",
+   "term": "<<수립>>"
+  },
+  {
+   "ident": "Susa",
+   "term": "<<수사>>"
+  },
+  {
+   "ident": "Susanmul",
+   "term": "<<수산물>>"
+  },
+  {
+   "ident": "Susanmuloebu",
+   "term": "<<수산물외부>>"
+  },
+  {
+   "ident": "Susanmulchwigeup",
+   "term": "<<수산물취급>>"
+  },
+  {
+   "ident": "Susanbusanmul",
+   "term": "<<수산부산물>>"
+  },
+  {
+   "ident": "Susanbusanmulgwanryeongigwandanche",
+   "term": "<<수산부산물관련기관단체>>"
+  },
+  {
+   "ident": "Susanbusanmulbunribaechuluimuja",
+   "term": "<<수산부산물분리배출의무자>>"
+  },
+  {
+   "ident": "Susanbusanmulsujipunban",
+   "term": "<<수산부산물수집운반>>"
+  },
+  {
+   "ident": "Susanbusanmuljunggancheori",
+   "term": "<<수산부산물중간처리>>"
+  },
+  {
+   "ident": "Susanbusanmulcheoriheoga",
+   "term": "<<수산부산물처리허가>>"
+  },
+  {
+   "ident": "Sujipunbaneop",
+   "term": "<<수집운반업>>"
+  },
+  {
+   "ident": "Sidojisa",
+   "term": "<<시도지사>>"
+  },
+  {
+   "ident": "Siseol",
+   "term": "<<시설>>"
+  },
+  {
+   "ident": "Siseoljangbigubi",
+   "term": "<<시설장비구비>>"
+  },
+  {
+   "ident": "Sijanggunsugucheongjang",
+   "term": "<<시장군수구청장>>"
+  },
+  {
+   "ident": "Sichaekmaryeon",
+   "term": "<<시책마련>>"
+  },
+  {
+   "ident": "Sihaeng",
+   "term": "<<시행>>"
+  },
+  {
+   "ident": "Sihaenggyehoek",
+   "term": "<<시행계획>>"
+  },
+  {
+   "ident": "Yeongugaebalbogeup",
+   "term": "<<연구개발보급>>"
+  },
+  {
+   "ident": "Yeonchabyeol",
+   "term": "<<연차별>>"
+  },
+  {
+   "ident": "Yeongeop",
+   "term": "<<영업>>"
+  },
+  {
+   "ident": "Yeongeopjeongji",
+   "term": "<<영업정지>>"
+  },
+  {
+   "ident": "Yeongeopjeongji1",
+   "term": "<<영업정지/1>>"
+  },
+  {
+   "ident": "Yeongeopjeongjigaleum",
+   "term": "<<영업정지갈음>>"
+  },
+  {
+   "ident": "Useonjeokyong",
+   "term": "<<우선적용>>"
+  },
+  {
+   "ident": "Wibanhaengwibyeolgwajinggeumgijun",
+   "term": "<<위반행위별과징금기준>>"
+  },
+  {
+   "ident": "Wiim",
+   "term": "<<위임>>"
+  },
+  {
+   "ident": "Wiimsahang",
+   "term": "<<위임사항>>"
+  },
+  {
+   "ident": "Witak",
+   "term": "<<위탁>>"
+  },
+  {
+   "ident": "Witak1",
+   "term": "<<위탁/1>>"
+  },
+  {
+   "ident": "Witakcheori",
+   "term": "<<위탁처리>>"
+  },
+  {
+   "ident": "Witakcheori3",
+   "term": "<<위탁처리/3>>"
+  },
+  {
+   "ident": "Uimu",
+   "term": "<<의무>>"
+  },
+  {
+   "ident": "Ibeop",
+   "term": "<<이법>>"
+  },
+  {
+   "ident": "Ihaeng",
+   "term": "<<이행>>"
+  },
+  {
+   "ident": "Ihaengmyeongryeong",
+   "term": "<<이행명령>>"
+  },
+  {
+   "ident": "Ihaengmyeongryeong1",
+   "term": "<<이행명령/1>>"
+  },
+  {
+   "ident": "Ihaenghajianeum",
+   "term": "<<이행하지않음>>"
+  },
+  {
+   "ident": "Imwongyeolgyeokbeopin",
+   "term": "<<임원결격법인>>"
+  },
+  {
+   "ident": "Ja",
+   "term": "<<자>>"
+  },
+  {
+   "ident": "Jawonhwa",
+   "term": "<<자원화>>"
+  },
+  {
+   "ident": "Jawonhwasiseol",
+   "term": "<<자원화시설>>"
+  },
+  {
+   "ident": "Jawonhwasiseolunyeongjiwon",
+   "term": "<<자원화시설운영지원>>"
+  },
+  {
+   "ident": "Janjaemul",
+   "term": "<<잔재물>>"
+  },
+  {
+   "ident": "Janjaemul1",
+   "term": "<<잔재물/1>>"
+  },
+  {
+   "ident": "Jaemul",
+   "term": "<<재물>>"
+  },
+  {
+   "ident": "Jaejeonggisuljiwon",
+   "term": "<<재정기술지원>>"
+  },
+  {
+   "ident": "Jaehwalyong",
+   "term": "<<재활용>>"
+  },
+  {
+   "ident": "Jaehwalyonggineung",
+   "term": "<<재활용기능>>"
+  },
+  {
+   "ident": "Jaehwalyongyuhyeongsebunryu",
+   "term": "<<재활용유형세분류>>"
+  },
+  {
+   "ident": "Jaehwalyongjepum",
+   "term": "<<재활용제품>>"
+  },
+  {
+   "ident": "Jaehwalyongjepumpanrohwakdaejiwonsichaekchujin",
+   "term": "<<재활용제품판로확대지원시책추진>>"
+  },
+  {
+   "ident": "Jaehwalyongchokjinsahang",
+   "term": "<<재활용촉진사항>>"
+  },
+  {
+   "ident": "Jeokyongdaesangjongryu",
+   "term": "<<적용대상종류>>"
+  },
+  {
+   "ident": "Je1hangettareum",
+   "term": "<<제1항에따름>>"
+  },
+  {
+   "ident": "Je1hobuteoje3ho",
+   "term": "<<제1호부터제3호>>"
+  },
+  {
+   "ident": "Je2hangttarajechulbateum",
+   "term": "<<제2항따라제출받음>>"
+  },
+  {
+   "ident": "Jejogagong",
+   "term": "<<제조가공>>"
+  },
+  {
+   "ident": "Jechul",
+   "term": "<<제출>>"
+  },
+  {
+   "ident": "Jechul1",
+   "term": "<<제출/1>>"
+  },
+  {
+   "ident": "Jechulbateum",
+   "term": "<<제출받음>>"
+  },
+  {
+   "ident": "Jepumbogwanpanmae",
+   "term": "<<제품보관판매>>"
+  },
+  {
+   "ident": "Josa",
+   "term": "<<조사>>"
+  },
+  {
+   "ident": "Josa1",
+   "term": "<<조사/1>>"
+  },
+  {
+   "ident": "Josagyeolgwa",
+   "term": "<<조사결과>>"
+  },
+  {
+   "ident": "Josadaesang",
+   "term": "<<조사대상>>"
+  },
+  {
+   "ident": "Josasahang",
+   "term": "<<조사사항>>"
+  },
+  {
+   "ident": "Jonghap",
+   "term": "<<종합>>"
+  },
+  {
+   "ident": "Jonghap1",
+   "term": "<<종합/1>>"
+  },
+  {
+   "ident": "Junsu",
+   "term": "<<준수>>"
+  },
+  {
+   "ident": "Junsusahang",
+   "term": "<<준수사항>>"
+  },
+  {
+   "ident": "Junggancheorieop",
+   "term": "<<중간처리업>>"
+  },
+  {
+   "ident": "Jungdaechwisosayu",
+   "term": "<<중대취소사유>>"
+  },
+  {
+   "ident": "Junganghaengjeonggigwanjang",
+   "term": "<<중앙행정기관장>>"
+  },
+  {
+   "ident": "Jungyobyeongyeong",
+   "term": "<<중요변경>>"
+  },
+  {
+   "ident": "Jiwon",
+   "term": "<<지원>>"
+  },
+  {
+   "ident": "Jiwon1",
+   "term": "<<지원/1>>"
+  },
+  {
+   "ident": "Jiphaeng",
+   "term": "<<집행>>"
+  },
+  {
+   "ident": "Jiphaengyuye",
+   "term": "<<집행유예>>"
+  },
+  {
+   "ident": "Jiphaengyuyegyeolgyeok",
+   "term": "<<집행유예결격>>"
+  },
+  {
+   "ident": "Jingsu",
+   "term": "<<징수>>"
+  },
+  {
+   "ident": "Cheori",
+   "term": "<<처리>>"
+  },
+  {
+   "ident": "Cheoribangbeopbyeongyeongmyeongryeong",
+   "term": "<<처리방법변경명령>>"
+  },
+  {
+   "ident": "Cheorisiseoljangbiinryeok",
+   "term": "<<처리시설장비인력>>"
+  },
+  {
+   "ident": "Cheorisiljeok",
+   "term": "<<처리실적>>"
+  },
+  {
+   "ident": "Cheorieop",
+   "term": "<<처리업>>"
+  },
+  {
+   "ident": "Cheorieopja",
+   "term": "<<처리업자>>"
+  },
+  {
+   "ident": "Cheorieopjasingouimuwiban",
+   "term": "<<처리업자신고의무위반>>"
+  },
+  {
+   "ident": "Cheorieopjaheogachwisosayu",
+   "term": "<<처리업자허가취소사유>>"
+  },
+  {
+   "ident": "Cheobeolgyeolgyeok",
+   "term": "<<처벌결격>>"
+  },
+  {
+   "ident": "Cheongmun",
+   "term": "<<청문>>"
+  },
+  {
+   "ident": "Chokjin",
+   "term": "<<촉진>>"
+  },
+  {
+   "ident": "Chokjin1",
+   "term": "<<촉진/1>>"
+  },
+  {
+   "ident": "Chwiso",
+   "term": "<<취소>>"
+  },
+  {
+   "ident": "Chinhwangyeongwisaengcheori",
+   "term": "<<친환경위생처리>>"
+  },
+  {
+   "ident": "Chinhwangyeongwisaengcheori1",
+   "term": "<<친환경위생처리/1>>"
+  },
+  {
+   "ident": "Tonggyejosagyeolgwa",
+   "term": "<<통계조사결과>>"
+  },
+  {
+   "ident": "Tonggyejosageungeo",
+   "term": "<<통계조사근거>>"
+  },
+  {
+   "ident": "Tongbo",
+   "term": "<<통보>>"
+  },
+  {
+   "ident": "Tongbo1",
+   "term": "<<통보/1>>"
+  },
+  {
+   "ident": "Tongji",
+   "term": "<<통지>>"
+  },
+  {
+   "ident": "Tongji1",
+   "term": "<<통지/1>>"
+  },
+  {
+   "ident": "Teukbyeoljachisijangdojisa",
+   "term": "<<특별자치시장도지사>>"
+  },
+  {
+   "ident": "Pasanbokgwonandoem",
+   "term": "<<파산복권안됨>>"
+  },
+  {
+   "ident": "Panrohwakdaejiwon",
+   "term": "<<판로확대지원>>"
+  },
+  {
+   "ident": "Panrohwakdaejiwondaesangnaeyong",
+   "term": "<<판로확대지원대상내용>>"
+  },
+  {
+   "ident": "Pyegimul",
+   "term": "<<폐기물>>"
+  },
+  {
+   "ident": "Poham",
+   "term": "<<포함>>"
+  },
+  {
+   "ident": "Piseongnyeonhugyeonin",
+   "term": "<<피성년후견인>>"
+  },
+  {
+   "ident": "Pihanjeonghugyeonin",
+   "term": "<<피한정후견인>>"
+  },
+  {
+   "ident": "Hanjeonghugyeonin",
+   "term": "<<한정후견인>>"
+  },
+  {
+   "ident": "Haeyangsusanburyeongwiim",
+   "term": "<<해양수산부령위임>>"
+  },
+  {
+   "ident": "Haeyangsusanburyeongjeongham",
+   "term": "<<해양수산부령정함>>"
+  },
+  {
+   "ident": "Haeyangsusanbujanggwan",
+   "term": "<<해양수산부장관>>"
+  },
+  {
+   "ident": "Haeyangsusanbujanggwanjeongham",
+   "term": "<<해양수산부장관정함>>"
+  },
+  {
+   "ident": "Haengwi",
+   "term": "<<행위>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Heoga",
+   "term": "<<허가>>"
+  },
+  {
+   "ident": "Heoga1",
+   "term": "<<허가/1>>"
+  },
+  {
+   "ident": "Heogabateum",
+   "term": "<<허가받음>>"
+  },
+  {
+   "ident": "Heogajeung",
+   "term": "<<허가증>>"
+  },
+  {
+   "ident": "Heogachwiso",
+   "term": "<<허가취소>>"
+  },
+  {
+   "ident": "Heogachwiso1",
+   "term": "<<허가취소/1>>"
+  },
+  {
+   "ident": "Heogachwisogyeolgyeok",
+   "term": "<<허가취소결격>>"
+  },
+  {
+   "ident": "Heogachwisosayu",
+   "term": "<<허가취소사유>>"
+  },
+  {
+   "ident": "Heogachwisocheobun",
+   "term": "<<허가취소처분>>"
+  },
+  {
+   "ident": "Hyeopui",
+   "term": "<<협의>>"
+  },
+  {
+   "ident": "Hyeopui1",
+   "term": "<<협의/1>>"
+  },
+  {
+   "ident": "Hyeong",
+   "term": "<<형>>"
+  },
+  {
+   "ident": "Honhap",
+   "term": "<<혼합>>"
+  },
+  {
+   "ident": "Honhap1",
+   "term": "<<혼합/1>>"
+  },
+  {
+   "ident": "Hyoyuliyong",
+   "term": "<<효율이용>>"
+  },
+  {
+   "ident": "Hyoyuliyong1",
+   "term": "<<효율이용/1>>"
+  },
+  {
+   "ident": "Hugyeonin",
+   "term": "<<후견인>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

@@ -1,0 +1,56 @@
+{
+ "decls": [
+  {
+   "article": "L001119.A1",
+   "fixes": {
+    "auto_declared": 1,
+    "shadow": 1
+   },
+   "human": {
+    "end": 64,
+    "file": "laws/L001119/lean/human.lean",
+    "start": 54
+   },
+   "name": "Lawlean.Sym.L001119.A1.N1",
+   "norm_id": "A1.N1",
+   "pure": {
+    "end": 58,
+    "file": "laws/L001119/lean/pure.lean",
+    "start": 53
+   }
+  },
+  {
+   "article": "L001119.A3",
+   "fixes": {
+    "constant_arg": 1
+   },
+   "human": {
+    "end": 76,
+    "file": "laws/L001119/lean/human.lean",
+    "start": 66
+   },
+   "name": "Lawlean.Sym.L001119.A3.N1",
+   "norm_id": "A3.N1",
+   "pure": {
+    "end": 65,
+    "file": "laws/L001119/lean/pure.lean",
+    "start": 60
+   }
+  },
+  {
+   "article": "L001119.A2",
+   "human": {
+    "end": 52,
+    "file": "laws/L001119/lean/human.lean",
+    "start": 50
+   },
+   "name": "Lawlean.Sym.L001119.헌정질서파괴범죄",
+   "pure": {
+    "end": 51,
+    "file": "laws/L001119/lean/pure.lean",
+    "start": 50
+   }
+  }
+ ],
+ "schema": "lawlean.lean_index/v1"
+}

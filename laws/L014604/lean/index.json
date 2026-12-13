@@ -1,0 +1,126 @@
+{
+ "decls": [
+  {
+   "article": "L014604.A1",
+   "human": {
+    "end": 60,
+    "file": "laws/L014604/lean/human.lean",
+    "start": 50
+   },
+   "name": "Lawlean.Sym.L014604.A1.N1",
+   "norm_id": "A1.N1",
+   "pure": {
+    "end": 54,
+    "file": "laws/L014604/lean/pure.lean",
+    "start": 49
+   }
+  },
+  {
+   "article": "L014604.A2",
+   "human": {
+    "end": 72,
+    "file": "laws/L014604/lean/human.lean",
+    "start": 62
+   },
+   "name": "Lawlean.Sym.L014604.A2.N1",
+   "norm_id": "A2.N1",
+   "pure": {
+    "end": 61,
+    "file": "laws/L014604/lean/pure.lean",
+    "start": 56
+   }
+  },
+  {
+   "article": "L014604.A2",
+   "fixes": {
+    "auto_declared": 2,
+    "constant_arg": 2
+   },
+   "human": {
+    "end": 84,
+    "file": "laws/L014604/lean/human.lean",
+    "start": 74
+   },
+   "name": "Lawlean.Sym.L014604.A2.N2",
+   "norm_id": "A2.N2",
+   "pure": {
+    "end": 68,
+    "file": "laws/L014604/lean/pure.lean",
+    "start": 63
+   }
+  },
+  {
+   "article": "L014604.A2",
+   "fixes": {
+    "auto_declared": 1,
+    "constant_arg": 2
+   },
+   "human": {
+    "end": 96,
+    "file": "laws/L014604/lean/human.lean",
+    "start": 86
+   },
+   "name": "Lawlean.Sym.L014604.A2.N3",
+   "norm_id": "A2.N3",
+   "pure": {
+    "end": 75,
+    "file": "laws/L014604/lean/pure.lean",
+    "start": 70
+   }
+  },
+  {
+   "article": "L014604.A3",
+   "fixes": {
+    "arity_variant": 1,
+    "auto_declared": 1,
+    "shadow": 2
+   },
+   "human": {
+    "end": 108,
+    "file": "laws/L014604/lean/human.lean",
+    "start": 98
+   },
+   "name": "Lawlean.Sym.L014604.A3.N1",
+   "norm_id": "A3.N1",
+   "pure": {
+    "end": 82,
+    "file": "laws/L014604/lean/pure.lean",
+    "start": 77
+   }
+  },
+  {
+   "article": "L014604.A3",
+   "fixes": {
+    "arity_variant": 1,
+    "shadow": 2
+   },
+   "human": {
+    "end": 120,
+    "file": "laws/L014604/lean/human.lean",
+    "start": 110
+   },
+   "name": "Lawlean.Sym.L014604.A3.N2",
+   "norm_id": "A3.N2",
+   "pure": {
+    "end": 89,
+    "file": "laws/L014604/lean/pure.lean",
+    "start": 84
+   }
+  },
+  {
+   "article": "L014604.A2",
+   "human": {
+    "end": 48,
+    "file": "laws/L014604/lean/human.lean",
+    "start": 46
+   },
+   "name": "Lawlean.Sym.L014604.검단구관할",
+   "pure": {
+    "end": 47,
+    "file": "laws/L014604/lean/pure.lean",
+    "start": 46
+   }
+  }
+ ],
+ "schema": "lawlean.lean_index/v1"
+}

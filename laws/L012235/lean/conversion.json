@@ -1,0 +1,973 @@
+{
+ "entries": [
+  {
+   "ident": "T10ilinae",
+   "term": "<<10일이내>>"
+  },
+  {
+   "ident": "T2nyeoninae",
+   "term": "<<2년이내>>"
+  },
+  {
+   "ident": "T30ilinae",
+   "term": "<<30일이내>>"
+  },
+  {
+   "ident": "T7ilinae",
+   "term": "<<7일이내>>"
+  },
+  {
+   "ident": "Gansohwajedo",
+   "term": "<<간소화제도>>"
+  },
+  {
+   "ident": "Gaebal",
+   "term": "<<개발>>"
+  },
+  {
+   "ident": "Gaebalhaengwi",
+   "term": "<<개발행위>>"
+  },
+  {
+   "ident": "Gaebalhaengwiheogageonchukheoga",
+   "term": "<<개발행위허가건축허가>>"
+  },
+  {
+   "ident": "Gaechoe",
+   "term": "<<개최>>"
+  },
+  {
+   "ident": "Gaechoe1",
+   "term": "<<개최/1>>"
+  },
+  {
+   "ident": "Geonchuk",
+   "term": "<<건축>>"
+  },
+  {
+   "ident": "Geonchukwiwonhoe",
+   "term": "<<건축위원회>>"
+  },
+  {
+   "ident": "Gyeoljeong",
+   "term": "<<결정>>"
+  },
+  {
+   "ident": "Gyeoljeongganeung",
+   "term": "<<결정가능>>"
+  },
+  {
+   "ident": "Gonggaeyocheong",
+   "term": "<<공개요청>>"
+  },
+  {
+   "ident": "Gonggonggigwan",
+   "term": "<<공공기관>>"
+  },
+  {
+   "ident": "Gonggongdeiteo",
+   "term": "<<공공데이터>>"
+  },
+  {
+   "ident": "Gonggongdeiteojegongjeolcha",
+   "term": "<<공공데이터제공절차>>"
+  },
+  {
+   "ident": "Gongjangseolripdeung",
+   "term": "<<공장설립등>>"
+  },
+  {
+   "ident": "Gongjangseolriponrainjiwonsiseutem",
+   "term": "<<공장설립온라인지원시스템>>"
+  },
+  {
+   "ident": "Gongcheonghoesilsi",
+   "term": "<<공청회실시>>"
+  },
+  {
+   "ident": "Gwangyegigwanhyeopui",
+   "term": "<<관계기관협의>>"
+  },
+  {
+   "ident": "Gwangyehaengjeonggigwan",
+   "term": "<<관계행정기관>>"
+  },
+  {
+   "ident": "Gwangyehaengjeonggigwanjang",
+   "term": "<<관계행정기관장>>"
+  },
+  {
+   "ident": "Gwanryeonbeopryul",
+   "term": "<<관련법률>>"
+  },
+  {
+   "ident": "Gwanryeonwiwonhoe",
+   "term": "<<관련위원회>>"
+  },
+  {
+   "ident": "Gwanrijeongbo",
+   "term": "<<관리정보>>"
+  },
+  {
+   "ident": "Guchuk",
+   "term": "<<구축>>"
+  },
+  {
+   "ident": "Gukga",
+   "term": "<<국가>>"
+  },
+  {
+   "ident": "Gukgagyeongjaengryeok",
+   "term": "<<국가경쟁력>>"
+  },
+  {
+   "ident": "Gukmin",
+   "term": "<<국민>>"
+  },
+  {
+   "ident": "Gukminbulpyeon",
+   "term": "<<국민불편>>"
+  },
+  {
+   "ident": "Guktogyotongbujanggwan",
+   "term": "<<국토교통부장관>>"
+  },
+  {
+   "ident": "Guktoiyongjeongbochegye",
+   "term": "<<국토이용정보체계>>"
+  },
+  {
+   "ident": "Gyujesahang",
+   "term": "<<규제사항>>"
+  },
+  {
+   "ident": "Geubakuisahang",
+   "term": "<<그밖의사항>>"
+  },
+  {
+   "ident": "Geubakuijeongbojeolchajiwongineung",
+   "term": "<<그밖의정보절차지원기능>>"
+  },
+  {
+   "ident": "Gigan",
+   "term": "<<기간>>"
+  },
+  {
+   "ident": "Gigan2",
+   "term": "<<기간/2>>"
+  },
+  {
+   "ident": "Gigannaehyeopui",
+   "term": "<<기간내협의>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Gibansiseolyongryang",
+   "term": "<<기반시설용량>>"
+  },
+  {
+   "ident": "Gijae",
+   "term": "<<기재>>"
+  },
+  {
+   "ident": "Gihan",
+   "term": "<<기한>>"
+  },
+  {
+   "ident": "Gihan3",
+   "term": "<<기한/3>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daesuseon",
+   "term": "<<대수선>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Daetongryeongryeongwiim",
+   "term": "<<대통령령위임>>"
+  },
+  {
+   "ident": "Daetongryeongryeongwiimsahang",
+   "term": "<<대통령령위임사항>>"
+  },
+  {
+   "ident": "Daetongryeongryeongjaryo",
+   "term": "<<대통령령자료>>"
+  },
+  {
+   "ident": "Dongsichaksu",
+   "term": "<<동시착수>>"
+  },
+  {
+   "ident": "Dongilbowansahang",
+   "term": "<<동일보완사항>>"
+  },
+  {
+   "ident": "Maryeon",
+   "term": "<<마련>>"
+  },
+  {
+   "ident": "Mokjeok",
+   "term": "<<목적>>"
+  },
+  {
+   "ident": "Munseo",
+   "term": "<<문서>>"
+  },
+  {
+   "ident": "Minganjeonmunga",
+   "term": "<<민간전문가>>"
+  },
+  {
+   "ident": "Banyeong",
+   "term": "<<반영>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Bogo",
+   "term": "<<보고>>"
+  },
+  {
+   "ident": "Bogo1",
+   "term": "<<보고/1>>"
+  },
+  {
+   "ident": "Bogojugi",
+   "term": "<<보고주기>>"
+  },
+  {
+   "ident": "Bogojugi1",
+   "term": "<<보고주기/1>>"
+  },
+  {
+   "ident": "Bowangigan",
+   "term": "<<보완기간>>"
+  },
+  {
+   "ident": "Bowangiganjeoe",
+   "term": "<<보완기간제외>>"
+  },
+  {
+   "ident": "Bowanyogu",
+   "term": "<<보완요구>>"
+  },
+  {
+   "ident": "Bowanyoguhoetsu",
+   "term": "<<보완요구횟수>>"
+  },
+  {
+   "ident": "Boyu",
+   "term": "<<보유>>"
+  },
+  {
+   "ident": "Bunrisunchasincheong",
+   "term": "<<분리순차신청>>"
+  },
+  {
+   "ident": "Bulpyeon",
+   "term": "<<불편>>"
+  },
+  {
+   "ident": "Bulheogapandan",
+   "term": "<<불허가판단>>"
+  },
+  {
+   "ident": "Bigonggaedaesangjeongbo",
+   "term": "<<비공개대상정보>>"
+  },
+  {
+   "ident": "Saan",
+   "term": "<<사안>>"
+  },
+  {
+   "ident": "Sayonggwonhwakbo",
+   "term": "<<사용권확보>>"
+  },
+  {
+   "ident": "Sajeonsimui",
+   "term": "<<사전심의>>"
+  },
+  {
+   "ident": "Sajeonsimuigyeolgwatongbo",
+   "term": "<<사전심의결과통보>>"
+  },
+  {
+   "ident": "Sajeonsimuireulgeochinsincheong",
+   "term": "<<사전심의를거친신청>>"
+  },
+  {
+   "ident": "Sajeonsimuisincheong",
+   "term": "<<사전심의신청>>"
+  },
+  {
+   "ident": "Sajeonsimuisincheongin",
+   "term": "<<사전심의신청인>>"
+  },
+  {
+   "ident": "Sajeonsimuiwiimsahang",
+   "term": "<<사전심의위임사항>>"
+  },
+  {
+   "ident": "Sajeonsimuihyoryeoksangsil",
+   "term": "<<사전심의효력상실>>"
+  },
+  {
+   "ident": "Sajeonsimuihyoryeoksangsilsayu",
+   "term": "<<사전심의효력상실사유>>"
+  },
+  {
+   "ident": "Saneoptongsangbujanggwan",
+   "term": "<<산업통상부장관>>"
+  },
+  {
+   "ident": "Sangdamjamungineung",
+   "term": "<<상담자문기능>>"
+  },
+  {
+   "ident": "Sangdamjamunsahang",
+   "term": "<<상담자문사항>>"
+  },
+  {
+   "ident": "Sangdamjamunsincheong",
+   "term": "<<상담자문신청>>"
+  },
+  {
+   "ident": "Sangdamjamunsincheong1",
+   "term": "<<상담자문신청/1>>"
+  },
+  {
+   "ident": "Sangdamjamunsincheongseo",
+   "term": "<<상담자문신청서>>"
+  },
+  {
+   "ident": "Sangdamjamunsincheongseo1",
+   "term": "<<상담자문신청서/1>>"
+  },
+  {
+   "ident": "Sangdamjamunjeolchawiimsahang",
+   "term": "<<상담자문절차위임사항>>"
+  },
+  {
+   "ident": "Sangdamjamunjeongbojegong",
+   "term": "<<상담자문정보제공>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Seoryubowanjeoe",
+   "term": "<<서류보완제외>>"
+  },
+  {
+   "ident": "Seoryubowanjechul",
+   "term": "<<서류보완제출>>"
+  },
+  {
+   "ident": "Seoryujechul",
+   "term": "<<서류제출>>"
+  },
+  {
+   "ident": "Seoryujechul1",
+   "term": "<<서류제출/1>>"
+  },
+  {
+   "ident": "Seolmyeonghoesilsi",
+   "term": "<<설명회실시>>"
+  },
+  {
+   "ident": "Seonggwabogopyeonggagineung",
+   "term": "<<성과보고평가기능>>"
+  },
+  {
+   "ident": "Seongmyeongjuso",
+   "term": "<<성명주소>>"
+  },
+  {
+   "ident": "Sebuunyeonggijun",
+   "term": "<<세부운영기준>>"
+  },
+  {
+   "ident": "Sebujeolcha",
+   "term": "<<세부절차>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Sogwanjunganghaengjeonggigwanjang",
+   "term": "<<소관중앙행정기관장>>"
+  },
+  {
+   "ident": "Sogwanjibangjachijang",
+   "term": "<<소관지방자치장>>"
+  },
+  {
+   "ident": "Soyogiganjanggihwa",
+   "term": "<<소요기간장기화>>"
+  },
+  {
+   "ident": "Soyugwon",
+   "term": "<<소유권>>"
+  },
+  {
+   "ident": "Soyugwonhwakbo",
+   "term": "<<소유권확보>>"
+  },
+  {
+   "ident": "Soyuja",
+   "term": "<<소유자>>"
+  },
+  {
+   "ident": "Soyuja1",
+   "term": "<<소유자/1>>"
+  },
+  {
+   "ident": "Sojip",
+   "term": "<<소집>>"
+  },
+  {
+   "ident": "Sojip1",
+   "term": "<<소집/1>>"
+  },
+  {
+   "ident": "Suyongganju",
+   "term": "<<수용간주>>"
+  },
+  {
+   "ident": "Sincheong",
+   "term": "<<신청>>"
+  },
+  {
+   "ident": "Sincheong2",
+   "term": "<<신청/2>>"
+  },
+  {
+   "ident": "Sincheongseojeopsu",
+   "term": "<<신청서접수>>"
+  },
+  {
+   "ident": "Sincheongettareunjeolcha",
+   "term": "<<신청에따른절차>>"
+  },
+  {
+   "ident": "Sincheongin",
+   "term": "<<신청인>>"
+  },
+  {
+   "ident": "Sincheonginbowan",
+   "term": "<<신청인보완>>"
+  },
+  {
+   "ident": "Sincheongjeopsu",
+   "term": "<<신청접수>>"
+  },
+  {
+   "ident": "Sincheongjeopsugineung",
+   "term": "<<신청접수기능>>"
+  },
+  {
+   "ident": "Sincheongheoganaeyong",
+   "term": "<<신청허가내용>>"
+  },
+  {
+   "ident": "Sincheonghyeonhwang",
+   "term": "<<신청현황>>"
+  },
+  {
+   "ident": "Siljeokseonggwa",
+   "term": "<<실적성과>>"
+  },
+  {
+   "ident": "Simuisaengryak",
+   "term": "<<심의생략>>"
+  },
+  {
+   "ident": "Simuisaengryak1",
+   "term": "<<심의생략/1>>"
+  },
+  {
+   "ident": "Simuiwanryo",
+   "term": "<<심의완료>>"
+  },
+  {
+   "ident": "Simuiwanryo1",
+   "term": "<<심의완료/1>>"
+  },
+  {
+   "ident": "Simuiwanryoil",
+   "term": "<<심의완료일>>"
+  },
+  {
+   "ident": "Simuiwiwonhoehoeuirok",
+   "term": "<<심의위원회회의록>>"
+  },
+  {
+   "ident": "Eopmuhyeopuijiwongineung",
+   "term": "<<업무협의지원기능>>"
+  },
+  {
+   "ident": "Yeondong",
+   "term": "<<연동>>"
+  },
+  {
+   "ident": "Yeonjang",
+   "term": "<<연장>>"
+  },
+  {
+   "ident": "Yeonjang1",
+   "term": "<<연장/1>>"
+  },
+  {
+   "ident": "Yesanbeomwijiwon",
+   "term": "<<예산범위지원>>"
+  },
+  {
+   "ident": "Yejeongbujigaeyo",
+   "term": "<<예정부지개요>>"
+  },
+  {
+   "ident": "Yocheongsahang",
+   "term": "<<요청사항>>"
+  },
+  {
+   "ident": "Useonjeokyong",
+   "term": "<<우선적용>>"
+  },
+  {
+   "ident": "Unyeong",
+   "term": "<<운영>>"
+  },
+  {
+   "ident": "Unyeongjichim",
+   "term": "<<운영지침>>"
+  },
+  {
+   "ident": "Wiwonhoe",
+   "term": "<<위원회>>"
+  },
+  {
+   "ident": "Wiwonhoesimui",
+   "term": "<<위원회심의>>"
+  },
+  {
+   "ident": "Wiwonhoesimuiyocheong",
+   "term": "<<위원회심의요청>>"
+  },
+  {
+   "ident": "Wiimjeonghagi",
+   "term": "<<위임정하기>>"
+  },
+  {
+   "ident": "Yusasarye",
+   "term": "<<유사사례>>"
+  },
+  {
+   "ident": "Uigyeon",
+   "term": "<<의견>>"
+  },
+  {
+   "ident": "Uigyeonsuryeom",
+   "term": "<<의견수렴>>"
+  },
+  {
+   "ident": "Uigyeonjesi",
+   "term": "<<의견제시>>"
+  },
+  {
+   "ident": "Uigyeonjesi1",
+   "term": "<<의견제시/1>>"
+  },
+  {
+   "ident": "Igyeon",
+   "term": "<<이견>>"
+  },
+  {
+   "ident": "Igyeonmijojeong",
+   "term": "<<이견미조정>>"
+  },
+  {
+   "ident": "Ibeop",
+   "term": "<<이법>>"
+  },
+  {
+   "ident": "Iyong",
+   "term": "<<이용>>"
+  },
+  {
+   "ident": "Ihaedohyangsang",
+   "term": "<<이해도향상>>"
+  },
+  {
+   "ident": "Inryeokbiyong",
+   "term": "<<인력비용>>"
+  },
+  {
+   "ident": "Inheogajeolcha",
+   "term": "<<인허가절차>>"
+  },
+  {
+   "ident": "Jangso",
+   "term": "<<장소>>"
+  },
+  {
+   "ident": "Jaebowanyogu",
+   "term": "<<재보완요구>>"
+  },
+  {
+   "ident": "Jaesincheonggeumji",
+   "term": "<<재신청금지>>"
+  },
+  {
+   "ident": "Jaesincheonggeumji1",
+   "term": "<<재신청금지/1>>"
+  },
+  {
+   "ident": "Jaesim",
+   "term": "<<재심>>"
+  },
+  {
+   "ident": "Jaesimuihoetsu",
+   "term": "<<재심의횟수>>"
+  },
+  {
+   "ident": "Jeokyong",
+   "term": "<<적용>>"
+  },
+  {
+   "ident": "Jeokyongdaesang",
+   "term": "<<적용대상>>"
+  },
+  {
+   "ident": "Jeondamsenteo",
+   "term": "<<전담센터>>"
+  },
+  {
+   "ident": "Jeonjajeokbangbeopuigyeonsuryeom",
+   "term": "<<전자적방법의견수렴>>"
+  },
+  {
+   "ident": "Jeonjajeongbocheorisiseutem",
+   "term": "<<전자정보처리시스템>>"
+  },
+  {
+   "ident": "Jeopsu",
+   "term": "<<접수>>"
+  },
+  {
+   "ident": "Jeongbo",
+   "term": "<<정보>>"
+  },
+  {
+   "ident": "Jeongbogonggae",
+   "term": "<<정보공개>>"
+  },
+  {
+   "ident": "Jeongbogonggaejeolchabangbeop",
+   "term": "<<정보공개절차방법>>"
+  },
+  {
+   "ident": "Jeongbogonggaejegong",
+   "term": "<<정보공개제공>>"
+  },
+  {
+   "ident": "Jeongbogonggaejegong1",
+   "term": "<<정보공개제공/1>>"
+  },
+  {
+   "ident": "Jeongbojegonggineung",
+   "term": "<<정보제공기능>>"
+  },
+  {
+   "ident": "Jeongbu",
+   "term": "<<정부>>"
+  },
+  {
+   "ident": "Jeonghaneunba",
+   "term": "<<정하는바>>"
+  },
+  {
+   "ident": "Jeonghayeogosi",
+   "term": "<<정하여고시>>"
+  },
+  {
+   "ident": "Jeongham",
+   "term": "<<정함>>"
+  },
+  {
+   "ident": "Je3joheoga",
+   "term": "<<제3조허가>>"
+  },
+  {
+   "ident": "Je3joheogaseungin",
+   "term": "<<제3조허가승인>>"
+  },
+  {
+   "ident": "Jegong",
+   "term": "<<제공>>"
+  },
+  {
+   "ident": "Jegong1",
+   "term": "<<제공/1>>"
+  },
+  {
+   "ident": "Jegongyocheong",
+   "term": "<<제공요청>>"
+  },
+  {
+   "ident": "Jegongyocheong1",
+   "term": "<<제공요청/1>>"
+  },
+  {
+   "ident": "Jojeonggyeolgwa",
+   "term": "<<조정결과>>"
+  },
+  {
+   "ident": "Jojeongsincheong",
+   "term": "<<조정신청>>"
+  },
+  {
+   "ident": "Juminuigyeonsuryeomjiwongineung",
+   "term": "<<주민의견수렴지원기능>>"
+  },
+  {
+   "ident": "Juso",
+   "term": "<<주소>>"
+  },
+  {
+   "ident": "Jungangdosigyehoekwiwonhoe",
+   "term": "<<중앙도시계획위원회>>"
+  },
+  {
+   "ident": "Jibangdosigyehoekwiwonhoe",
+   "term": "<<지방도시계획위원회>>"
+  },
+  {
+   "ident": "Jibangjachidanche",
+   "term": "<<지방자치단체>>"
+  },
+  {
+   "ident": "Jijeokdo",
+   "term": "<<지적도>>"
+  },
+  {
+   "ident": "Jihyeongdo",
+   "term": "<<지형도>>"
+  },
+  {
+   "ident": "Chamseok",
+   "term": "<<참석>>"
+  },
+  {
+   "ident": "Chamseok1",
+   "term": "<<참석/1>>"
+  },
+  {
+   "ident": "Chaekmunoryeok",
+   "term": "<<책무노력>>"
+  },
+  {
+   "ident": "Choedae1hoe",
+   "term": "<<최대1회>>"
+  },
+  {
+   "ident": "Toji",
+   "term": "<<토지>>"
+  },
+  {
+   "ident": "Tojigaebalbojeongyehoek",
+   "term": "<<토지개발보전계획>>"
+  },
+  {
+   "ident": "Tojiiyong",
+   "term": "<<토지이용>>"
+  },
+  {
+   "ident": "Tojiiyongeulharyeoneunja",
+   "term": "<<토지이용을하려는자>>"
+  },
+  {
+   "ident": "Tojiiyonginheoga",
+   "term": "<<토지이용인허가>>"
+  },
+  {
+   "ident": "Tojiiyonginheogagwonja",
+   "term": "<<토지이용인허가권자>>"
+  },
+  {
+   "ident": "Tojiiyonginheogagwonja2",
+   "term": "<<토지이용인허가권자/2>>"
+  },
+  {
+   "ident": "Tojiiyonginheogasincheongin",
+   "term": "<<토지이용인허가신청인>>"
+  },
+  {
+   "ident": "Tojiiyonginheogapilyojaryo",
+   "term": "<<토지이용인허가필요자료>>"
+  },
+  {
+   "ident": "Tojiiyongja",
+   "term": "<<토지이용자>>"
+  },
+  {
+   "ident": "Tongbo",
+   "term": "<<통보>>"
+  },
+  {
+   "ident": "Tongbo1",
+   "term": "<<통보/1>>"
+  },
+  {
+   "ident": "Tongbosudan",
+   "term": "<<통보수단>>"
+  },
+  {
+   "ident": "Tongjisahang",
+   "term": "<<통지사항>>"
+  },
+  {
+   "ident": "Tongjisahang1",
+   "term": "<<통지사항/1>>"
+  },
+  {
+   "ident": "Tonghapgansohwa",
+   "term": "<<통합간소화>>"
+  },
+  {
+   "ident": "Tonghapsiseutem",
+   "term": "<<통합시스템>>"
+  },
+  {
+   "ident": "Tonghapsiseutemguchuk",
+   "term": "<<통합시스템구축>>"
+  },
+  {
+   "ident": "Tonghapsimuiwiwonhoe",
+   "term": "<<통합심의위원회>>"
+  },
+  {
+   "ident": "Teukbyeolsayu",
+   "term": "<<특별사유>>"
+  },
+  {
+   "ident": "Teukbyeolhansayu",
+   "term": "<<특별한사유>>"
+  },
+  {
+   "ident": "Pandan",
+   "term": "<<판단>>"
+  },
+  {
+   "ident": "Pyeongga",
+   "term": "<<평가>>"
+  },
+  {
+   "ident": "Pyeongga1",
+   "term": "<<평가/1>>"
+  },
+  {
+   "ident": "Posangjiwon",
+   "term": "<<포상지원>>"
+  },
+  {
+   "ident": "Posangjiwon1",
+   "term": "<<포상지원/1>>"
+  },
+  {
+   "ident": "Pilyo",
+   "term": "<<필요>>"
+  },
+  {
+   "ident": "Hancharye",
+   "term": "<<한차례>>"
+  },
+  {
+   "ident": "Hapdongjojeonghoeui",
+   "term": "<<합동조정회의>>"
+  },
+  {
+   "ident": "Hapdongjojeonghoeuisojip",
+   "term": "<<합동조정회의소집>>"
+  },
+  {
+   "ident": "Haengwi",
+   "term": "<<행위>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Haengjeonggigwanjang",
+   "term": "<<행정기관장>>"
+  },
+  {
+   "ident": "Hyeopuigigannaewanryo",
+   "term": "<<협의기간내완료>>"
+  },
+  {
+   "ident": "Hyeopuiyocheong",
+   "term": "<<협의요청>>"
+  },
+  {
+   "ident": "Hyeopuijeolcha",
+   "term": "<<협의절차>>"
+  },
+  {
+   "ident": "Hyeopuipilyo",
+   "term": "<<협의필요>>"
+  },
+  {
+   "ident": "Hyeong",
+   "term": "<<형>>"
+  },
+  {
+   "ident": "Hwakjeonggosigyehoek",
+   "term": "<<확정고시계획>>"
+  },
+  {
+   "ident": "Hwangyeongyeonghyangpyeonggahyeopui",
+   "term": "<<환경영향평가협의>>"
+  },
+  {
+   "ident": "Hwalyong",
+   "term": "<<활용>>"
+  },
+  {
+   "ident": "Hoeuigaechoehoetsu",
+   "term": "<<회의개최횟수>>"
+  },
+  {
+   "ident": "Hoeuiiljeong",
+   "term": "<<회의일정>>"
+  },
+  {
+   "ident": "Hoetsuchogwa",
+   "term": "<<횟수초과>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

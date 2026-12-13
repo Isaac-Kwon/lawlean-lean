@@ -1,0 +1,725 @@
+{
+ "entries": [
+  {
+   "ident": "T1nyeon",
+   "term": "<<1년>>"
+  },
+  {
+   "ident": "T2nyeon",
+   "term": "<<2년>>"
+  },
+  {
+   "ident": "T3nyeon",
+   "term": "<<3년>>"
+  },
+  {
+   "ident": "Gamsa",
+   "term": "<<감사>>"
+  },
+  {
+   "ident": "Gamsa1",
+   "term": "<<감사/1>>"
+  },
+  {
+   "ident": "Gamsawon",
+   "term": "<<감사원>>"
+  },
+  {
+   "ident": "Gamsawongyuchikjeongham",
+   "term": "<<감사원규칙정함>>"
+  },
+  {
+   "ident": "Gamsauigyeonseo",
+   "term": "<<감사의견서>>"
+  },
+  {
+   "ident": "Gamsahada",
+   "term": "<<감사하다>>"
+  },
+  {
+   "ident": "Gaein",
+   "term": "<<개인>>"
+  },
+  {
+   "ident": "Geonchukheogasincheong",
+   "term": "<<건축허가신청>>"
+  },
+  {
+   "ident": "Geomsa",
+   "term": "<<검사>>"
+  },
+  {
+   "ident": "Geomsayogu",
+   "term": "<<검사요구>>"
+  },
+  {
+   "ident": "Geomsayogu1",
+   "term": "<<검사요구/1>>"
+  },
+  {
+   "ident": "Gyeolsanmyeonghwakseoryu",
+   "term": "<<결산명확서류>>"
+  },
+  {
+   "ident": "Gyeolsanseo",
+   "term": "<<결산서>>"
+  },
+  {
+   "ident": "Gyeolsanseojakseong",
+   "term": "<<결산서작성>>"
+  },
+  {
+   "ident": "Gyeolsanseojechul",
+   "term": "<<결산서제출>>"
+  },
+  {
+   "ident": "Gyeolsanseocheombuseoryu",
+   "term": "<<결산서첨부서류>>"
+  },
+  {
+   "ident": "Gyeolsanseungin",
+   "term": "<<결산승인>>"
+  },
+  {
+   "ident": "Gyeolsanhwakjeong",
+   "term": "<<결산확정>>"
+  },
+  {
+   "ident": "Gyeongbibojo",
+   "term": "<<경비보조>>"
+  },
+  {
+   "ident": "Gyeongbibojo1",
+   "term": "<<경비보조/1>>"
+  },
+  {
+   "ident": "Gonggosahang",
+   "term": "<<공고사항>>"
+  },
+  {
+   "ident": "Gonggonggigwanbeopjeongham",
+   "term": "<<공공기관법정함>>"
+  },
+  {
+   "ident": "Gongmuwon",
+   "term": "<<공무원>>"
+  },
+  {
+   "ident": "Gongyu",
+   "term": "<<공유>>"
+  },
+  {
+   "ident": "Gongyujaesan",
+   "term": "<<공유재산>>"
+  },
+  {
+   "ident": "Gonginhoegyesa",
+   "term": "<<공인회계사>>"
+  },
+  {
+   "ident": "Gwangyein",
+   "term": "<<관계인>>"
+  },
+  {
+   "ident": "Gwanramryo",
+   "term": "<<관람료>>"
+  },
+  {
+   "ident": "Gwanri",
+   "term": "<<관리>>"
+  },
+  {
+   "ident": "Gwanjang",
+   "term": "<<관장>>"
+  },
+  {
+   "ident": "Gyoyukgigwan",
+   "term": "<<교육기관>>"
+  },
+  {
+   "ident": "Gukga",
+   "term": "<<국가>>"
+  },
+  {
+   "ident": "Gukgagwan",
+   "term": "<<국가관>>"
+  },
+  {
+   "ident": "Gukgagigwan",
+   "term": "<<국가기관>>"
+  },
+  {
+   "ident": "Gukgabohunbujanggwan",
+   "term": "<<국가보훈부장관>>"
+  },
+  {
+   "ident": "Gukmin",
+   "term": "<<국민>>"
+  },
+  {
+   "ident": "Gukmingyoyuk",
+   "term": "<<국민교육>>"
+  },
+  {
+   "ident": "Gukyujaesan",
+   "term": "<<국유재산>>"
+  },
+  {
+   "ident": "Gigan",
+   "term": "<<기간>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Danche",
+   "term": "<<단체>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daepyo",
+   "term": "<<대표>>"
+  },
+  {
+   "ident": "Dokripginyeomgwan",
+   "term": "<<독립기념관>>"
+  },
+  {
+   "ident": "Dokripginyeomgwansiseol",
+   "term": "<<독립기념관시설>>"
+  },
+  {
+   "ident": "Dokripginyeomgwaneopmu",
+   "term": "<<독립기념관업무>>"
+  },
+  {
+   "ident": "Dokripginyeomgwanjaryo",
+   "term": "<<독립기념관자료>>"
+  },
+  {
+   "ident": "Dokripginyeomgwanhoegyeyeondo",
+   "term": "<<독립기념관회계연도>>"
+  },
+  {
+   "ident": "Myeongching",
+   "term": "<<명칭>>"
+  },
+  {
+   "ident": "Mokjeok",
+   "term": "<<목적>>"
+  },
+  {
+   "ident": "Muryo",
+   "term": "<<무료>>"
+  },
+  {
+   "ident": "Musangdaebu",
+   "term": "<<무상대부>>"
+  },
+  {
+   "ident": "Musangyangyeo",
+   "term": "<<무상양여>>"
+  },
+  {
+   "ident": "Musangwitak",
+   "term": "<<무상위탁>>"
+  },
+  {
+   "ident": "Mulgeon",
+   "term": "<<물건>>"
+  },
+  {
+   "ident": "Minjokmunhwajeongcheseong",
+   "term": "<<민족문화정체성>>"
+  },
+  {
+   "ident": "Minjokjeongsin",
+   "term": "<<민족정신>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Beopin",
+   "term": "<<법인>>"
+  },
+  {
+   "ident": "Beopingyeokbuyeo",
+   "term": "<<법인격부여>>"
+  },
+  {
+   "ident": "Bogoyogu",
+   "term": "<<보고요구>>"
+  },
+  {
+   "ident": "Busueopmu",
+   "term": "<<부수업무>>"
+  },
+  {
+   "ident": "Buchyeojinsahang",
+   "term": "<<부쳐진사항>>"
+  },
+  {
+   "ident": "Saram",
+   "term": "<<사람>>"
+  },
+  {
+   "ident": "Samusojangso",
+   "term": "<<사무소장소>>"
+  },
+  {
+   "ident": "Samucheo",
+   "term": "<<사무처>>"
+  },
+  {
+   "ident": "Samucheosahang",
+   "term": "<<사무처사항>>"
+  },
+  {
+   "ident": "Samucheoseolchi",
+   "term": "<<사무처설치>>"
+  },
+  {
+   "ident": "Sawon",
+   "term": "<<사원>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Seolrip",
+   "term": "<<설립>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Sojip",
+   "term": "<<소집>>"
+  },
+  {
+   "ident": "Sujipbojon",
+   "term": "<<수집보존>>"
+  },
+  {
+   "ident": "Seungin",
+   "term": "<<승인>>"
+  },
+  {
+   "ident": "Siseolgwanrihwakchung",
+   "term": "<<시설관리확충>>"
+  },
+  {
+   "ident": "Simui",
+   "term": "<<심의>>"
+  },
+  {
+   "ident": "Eopmu",
+   "term": "<<업무>>"
+  },
+  {
+   "ident": "Eopmusuhaenggyeongbi",
+   "term": "<<업무수행경비>>"
+  },
+  {
+   "ident": "Eopmusuhaengjiwon",
+   "term": "<<업무수행지원>>"
+  },
+  {
+   "ident": "Eopmujiphaengsahang",
+   "term": "<<업무집행사항>>"
+  },
+  {
+   "ident": "Eopmuhoegyesahang",
+   "term": "<<업무회계사항>>"
+  },
+  {
+   "ident": "Yeongudanche",
+   "term": "<<연구단체>>"
+  },
+  {
+   "ident": "Yeonguso",
+   "term": "<<연구소>>"
+  },
+  {
+   "ident": "Yeongusosahang",
+   "term": "<<연구소사항>>"
+  },
+  {
+   "ident": "Yeonimganeung",
+   "term": "<<연임가능>>"
+  },
+  {
+   "ident": "Yocheong",
+   "term": "<<요청>>"
+  },
+  {
+   "ident": "Yocheong1",
+   "term": "<<요청/1>>"
+  },
+  {
+   "ident": "Yocheongbateunja",
+   "term": "<<요청받은자>>"
+  },
+  {
+   "ident": "Unyeongjaewonjodalsaeop",
+   "term": "<<운영재원조달사업>>"
+  },
+  {
+   "ident": "Witak",
+   "term": "<<위탁>>"
+  },
+  {
+   "ident": "Witaksaeop",
+   "term": "<<위탁사업>>"
+  },
+  {
+   "ident": "Uigyeol",
+   "term": "<<의결>>"
+  },
+  {
+   "ident": "Uijang",
+   "term": "<<의장>>"
+  },
+  {
+   "ident": "Ibeopjeongham",
+   "term": "<<이법정함>>"
+  },
+  {
+   "ident": "Isa",
+   "term": "<<이사>>"
+  },
+  {
+   "ident": "Isa1",
+   "term": "<<이사/1>>"
+  },
+  {
+   "ident": "Isaimgi",
+   "term": "<<이사임기>>"
+  },
+  {
+   "ident": "Isahoe",
+   "term": "<<이사회>>"
+  },
+  {
+   "ident": "Isahoe1",
+   "term": "<<이사회/1>>"
+  },
+  {
+   "ident": "Isahoeguseong",
+   "term": "<<이사회구성>>"
+  },
+  {
+   "ident": "Isahoeseolchi",
+   "term": "<<이사회설치>>"
+  },
+  {
+   "ident": "Isahoeunyeongsahang",
+   "term": "<<이사회운영사항>>"
+  },
+  {
+   "ident": "Iyongryo",
+   "term": "<<이용료>>"
+  },
+  {
+   "ident": "Iyongryo1",
+   "term": "<<이용료/1>>"
+  },
+  {
+   "ident": "Iyongryobatgi",
+   "term": "<<이용료받기>>"
+  },
+  {
+   "ident": "Inga",
+   "term": "<<인가>>"
+  },
+  {
+   "ident": "Imgi",
+   "term": "<<임기>>"
+  },
+  {
+   "ident": "Immyeongdangsigyeolgyeok",
+   "term": "<<임명당시결격>>"
+  },
+  {
+   "ident": "Imwon",
+   "term": "<<임원>>"
+  },
+  {
+   "ident": "Imwongyeolgyeok",
+   "term": "<<임원결격>>"
+  },
+  {
+   "ident": "Imwontoejik",
+   "term": "<<임원퇴직>>"
+  },
+  {
+   "ident": "Imjikwonsahang",
+   "term": "<<임직원사항>>"
+  },
+  {
+   "ident": "Jaryo",
+   "term": "<<자료>>"
+  },
+  {
+   "ident": "Jaryosujipbojongwanri",
+   "term": "<<자료수집보존관리>>"
+  },
+  {
+   "ident": "Jaryoyeolramboksadaeyeowitakjeonsi",
+   "term": "<<자료열람복사대여위탁전시>>"
+  },
+  {
+   "ident": "Jaryojosayeongu",
+   "term": "<<자료조사연구>>"
+  },
+  {
+   "ident": "Jasanhoegyesahang",
+   "term": "<<자산회계사항>>"
+  },
+  {
+   "ident": "Janggichaip",
+   "term": "<<장기차입>>"
+  },
+  {
+   "ident": "Jangbuseoryumulgeon",
+   "term": "<<장부서류물건>>"
+  },
+  {
+   "ident": "Jangso",
+   "term": "<<장소>>"
+  },
+  {
+   "ident": "Jaedanbeopin",
+   "term": "<<재단법인>>"
+  },
+  {
+   "ident": "Jaedanbeopingyujeong",
+   "term": "<<재단법인규정>>"
+  },
+  {
+   "ident": "Jaemujepyo",
+   "term": "<<재무제표>>"
+  },
+  {
+   "ident": "Jaemujepyobusokseoryu",
+   "term": "<<재무제표부속서류>>"
+  },
+  {
+   "ident": "Jaesan",
+   "term": "<<재산>>"
+  },
+  {
+   "ident": "Jaesangwanri",
+   "term": "<<재산관리>>"
+  },
+  {
+   "ident": "Jaeimgigan",
+   "term": "<<재임기간>>"
+  },
+  {
+   "ident": "Jaejeokgwaban",
+   "term": "<<재적과반>>"
+  },
+  {
+   "ident": "Jaejeokisa",
+   "term": "<<재적이사>>"
+  },
+  {
+   "ident": "Jeonggwan",
+   "term": "<<정관>>"
+  },
+  {
+   "ident": "Jeonggwan1",
+   "term": "<<정관/1>>"
+  },
+  {
+   "ident": "Jeonggwanbyeongyeongsahang",
+   "term": "<<정관변경사항>>"
+  },
+  {
+   "ident": "Jeonggwanbyeongyeonginga",
+   "term": "<<정관변경인가>>"
+  },
+  {
+   "ident": "Jeonggwanbyeongyeonginga1",
+   "term": "<<정관변경인가/1>>"
+  },
+  {
+   "ident": "Jeonggwaneurojeongham",
+   "term": "<<정관으로정함>>"
+  },
+  {
+   "ident": "Jeonggwanjeongimwon",
+   "term": "<<정관정임원>>"
+  },
+  {
+   "ident": "Jeonggwanjeongham",
+   "term": "<<정관정함>>"
+  },
+  {
+   "ident": "Jeonggwanpohamsahang",
+   "term": "<<정관포함사항>>"
+  },
+  {
+   "ident": "Jeongbu",
+   "term": "<<정부>>"
+  },
+  {
+   "ident": "Jeongbuhoegyeyeondo",
+   "term": "<<정부회계연도>>"
+  },
+  {
+   "ident": "Je7jojikwi",
+   "term": "<<제7조직위>>"
+  },
+  {
+   "ident": "Joryebeomwi",
+   "term": "<<조례범위>>"
+  },
+  {
+   "ident": "Jojiksahang",
+   "term": "<<조직사항>>"
+  },
+  {
+   "ident": "Judoensamusoseolchijangso",
+   "term": "<<주된사무소설치장소>>"
+  },
+  {
+   "ident": "Jubyeongyeonggwanbojonjochi",
+   "term": "<<주변경관보존조치>>"
+  },
+  {
+   "ident": "Jubyeonjiyeok",
+   "term": "<<주변지역>>"
+  },
+  {
+   "ident": "Jujae",
+   "term": "<<주재>>"
+  },
+  {
+   "ident": "Junyongjeokyong",
+   "term": "<<준용적용>>"
+  },
+  {
+   "ident": "Jidogamdok",
+   "term": "<<지도감독>>"
+  },
+  {
+   "ident": "Jidogamdok1",
+   "term": "<<지도감독/1>>"
+  },
+  {
+   "ident": "Jibangjachidanche",
+   "term": "<<지방자치단체>>"
+  },
+  {
+   "ident": "Jibangjachidancheuijang",
+   "term": "<<지방자치단체의장>>"
+  },
+  {
+   "ident": "Jikmudaehaeng",
+   "term": "<<직무대행>>"
+  },
+  {
+   "ident": "Jikmudaehaeng2",
+   "term": "<<직무대행/2>>"
+  },
+  {
+   "ident": "Jinsul",
+   "term": "<<진술>>"
+  },
+  {
+   "ident": "Jiphaeng",
+   "term": "<<집행>>"
+  },
+  {
+   "ident": "Chonggwal",
+   "term": "<<총괄>>"
+  },
+  {
+   "ident": "Chulseok",
+   "term": "<<출석>>"
+  },
+  {
+   "ident": "Chulyeongibu",
+   "term": "<<출연기부>>"
+  },
+  {
+   "ident": "Chulyeongibu1",
+   "term": "<<출연기부/1>>"
+  },
+  {
+   "ident": "Toejikjeonhaengwi",
+   "term": "<<퇴직전행위>>"
+  },
+  {
+   "ident": "Haengwi",
+   "term": "<<행위>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Hyeopjo",
+   "term": "<<협조>>"
+  },
+  {
+   "ident": "Hyeopjo1",
+   "term": "<<협조/1>>"
+  },
+  {
+   "ident": "Hongboganhaeng",
+   "term": "<<홍보간행>>"
+  },
+  {
+   "ident": "Hoegyegamsa",
+   "term": "<<회계감사>>"
+  },
+  {
+   "ident": "Hoegyegamsain",
+   "term": "<<회계감사인>>"
+  },
+  {
+   "ident": "Hoegyegamsainseonjeong",
+   "term": "<<회계감사인선정>>"
+  },
+  {
+   "ident": "Hoegyebeopin",
+   "term": "<<회계법인>>"
+  },
+  {
+   "ident": "Hoegyeyeondo",
+   "term": "<<회계연도>>"
+  },
+  {
+   "ident": "Hoegyeyeondottareum",
+   "term": "<<회계연도따름>>"
+  },
+  {
+   "ident": "Hoegyeyeondojongryo",
+   "term": "<<회계연도종료>>"
+  },
+  {
+   "ident": "Hoegyejaesansahang",
+   "term": "<<회계재산사항>>"
+  },
+  {
+   "ident": "Hyoryeokyuji",
+   "term": "<<효력유지>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

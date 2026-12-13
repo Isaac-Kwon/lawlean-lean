@@ -1,0 +1,777 @@
+{
+ "entries": [
+  {
+   "ident": "T3nyeongyeonggwa",
+   "term": "<<3년경과>>"
+  },
+  {
+   "ident": "T5wolgyeonggwa",
+   "term": "<<5월경과>>"
+  },
+  {
+   "ident": "Gaeinjeokhaengdong",
+   "term": "<<개인적행동>>"
+  },
+  {
+   "ident": "Geomjeung",
+   "term": "<<검증>>"
+  },
+  {
+   "ident": "Gyeoljeong",
+   "term": "<<결정>>"
+  },
+  {
+   "ident": "Gyeoljeongdonguiseo",
+   "term": "<<결정동의서>>"
+  },
+  {
+   "ident": "Gyeoljeongseojeongbon",
+   "term": "<<결정서정본>>"
+  },
+  {
+   "ident": "Goryeo",
+   "term": "<<고려>>"
+  },
+  {
+   "ident": "Goji",
+   "term": "<<고지>>"
+  },
+  {
+   "ident": "Gongrogeumjigeup",
+   "term": "<<공로금지급>>"
+  },
+  {
+   "ident": "Gongrogeumjigeup1",
+   "term": "<<공로금지급/1>>"
+  },
+  {
+   "ident": "Gongmuwon",
+   "term": "<<공무원>>"
+  },
+  {
+   "ident": "Gwangyegongmuwon",
+   "term": "<<관계공무원>>"
+  },
+  {
+   "ident": "Gwangyegigwanjang",
+   "term": "<<관계기관장>>"
+  },
+  {
+   "ident": "Gwanryeonjeungbingseoryucheombu",
+   "term": "<<관련증빙서류첨부>>"
+  },
+  {
+   "ident": "Guseong",
+   "term": "<<구성>>"
+  },
+  {
+   "ident": "Gukga",
+   "term": "<<국가>>"
+  },
+  {
+   "ident": "Gukgaanbojungdaeyeonghyanggyeoljeong",
+   "term": "<<국가안보중대영향결정>>"
+  },
+  {
+   "ident": "Gukgawihanhuisaenghwaldong",
+   "term": "<<국가위한희생활동>>"
+  },
+  {
+   "ident": "Gukmin",
+   "term": "<<국민>>"
+  },
+  {
+   "ident": "Gukminhwahap",
+   "term": "<<국민화합>>"
+  },
+  {
+   "ident": "Gukbangbujanggwan",
+   "term": "<<국방부장관>>"
+  },
+  {
+   "ident": "Gukse",
+   "term": "<<국세>>"
+  },
+  {
+   "ident": "Guksechenapcheobun",
+   "term": "<<국세체납처분>>"
+  },
+  {
+   "ident": "Guksechenapcheobun1",
+   "term": "<<국세체납처분/1>>"
+  },
+  {
+   "ident": "Gwonri",
+   "term": "<<권리>>"
+  },
+  {
+   "ident": "Gwonrihaengsa",
+   "term": "<<권리행사>>"
+  },
+  {
+   "ident": "Geunmusigideunggeupgijun",
+   "term": "<<근무시기등급기준>>"
+  },
+  {
+   "ident": "Geumgo",
+   "term": "<<금고>>"
+  },
+  {
+   "ident": "Gigan",
+   "term": "<<기간>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Gihan",
+   "term": "<<기한>>"
+  },
+  {
+   "ident": "Gihannaeminap",
+   "term": "<<기한내미납>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Nugudeunji",
+   "term": "<<누구든지>>"
+  },
+  {
+   "ident": "Nuseol",
+   "term": "<<누설>>"
+  },
+  {
+   "ident": "Danche",
+   "term": "<<단체>>"
+  },
+  {
+   "ident": "Danchejeokhaengdong",
+   "term": "<<단체적행동>>"
+  },
+  {
+   "ident": "Dambojegong",
+   "term": "<<담보제공>>"
+  },
+  {
+   "ident": "Dangsibosangjigeupiryeok",
+   "term": "<<당시보상지급이력>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Daetongryeongryeongjeongbaettara",
+   "term": "<<대통령령정바에따라>>"
+  },
+  {
+   "ident": "Daetongryeongryeongjeongham",
+   "term": "<<대통령령정함>>"
+  },
+  {
+   "ident": "Domo",
+   "term": "<<도모>>"
+  },
+  {
+   "ident": "Dongui",
+   "term": "<<동의>>"
+  },
+  {
+   "ident": "Duda",
+   "term": "<<두다>>"
+  },
+  {
+   "ident": "Deunggeup",
+   "term": "<<등급>>"
+  },
+  {
+   "ident": "Mokjeok",
+   "term": "<<목적>>"
+  },
+  {
+   "ident": "Minsasosongsongdalgyujeong",
+   "term": "<<민사소송송달규정>>"
+  },
+  {
+   "ident": "Bannapdaesang",
+   "term": "<<반납대상>>"
+  },
+  {
+   "ident": "Beolchikjeokyong",
+   "term": "<<벌칙적용>>"
+  },
+  {
+   "ident": "Beomjoe",
+   "term": "<<범죄>>"
+  },
+  {
+   "ident": "Beomjoehaengwi",
+   "term": "<<범죄행위>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Beopin",
+   "term": "<<법인>>"
+  },
+  {
+   "ident": "Beopjeongyeoe",
+   "term": "<<법정예외>>"
+  },
+  {
+   "ident": "Beopjeongyeoesayu",
+   "term": "<<법정예외사유>>"
+  },
+  {
+   "ident": "Bosanggyeoljeongseojeongbonsongdal",
+   "term": "<<보상결정서정본송달>>"
+  },
+  {
+   "ident": "Bosanggeum",
+   "term": "<<보상금>>"
+  },
+  {
+   "ident": "Bosanggeumdeung",
+   "term": "<<보상금등>>"
+  },
+  {
+   "ident": "Bosanggeumdeunggwonri",
+   "term": "<<보상금등권리>>"
+  },
+  {
+   "ident": "Bosanggeumdeunggwonri2",
+   "term": "<<보상금등권리/2>>"
+  },
+  {
+   "ident": "Bosanggeumdeungjigeup",
+   "term": "<<보상금등지급>>"
+  },
+  {
+   "ident": "Bosanggeumdeungjigeupsosong",
+   "term": "<<보상금등지급소송>>"
+  },
+  {
+   "ident": "Bosanggeumdeungjigeuphuimang",
+   "term": "<<보상금등지급희망>>"
+  },
+  {
+   "ident": "Bosanggeumsanjeong",
+   "term": "<<보상금산정>>"
+  },
+  {
+   "ident": "Bosanggeumjigeup",
+   "term": "<<보상금지급>>"
+  },
+  {
+   "ident": "Bosanggeumjigeup1",
+   "term": "<<보상금지급/1>>"
+  },
+  {
+   "ident": "Bosanggeumjigeupgijun",
+   "term": "<<보상금지급기준>>"
+  },
+  {
+   "ident": "Bosangdeungsahang",
+   "term": "<<보상등사항>>"
+  },
+  {
+   "ident": "Bosanghaengwi",
+   "term": "<<보상행위>>"
+  },
+  {
+   "ident": "Bohungeupyeogeum",
+   "term": "<<보훈급여금>>"
+  },
+  {
+   "ident": "Bohungeupyeogeumjigeupbateum",
+   "term": "<<보훈급여금지급받음>>"
+  },
+  {
+   "ident": "Bujeongjigeup",
+   "term": "<<부정지급>>"
+  },
+  {
+   "ident": "Buliikbatda",
+   "term": "<<불이익받다>>"
+  },
+  {
+   "ident": "Bimil",
+   "term": "<<비밀>>"
+  },
+  {
+   "ident": "Biyeongridanche",
+   "term": "<<비영리단체>>"
+  },
+  {
+   "ident": "Samang",
+   "term": "<<사망>>"
+  },
+  {
+   "ident": "Samangdangsijaesansangsok",
+   "term": "<<사망당시재산상속>>"
+  },
+  {
+   "ident": "Samangttoneunhaengbangbulmyeongcheori",
+   "term": "<<사망또는행방불명처리>>"
+  },
+  {
+   "ident": "Saeopbiilbu",
+   "term": "<<사업비일부>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Sangsok",
+   "term": "<<상속>>"
+  },
+  {
+   "ident": "Saenghwalanjeong",
+   "term": "<<생활안정>>"
+  },
+  {
+   "ident": "Seomyeonsincheong",
+   "term": "<<서면신청>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Sosong",
+   "term": "<<소송>>"
+  },
+  {
+   "ident": "Sosongdangsaja",
+   "term": "<<소송당사자>>"
+  },
+  {
+   "ident": "Songdal",
+   "term": "<<송달>>"
+  },
+  {
+   "ident": "Sihyogigangyeonggwa",
+   "term": "<<시효기간경과>>"
+  },
+  {
+   "ident": "Sihyosomyeol",
+   "term": "<<시효소멸>>"
+  },
+  {
+   "ident": "Sincheong",
+   "term": "<<신청>>"
+  },
+  {
+   "ident": "Sincheongin",
+   "term": "<<신청인>>"
+  },
+  {
+   "ident": "Sinchejanghae",
+   "term": "<<신체장해>>"
+  },
+  {
+   "ident": "Silhyeongseongo",
+   "term": "<<실형선고>>"
+  },
+  {
+   "ident": "Simuiuigyeol",
+   "term": "<<심의의결>>"
+  },
+  {
+   "ident": "Apryu",
+   "term": "<<압류>>"
+  },
+  {
+   "ident": "Yangdo",
+   "term": "<<양도>>"
+  },
+  {
+   "ident": "Eopmucheorijungalgedoem",
+   "term": "<<업무처리중알게됨>>"
+  },
+  {
+   "ident": "Yeongrimokjeokdanchejojik",
+   "term": "<<영리목적단체조직>>"
+  },
+  {
+   "ident": "Yocheong",
+   "term": "<<요청>>"
+  },
+  {
+   "ident": "Yocheong1",
+   "term": "<<요청/1>>"
+  },
+  {
+   "ident": "Wirobosanggeumjigeupiryeok",
+   "term": "<<위로보상금지급이력>>"
+  },
+  {
+   "ident": "Wiwon",
+   "term": "<<위원>>"
+  },
+  {
+   "ident": "Wiwonjang",
+   "term": "<<위원장>>"
+  },
+  {
+   "ident": "Wiwonhoe",
+   "term": "<<위원회>>"
+  },
+  {
+   "ident": "Wiwonhoegigakgyeoljeong",
+   "term": "<<위원회기각결정>>"
+  },
+  {
+   "ident": "Wiwonhoegineung",
+   "term": "<<위원회기능>>"
+  },
+  {
+   "ident": "Wiwonhoewiwon",
+   "term": "<<위원회위원>>"
+  },
+  {
+   "ident": "Wiwonhoewiwonttoneunjikwon",
+   "term": "<<위원회위원또는직원>>"
+  },
+  {
+   "ident": "Wiwonhoewichokeopmuja",
+   "term": "<<위원회위촉업무자>>"
+  },
+  {
+   "ident": "Wiwonhoejigeupgyeoljeong",
+   "term": "<<위원회지급결정>>"
+  },
+  {
+   "ident": "Wiwonhoejikeiteotdeonja",
+   "term": "<<위원회직에있었던자>>"
+  },
+  {
+   "ident": "Wiwonhoejikwon",
+   "term": "<<위원회직원>>"
+  },
+  {
+   "ident": "Wiwonhoepagyeonja",
+   "term": "<<위원회파견자>>"
+  },
+  {
+   "ident": "Wichokdaesangjeongham",
+   "term": "<<위촉대상정함>>"
+  },
+  {
+   "ident": "Wichokimmyeong",
+   "term": "<<위촉임명>>"
+  },
+  {
+   "ident": "Yujok",
+   "term": "<<유족>>"
+  },
+  {
+   "ident": "Yujok2",
+   "term": "<<유족/2>>"
+  },
+  {
+   "ident": "Eunghada",
+   "term": "<<응하다>>"
+  },
+  {
+   "ident": "Eunghada1",
+   "term": "<<응하다/1>>"
+  },
+  {
+   "ident": "Ibaji",
+   "term": "<<이바지>>"
+  },
+  {
+   "ident": "Ibeop",
+   "term": "<<이법>>"
+  },
+  {
+   "ident": "Jaryo",
+   "term": "<<자료>>"
+  },
+  {
+   "ident": "Jayujeungeon",
+   "term": "<<자유증언>>"
+  },
+  {
+   "ident": "Jalmotjigeup",
+   "term": "<<잘못지급>>"
+  },
+  {
+   "ident": "Jaegyeoljeong",
+   "term": "<<재결정>>"
+  },
+  {
+   "ident": "Jaesim",
+   "term": "<<재심>>"
+  },
+  {
+   "ident": "Jaesimuigyeoljeongseojeongbon",
+   "term": "<<재심의결정서정본>>"
+  },
+  {
+   "ident": "Jaepan",
+   "term": "<<재판>>"
+  },
+  {
+   "ident": "Jaepansanghwahae",
+   "term": "<<재판상화해>>"
+  },
+  {
+   "ident": "Jaepansanghwahaeseongrip",
+   "term": "<<재판상화해성립>>"
+  },
+  {
+   "ident": "Jeokyongdaesang",
+   "term": "<<적용대상>>"
+  },
+  {
+   "ident": "Jeokyongbaeje",
+   "term": "<<적용배제>>"
+  },
+  {
+   "ident": "Jeopsu",
+   "term": "<<접수>>"
+  },
+  {
+   "ident": "Jeongbosujip",
+   "term": "<<정보수집>>"
+  },
+  {
+   "ident": "Jegi",
+   "term": "<<제기>>"
+  },
+  {
+   "ident": "Jechul",
+   "term": "<<제출>>"
+  },
+  {
+   "ident": "Josa",
+   "term": "<<조사>>"
+  },
+  {
+   "ident": "Josebugwa",
+   "term": "<<조세부과>>"
+  },
+  {
+   "ident": "Jojikunyeongsahang",
+   "term": "<<조직운영사항>>"
+  },
+  {
+   "ident": "Jeungeon",
+   "term": "<<증언>>"
+  },
+  {
+   "ident": "Jigeup",
+   "term": "<<지급>>"
+  },
+  {
+   "ident": "Jigeupgyeoljeong",
+   "term": "<<지급결정>>"
+  },
+  {
+   "ident": "Jigeupgyeoljeong1",
+   "term": "<<지급결정/1>>"
+  },
+  {
+   "ident": "Jigeupgyeoljeongseojeongbonsongdal",
+   "term": "<<지급결정서정본송달>>"
+  },
+  {
+   "ident": "Jigeupgijunbangbeop",
+   "term": "<<지급기준방법>>"
+  },
+  {
+   "ident": "Jigeupbateum",
+   "term": "<<지급받음>>"
+  },
+  {
+   "ident": "Jigeupsincheong",
+   "term": "<<지급신청>>"
+  },
+  {
+   "ident": "Jigeupsincheonggeungeo",
+   "term": "<<지급신청근거>>"
+  },
+  {
+   "ident": "Jigeupsincheonggihan",
+   "term": "<<지급신청기한>>"
+  },
+  {
+   "ident": "Jigeupsincheongil",
+   "term": "<<지급신청일>>"
+  },
+  {
+   "ident": "Jigeupsimsa",
+   "term": "<<지급심사>>"
+  },
+  {
+   "ident": "Jigeupjeolchasahang",
+   "term": "<<지급절차사항>>"
+  },
+  {
+   "ident": "Jigeupchongaekgamaek",
+   "term": "<<지급총액감액>>"
+  },
+  {
+   "ident": "Jibangse",
+   "term": "<<지방세>>"
+  },
+  {
+   "ident": "Jiwon",
+   "term": "<<지원>>"
+  },
+  {
+   "ident": "Jiwonbangbeop",
+   "term": "<<지원방법>>"
+  },
+  {
+   "ident": "Jinsul",
+   "term": "<<진술>>"
+  },
+  {
+   "ident": "Jiphaeng",
+   "term": "<<집행>>"
+  },
+  {
+   "ident": "Jiphaengjongryo",
+   "term": "<<집행종료>>"
+  },
+  {
+   "ident": "Chaaekjigeup",
+   "term": "<<차액지급>>"
+  },
+  {
+   "ident": "Cheombu",
+   "term": "<<첨부>>"
+  },
+  {
+   "ident": "Cheongchwi",
+   "term": "<<청취>>"
+  },
+  {
+   "ident": "Chumomokjeokseolrip",
+   "term": "<<추모목적설립>>"
+  },
+  {
+   "ident": "Chumomokjeokseolrip1",
+   "term": "<<추모목적설립/1>>"
+  },
+  {
+   "ident": "Teukbyeolgongrogeumjigeup",
+   "term": "<<특별공로금지급>>"
+  },
+  {
+   "ident": "Teukbyeolgongrogeumjigeup1",
+   "term": "<<특별공로금지급/1>>"
+  },
+  {
+   "ident": "Teukbyeolwirogeumjigeup",
+   "term": "<<특별위로금지급>>"
+  },
+  {
+   "ident": "Teukbyeolwirogeumjigeup1",
+   "term": "<<특별위로금지급/1>>"
+  },
+  {
+   "ident": "Teukbyeolwirogeumjigeupja",
+   "term": "<<특별위로금지급자>>"
+  },
+  {
+   "ident": "Teuksuimmu",
+   "term": "<<특수임무>>"
+  },
+  {
+   "ident": "Teuksuimmugyoyukhunryeon",
+   "term": "<<특수임무교육훈련>>"
+  },
+  {
+   "ident": "Teuksuimmusuhaeng",
+   "term": "<<특수임무수행>>"
+  },
+  {
+   "ident": "Teuksuimmusuhaengja",
+   "term": "<<특수임무수행자>>"
+  },
+  {
+   "ident": "Teuksuimmusuhaengjabosangsimuiwiwonhoe",
+   "term": "<<특수임무수행자보상심의위원회>>"
+  },
+  {
+   "ident": "Teuksuimmuyujok",
+   "term": "<<특수임무유족>>"
+  },
+  {
+   "ident": "Teuksuimmujiwonmyeongmok",
+   "term": "<<특수임무지원명목>>"
+  },
+  {
+   "ident": "Pihae",
+   "term": "<<피해>>"
+  },
+  {
+   "ident": "Pilyo",
+   "term": "<<필요>>"
+  },
+  {
+   "ident": "Haksikgyeongheomja",
+   "term": "<<학식경험자>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Hyeonjaegachihwansan",
+   "term": "<<현재가치환산>>"
+  },
+  {
+   "ident": "Hyeoljok",
+   "term": "<<혈족>>"
+  },
+  {
+   "ident": "Hyeopjo",
+   "term": "<<협조>>"
+  },
+  {
+   "ident": "Hyeong",
+   "term": "<<형>>"
+  },
+  {
+   "ident": "Hyeongjejamaebanggyehyeoljok",
+   "term": "<<형제자매방계혈족>>"
+  },
+  {
+   "ident": "Hyeonghwakjeong",
+   "term": "<<형확정>>"
+  },
+  {
+   "ident": "Hwahae",
+   "term": "<<화해>>"
+  },
+  {
+   "ident": "Hwansanjigeupgijun",
+   "term": "<<환산지급기준>>"
+  },
+  {
+   "ident": "Hwansu",
+   "term": "<<환수>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

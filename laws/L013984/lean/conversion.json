@@ -1,0 +1,857 @@
+{
+ "entries": [
+  {
+   "ident": "Gyeolgyeoksayubalsaeng",
+   "term": "<<결격사유발생>>"
+  },
+  {
+   "ident": "Gyeolgyeoksayuhaedang",
+   "term": "<<결격사유해당>>"
+  },
+  {
+   "ident": "Gyeoljeong",
+   "term": "<<결정>>"
+  },
+  {
+   "ident": "Gyeonghapbeom",
+   "term": "<<경합범>>"
+  },
+  {
+   "ident": "Gyeonghapbeomgwangye",
+   "term": "<<경합범관계>>"
+  },
+  {
+   "ident": "Gonggae",
+   "term": "<<공개>>"
+  },
+  {
+   "ident": "Gongyu",
+   "term": "<<공유>>"
+  },
+  {
+   "ident": "Gwabansu",
+   "term": "<<과반수>>"
+  },
+  {
+   "ident": "Gwangyebeopryeongwiban",
+   "term": "<<관계법령위반>>"
+  },
+  {
+   "ident": "Gwanhal",
+   "term": "<<관할>>"
+  },
+  {
+   "ident": "Gwanhalhakgyo",
+   "term": "<<관할학교>>"
+  },
+  {
+   "ident": "Gyogwayongdoseoseonjeong",
+   "term": "<<교과용도서선정>>"
+  },
+  {
+   "ident": "Gyowon",
+   "term": "<<교원>>"
+  },
+  {
+   "ident": "Gyowondaepyohakbumodaepyoguseong",
+   "term": "<<교원대표학부모대표구성>>"
+  },
+  {
+   "ident": "Gyowonimyong",
+   "term": "<<교원임용>>"
+  },
+  {
+   "ident": "Gyowonimyong3",
+   "term": "<<교원임용/3>>"
+  },
+  {
+   "ident": "Gyowonjagyeokyogeon",
+   "term": "<<교원자격요건>>"
+  },
+  {
+   "ident": "Gyoyuk",
+   "term": "<<교육>>"
+  },
+  {
+   "ident": "Gyoyukgam",
+   "term": "<<교육감>>"
+  },
+  {
+   "ident": "Gyoyukgamgwonhan",
+   "term": "<<교육감권한>>"
+  },
+  {
+   "ident": "Gyoyukgwajeongunyeong",
+   "term": "<<교육과정운영>>"
+  },
+  {
+   "ident": "Gyoyukgwajeongunyeongbangbeop",
+   "term": "<<교육과정운영방법>>"
+  },
+  {
+   "ident": "Gyoyukgwajeongwitak",
+   "term": "<<교육과정위탁>>"
+  },
+  {
+   "ident": "Gyoyukgwajeongpyeonseong",
+   "term": "<<교육과정편성>>"
+  },
+  {
+   "ident": "Gyoyukgwon",
+   "term": "<<교육권>>"
+  },
+  {
+   "ident": "Gyoyukbujanggwan",
+   "term": "<<교육부장관>>"
+  },
+  {
+   "ident": "Gyoyukeulbateulgwonri",
+   "term": "<<교육을받을권리>>"
+  },
+  {
+   "ident": "Gyoyukhwaldongsimuisahang",
+   "term": "<<교육활동심의사항>>"
+  },
+  {
+   "ident": "Guseongbiyul",
+   "term": "<<구성비율>>"
+  },
+  {
+   "ident": "Guseongunyeongsahang",
+   "term": "<<구성운영사항>>"
+  },
+  {
+   "ident": "Gukga",
+   "term": "<<국가>>"
+  },
+  {
+   "ident": "Gwonri",
+   "term": "<<권리>>"
+  },
+  {
+   "ident": "Geumgo",
+   "term": "<<금고>>"
+  },
+  {
+   "ident": "Gigan",
+   "term": "<<기간>>"
+  },
+  {
+   "ident": "Giganyeonjang",
+   "term": "<<기간연장>>"
+  },
+  {
+   "ident": "Giganjijeong",
+   "term": "<<기간지정>>"
+  },
+  {
+   "ident": "Gigwan",
+   "term": "<<기관>>"
+  },
+  {
+   "ident": "Gichojaryohwalyong",
+   "term": "<<기초자료활용>>"
+  },
+  {
+   "ident": "Content",
+   "term": "<<내용>>"
+  },
+  {
+   "ident": "Dareunbeopryul",
+   "term": "<<다른법률>>"
+  },
+  {
+   "ident": "Dangyeontoejik",
+   "term": "<<당연퇴직>>"
+  },
+  {
+   "ident": "Object",
+   "term": "<<대상>>"
+  },
+  {
+   "ident": "Daeangyoyuk",
+   "term": "<<대안교육>>"
+  },
+  {
+   "ident": "Daeangyoyukgigwan",
+   "term": "<<대안교육기관>>"
+  },
+  {
+   "ident": "Daeangyoyukgigwandeungrok",
+   "term": "<<대안교육기관등록>>"
+  },
+  {
+   "ident": "Daeangyoyukgigwandeungrok1",
+   "term": "<<대안교육기관등록/1>>"
+  },
+  {
+   "ident": "Daeangyoyukgigwanbeop",
+   "term": "<<대안교육기관법>>"
+  },
+  {
+   "ident": "Daeangyoyukgigwanseolripunyeong",
+   "term": "<<대안교육기관설립운영>>"
+  },
+  {
+   "ident": "Daeangyoyukgigwanseolripunyeongja",
+   "term": "<<대안교육기관설립운영자>>"
+  },
+  {
+   "ident": "Daeangyoyukgigwanunyeong",
+   "term": "<<대안교육기관운영>>"
+  },
+  {
+   "ident": "Daeangyoyukgigwanunyeongjayul",
+   "term": "<<대안교육기관운영자율>>"
+  },
+  {
+   "ident": "Daeangyoyukgigwanuijang",
+   "term": "<<대안교육기관의장>>"
+  },
+  {
+   "ident": "Daeangyoyukjeonmunga",
+   "term": "<<대안교육전문가>>"
+  },
+  {
+   "ident": "Daetongryeong",
+   "term": "<<대통령>>"
+  },
+  {
+   "ident": "Daetongryeongryeong",
+   "term": "<<대통령령>>"
+  },
+  {
+   "ident": "Daetongryeongryeongunyeongsahang",
+   "term": "<<대통령령운영사항>>"
+  },
+  {
+   "ident": "Deungrokgijunwiim",
+   "term": "<<등록기준위임>>"
+  },
+  {
+   "ident": "Deungrokdoem",
+   "term": "<<등록됨>>"
+  },
+  {
+   "ident": "Deungrokbyeongyeongsayu",
+   "term": "<<등록변경사유>>"
+  },
+  {
+   "ident": "Deungrokbulgasayu",
+   "term": "<<등록불가사유>>"
+  },
+  {
+   "ident": "Deungrokbulgasayu1",
+   "term": "<<등록불가사유/1>>"
+  },
+  {
+   "ident": "Deungroksincheong",
+   "term": "<<등록신청>>"
+  },
+  {
+   "ident": "Deungroksimuisahang",
+   "term": "<<등록심의사항>>"
+  },
+  {
+   "ident": "Deungrokyeobugyeoljeong",
+   "term": "<<등록여부결정>>"
+  },
+  {
+   "ident": "Deungrokyogeongubi",
+   "term": "<<등록요건구비>>"
+  },
+  {
+   "ident": "Deungrokchwiso",
+   "term": "<<등록취소>>"
+  },
+  {
+   "ident": "Deungrokchwisouisa",
+   "term": "<<등록취소의사>>"
+  },
+  {
+   "ident": "Myeongryeong",
+   "term": "<<명령>>"
+  },
+  {
+   "ident": "Myeongching",
+   "term": "<<명칭>>"
+  },
+  {
+   "ident": "Myeongchingsayong",
+   "term": "<<명칭사용>>"
+  },
+  {
+   "ident": "Miseongnyeonja",
+   "term": "<<미성년자>>"
+  },
+  {
+   "ident": "Miseongnyeonjadaesanghaengwi",
+   "term": "<<미성년자대상행위>>"
+  },
+  {
+   "ident": "Bangbeopnaeyongwiim",
+   "term": "<<방법내용위임>>"
+  },
+  {
+   "ident": "Baeuja",
+   "term": "<<배우자>>"
+  },
+  {
+   "ident": "Beolgeum",
+   "term": "<<벌금>>"
+  },
+  {
+   "ident": "Beolgeumhyeong",
+   "term": "<<벌금형>>"
+  },
+  {
+   "ident": "Beolgeumhyeongseongo",
+   "term": "<<벌금형선고>>"
+  },
+  {
+   "ident": "Beomjoe",
+   "term": "<<범죄>>"
+  },
+  {
+   "ident": "Beopryeong",
+   "term": "<<법령>>"
+  },
+  {
+   "ident": "Beopryul",
+   "term": "<<법률>>"
+  },
+  {
+   "ident": "Beopwon",
+   "term": "<<법원>>"
+  },
+  {
+   "ident": "Beopin",
+   "term": "<<법인>>"
+  },
+  {
+   "ident": "Byeongyeongdeungrok",
+   "term": "<<변경등록>>"
+  },
+  {
+   "ident": "Byeongyeongdeungrok1",
+   "term": "<<변경등록/1>>"
+  },
+  {
+   "ident": "Bojang",
+   "term": "<<보장>>"
+  },
+  {
+   "ident": "Bojogigwan",
+   "term": "<<보조기관>>"
+  },
+  {
+   "ident": "Boheomgongjegaip",
+   "term": "<<보험공제가입>>"
+  },
+  {
+   "ident": "Bohoja",
+   "term": "<<보호자>>"
+  },
+  {
+   "ident": "Bugyoyukgam",
+   "term": "<<부교육감>>"
+  },
+  {
+   "ident": "Buwiwonjang",
+   "term": "<<부위원장>>"
+  },
+  {
+   "ident": "Bunriseongo",
+   "term": "<<분리선고>>"
+  },
+  {
+   "ident": "Saram",
+   "term": "<<사람>>"
+  },
+  {
+   "ident": "Recipient",
+   "term": "<<상대방>>"
+  },
+  {
+   "ident": "Saengmyeongsinchesonhae",
+   "term": "<<생명신체손해>>"
+  },
+  {
+   "ident": "Seongoyuye",
+   "term": "<<선고유예>>"
+  },
+  {
+   "ident": "Seongoyuyejung",
+   "term": "<<선고유예중>>"
+  },
+  {
+   "ident": "Seolripunyeongja",
+   "term": "<<설립운영자>>"
+  },
+  {
+   "ident": "Seongnyeon",
+   "term": "<<성년>>"
+  },
+  {
+   "ident": "Seonginseongpokryeokbeomjoebeolgeumhwakjeong",
+   "term": "<<성인성폭력범죄벌금확정>>"
+  },
+  {
+   "ident": "Seongpokryeokbeomjoepamyeonhyeonghwakjeong",
+   "term": "<<성폭력범죄파면형확정>>"
+  },
+  {
+   "ident": "So",
+   "term": "<<소>>"
+  },
+  {
+   "ident": "Sosokgyoyukgigwan",
+   "term": "<<소속교육기관>>"
+  },
+  {
+   "ident": "Sojip",
+   "term": "<<소집>>"
+  },
+  {
+   "ident": "Sonhae",
+   "term": "<<손해>>"
+  },
+  {
+   "ident": "Sueopryochaekjeongunyong",
+   "term": "<<수업료책정운용>>"
+  },
+  {
+   "ident": "Siseoldeung",
+   "term": "<<시설등>>"
+  },
+  {
+   "ident": "Sijeong",
+   "term": "<<시정>>"
+  },
+  {
+   "ident": "Sichaek",
+   "term": "<<시책>>"
+  },
+  {
+   "ident": "Sichaeksurip",
+   "term": "<<시책수립>>"
+  },
+  {
+   "ident": "Sichaeksihaeng",
+   "term": "<<시책시행>>"
+  },
+  {
+   "ident": "Singowanryo",
+   "term": "<<신고완료>>"
+  },
+  {
+   "ident": "Sincheong",
+   "term": "<<신청>>"
+  },
+  {
+   "ident": "Sincheongbateum",
+   "term": "<<신청받음>>"
+  },
+  {
+   "ident": "Silsi",
+   "term": "<<실시>>"
+  },
+  {
+   "ident": "Silsi2",
+   "term": "<<실시/2>>"
+  },
+  {
+   "ident": "Siltaejosa",
+   "term": "<<실태조사>>"
+  },
+  {
+   "ident": "Silhyeongseongohwakjeong",
+   "term": "<<실형선고확정>>"
+  },
+  {
+   "ident": "Simui",
+   "term": "<<심의>>"
+  },
+  {
+   "ident": "Simuigeochim",
+   "term": "<<심의거침>>"
+  },
+  {
+   "ident": "Simuigeochim1",
+   "term": "<<심의거침/1>>"
+  },
+  {
+   "ident": "Simuisahang",
+   "term": "<<심의사항>>"
+  },
+  {
+   "ident": "Eopmu",
+   "term": "<<업무>>"
+  },
+  {
+   "ident": "Eopmusuhaeng",
+   "term": "<<업무수행>>"
+  },
+  {
+   "ident": "Eopmusuhaeng1",
+   "term": "<<업무수행/1>>"
+  },
+  {
+   "ident": "Yesangyeolsan",
+   "term": "<<예산결산>>"
+  },
+  {
+   "ident": "Yesangyeolsangonggae",
+   "term": "<<예산결산공개>>"
+  },
+  {
+   "ident": "Yesanbeomwian",
+   "term": "<<예산범위안>>"
+  },
+  {
+   "ident": "Yesanan",
+   "term": "<<예산안>>"
+  },
+  {
+   "ident": "Yocheongttareum",
+   "term": "<<요청따름>>"
+  },
+  {
+   "ident": "Yocheongbateum",
+   "term": "<<요청받음>>"
+  },
+  {
+   "ident": "Useonjeokyong",
+   "term": "<<우선적용>>"
+  },
+  {
+   "ident": "Useonjeokyong1",
+   "term": "<<우선적용/1>>"
+  },
+  {
+   "ident": "Unyeonggyeongbi",
+   "term": "<<운영경비>>"
+  },
+  {
+   "ident": "Unyeonggwanryeon",
+   "term": "<<운영관련>>"
+  },
+  {
+   "ident": "Unyeongwisimui",
+   "term": "<<운영위심의>>"
+  },
+  {
+   "ident": "Unyeongwiwonhoe",
+   "term": "<<운영위원회>>"
+  },
+  {
+   "ident": "Unyeongwiwonhoeguseong",
+   "term": "<<운영위원회구성>>"
+  },
+  {
+   "ident": "Unyeongwiwonhoeguseong1",
+   "term": "<<운영위원회구성/1>>"
+  },
+  {
+   "ident": "Unyeongwiwonhoeunyeong",
+   "term": "<<운영위원회운영>>"
+  },
+  {
+   "ident": "Unyeongjeangeonui",
+   "term": "<<운영제안건의>>"
+  },
+  {
+   "ident": "Unyeongpilyo",
+   "term": "<<운영필요>>"
+  },
+  {
+   "ident": "Wiwon",
+   "term": "<<위원>>"
+  },
+  {
+   "ident": "Wiwon1",
+   "term": "<<위원/1>>"
+  },
+  {
+   "ident": "Wiwongwangyeja",
+   "term": "<<위원관계자>>"
+  },
+  {
+   "ident": "Wiwonjang",
+   "term": "<<위원장>>"
+  },
+  {
+   "ident": "Wiwonhoe",
+   "term": "<<위원회>>"
+  },
+  {
+   "ident": "Wiim",
+   "term": "<<위임>>"
+  },
+  {
+   "ident": "Wiimganeung",
+   "term": "<<위임가능>>"
+  },
+  {
+   "ident": "Wiimsahang",
+   "term": "<<위임사항>>"
+  },
+  {
+   "ident": "Yuyebateum",
+   "term": "<<유예받음>>"
+  },
+  {
+   "ident": "Yuyesincheong",
+   "term": "<<유예신청>>"
+  },
+  {
+   "ident": "Uigyeol",
+   "term": "<<의결>>"
+  },
+  {
+   "ident": "Uimu",
+   "term": "<<의무>>"
+  },
+  {
+   "ident": "Uimugyoyukdaesang",
+   "term": "<<의무교육대상>>"
+  },
+  {
+   "ident": "I",
+   "term": "<<이>>"
+  },
+  {
+   "ident": "Ingabateum",
+   "term": "<<인가받음>>"
+  },
+  {
+   "ident": "Injeoksahang",
+   "term": "<<인적사항>>"
+  },
+  {
+   "ident": "Inteonethompeiji",
+   "term": "<<인터넷홈페이지>>"
+  },
+  {
+   "ident": "Jaryojechulyocheong",
+   "term": "<<자료제출요청>>"
+  },
+  {
+   "ident": "Jang",
+   "term": "<<장>>"
+  },
+  {
+   "ident": "Jaejeokgwabansuchulseok",
+   "term": "<<재적과반수출석>>"
+  },
+  {
+   "ident": "Jaehak",
+   "term": "<<재학>>"
+  },
+  {
+   "ident": "Jeonmunbunyagyeongryeok",
+   "term": "<<전문분야경력>>"
+  },
+  {
+   "ident": "Jeonmunhaksaisanghakwi",
+   "term": "<<전문학사이상학위>>"
+  },
+  {
+   "ident": "Je17joje2hangje7hojoe",
+   "term": "<<제17조제2항제7호죄>>"
+  },
+  {
+   "ident": "Jecheok",
+   "term": "<<제척>>"
+  },
+  {
+   "ident": "Jecheok1",
+   "term": "<<제척/1>>"
+  },
+  {
+   "ident": "Jecheoksahang",
+   "term": "<<제척사항>>"
+  },
+  {
+   "ident": "Jibangjachidanche",
+   "term": "<<지방자치단체>>"
+  },
+  {
+   "ident": "Jibangjachidancheuijang",
+   "term": "<<지방자치단체의장>>"
+  },
+  {
+   "ident": "Jiwon",
+   "term": "<<지원>>"
+  },
+  {
+   "ident": "Jiwonnaeyongdeung",
+   "term": "<<지원내용등>>"
+  },
+  {
+   "ident": "Jiwonsenteo",
+   "term": "<<지원센터>>"
+  },
+  {
+   "ident": "Jiwonsimuisahang",
+   "term": "<<지원심의사항>>"
+  },
+  {
+   "ident": "Jijeong",
+   "term": "<<지정>>"
+  },
+  {
+   "ident": "Jijeong1",
+   "term": "<<지정/1>>"
+  },
+  {
+   "ident": "Jiphaeng",
+   "term": "<<집행>>"
+  },
+  {
+   "ident": "Jiphaengyuye",
+   "term": "<<집행유예>>"
+  },
+  {
+   "ident": "Jiphaengyuyejongryohu2nyeongyeonggwa",
+   "term": "<<집행유예종료후2년경과>>"
+  },
+  {
+   "ident": "Cheongmun",
+   "term": "<<청문>>"
+  },
+  {
+   "ident": "Cheongmunsilsi",
+   "term": "<<청문실시>>"
+  },
+  {
+   "ident": "Chojungdeunghakgyojang",
+   "term": "<<초중등학교장>>"
+  },
+  {
+   "ident": "Chulseokgwabansuchanseong",
+   "term": "<<출석과반수찬성>>"
+  },
+  {
+   "ident": "Chwiso",
+   "term": "<<취소>>"
+  },
+  {
+   "ident": "Chwihak",
+   "term": "<<취학>>"
+  },
+  {
+   "ident": "Chwihakyejeonghakgyo",
+   "term": "<<취학예정학교>>"
+  },
+  {
+   "ident": "Chwihakuimu",
+   "term": "<<취학의무>>"
+  },
+  {
+   "ident": "Chwihakuimuyuye",
+   "term": "<<취학의무유예>>"
+  },
+  {
+   "ident": "Chinjok",
+   "term": "<<친족>>"
+  },
+  {
+   "ident": "Tongbo",
+   "term": "<<통보>>"
+  },
+  {
+   "ident": "Pyeswae",
+   "term": "<<폐쇄>>"
+  },
+  {
+   "ident": "Pyeswaesingo",
+   "term": "<<폐쇄신고>>"
+  },
+  {
+   "ident": "Pyeswaesingo1",
+   "term": "<<폐쇄신고/1>>"
+  },
+  {
+   "ident": "Pyeswaesingosahang",
+   "term": "<<폐쇄신고사항>>"
+  },
+  {
+   "ident": "Pyeswaeyego",
+   "term": "<<폐쇄예고>>"
+  },
+  {
+   "ident": "Pyeswaeyego1",
+   "term": "<<폐쇄예고/1>>"
+  },
+  {
+   "ident": "Pyeswaeyegosijeom",
+   "term": "<<폐쇄예고시점>>"
+  },
+  {
+   "ident": "Pyeswaeyejeong",
+   "term": "<<폐쇄예정>>"
+  },
+  {
+   "ident": "Pyosi",
+   "term": "<<표시>>"
+  },
+  {
+   "ident": "Pyosidoenmyeongching",
+   "term": "<<표시된명칭>>"
+  },
+  {
+   "ident": "Hageupgyoyukhaengjeonggigwan",
+   "term": "<<하급교육행정기관>>"
+  },
+  {
+   "ident": "Haknyeongyeoljeong",
+   "term": "<<학년결정>>"
+  },
+  {
+   "ident": "Hakseupgwonbohojochi",
+   "term": "<<학습권보호조치>>"
+  },
+  {
+   "ident": "Hakseupgwonbohojochi1",
+   "term": "<<학습권보호조치/1>>"
+  },
+  {
+   "ident": "Hakseupneungryeok",
+   "term": "<<학습능력>>"
+  },
+  {
+   "ident": "Hakseupneungryeokpyeongga",
+   "term": "<<학습능력평가>>"
+  },
+  {
+   "ident": "Hakseupjajungsim",
+   "term": "<<학습자중심>>"
+  },
+  {
+   "ident": "Hakchikjejeonggaejeong",
+   "term": "<<학칙제정개정>>"
+  },
+  {
+   "ident": "Haengwi",
+   "term": "<<행위>>"
+  },
+  {
+   "ident": "Actor",
+   "term": "<<행위자>>"
+  },
+  {
+   "ident": "Hyeong",
+   "term": "<<형>>"
+  },
+  {
+   "ident": "Hwakjeonghu5nyeongyeonggwa",
+   "term": "<<확정후5년경과>>"
+  },
+  {
+   "ident": "Hyoyuljeokjiwonpilyo",
+   "term": "<<효율적지원필요>>"
+  }
+ ],
+ "schema": "lawlean.conversion/v1"
+}

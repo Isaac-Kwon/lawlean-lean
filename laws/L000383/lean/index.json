@@ -1,0 +1,116 @@
+{
+ "decls": [
+  {
+   "article": "L000383.A1",
+   "human": {
+    "end": 104,
+    "file": "laws/L000383/lean/human.lean",
+    "start": 94
+   },
+   "name": "Lawlean.Sym.L000383.A1.N1",
+   "norm_id": "A1.N1",
+   "pure": {
+    "end": 98,
+    "file": "laws/L000383/lean/pure.lean",
+    "start": 93
+   }
+  },
+  {
+   "article": "L000383.A2",
+   "fixes": {
+    "shadow": 2
+   },
+   "human": {
+    "end": 116,
+    "file": "laws/L000383/lean/human.lean",
+    "start": 106
+   },
+   "name": "Lawlean.Sym.L000383.A2.N1",
+   "norm_id": "A2.N1",
+   "pure": {
+    "end": 105,
+    "file": "laws/L000383/lean/pure.lean",
+    "start": 100
+   }
+  },
+  {
+   "article": "L000383.A3",
+   "fixes": {
+    "implicit_exists": 2,
+    "shadow": 1
+   },
+   "human": {
+    "end": 160,
+    "file": "laws/L000383/lean/human.lean",
+    "start": 152
+   },
+   "name": "Lawlean.Sym.L000383.A3.P1",
+   "norm_id": "A3.P1",
+   "pure": {
+    "end": 133,
+    "file": "laws/L000383/lean/pure.lean",
+    "start": 128
+   }
+  },
+  {
+   "article": "L000383.A4",
+   "human": {
+    "end": 127,
+    "file": "laws/L000383/lean/human.lean",
+    "start": 118
+   },
+   "name": "Lawlean.Sym.L000383.A4.N1",
+   "norm_id": "A4.N1",
+   "pure": {
+    "end": 112,
+    "file": "laws/L000383/lean/pure.lean",
+    "start": 107
+   }
+  },
+  {
+   "article": "L000383.A4",
+   "human": {
+    "end": 138,
+    "file": "laws/L000383/lean/human.lean",
+    "start": 129
+   },
+   "name": "Lawlean.Sym.L000383.A4.N2",
+   "norm_id": "A4.N2",
+   "pure": {
+    "end": 119,
+    "file": "laws/L000383/lean/pure.lean",
+    "start": 114
+   }
+  },
+  {
+   "article": "L000383.A4",
+   "human": {
+    "end": 150,
+    "file": "laws/L000383/lean/human.lean",
+    "start": 140
+   },
+   "name": "Lawlean.Sym.L000383.A4.N3",
+   "norm_id": "A4.N3",
+   "pure": {
+    "end": 126,
+    "file": "laws/L000383/lean/pure.lean",
+    "start": 121
+   }
+  },
+  {
+   "article": "L000383.A1",
+   "human": {
+    "end": 92,
+    "file": "laws/L000383/lean/human.lean",
+    "start": 90
+   },
+   "name": "Lawlean.Sym.L000383.관할수역",
+   "pure": {
+    "end": 91,
+    "file": "laws/L000383/lean/pure.lean",
+    "start": 90
+   }
+  }
+ ],
+ "schema": "lawlean.lean_index/v1"
+}

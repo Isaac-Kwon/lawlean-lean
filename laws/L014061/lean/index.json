@@ -1,0 +1,269 @@
+{
+ "decls": [
+  {
+   "article": "L014061.A1",
+   "fixes": {
+    "arity_variant": 1
+   },
+   "human": {
+    "end": 150,
+    "file": "laws/L014061/lean/human.lean",
+    "start": 140
+   },
+   "name": "Lawlean.Sym.L014061.A1.N1",
+   "norm_id": "A1.N1",
+   "pure": {
+    "end": 143,
+    "file": "laws/L014061/lean/pure.lean",
+    "start": 138
+   }
+  },
+  {
+   "article": "L014061.A10",
+   "human": {
+    "end": 284,
+    "file": "laws/L014061/lean/human.lean",
+    "start": 274
+   },
+   "name": "Lawlean.Sym.L014061.A10.N1",
+   "norm_id": "A10.N1",
+   "pure": {
+    "end": 222,
+    "file": "laws/L014061/lean/pure.lean",
+    "start": 217
+   }
+  },
+  {
+   "article": "L014061.A10",
+   "fixes": {
+    "shadow": 1
+   },
+   "human": {
+    "end": 296,
+    "file": "laws/L014061/lean/human.lean",
+    "start": 286
+   },
+   "name": "Lawlean.Sym.L014061.A10.N2",
+   "norm_id": "A10.N2",
+   "pure": {
+    "end": 229,
+    "file": "laws/L014061/lean/pure.lean",
+    "start": 224
+   }
+  },
+  {
+   "article": "L014061.A3",
+   "fixes": {
+    "arity_variant": 1,
+    "shadow": 2
+   },
+   "human": {
+    "end": 162,
+    "file": "laws/L014061/lean/human.lean",
+    "start": 152
+   },
+   "name": "Lawlean.Sym.L014061.A3.N1",
+   "norm_id": "A3.N1",
+   "pure": {
+    "end": 150,
+    "file": "laws/L014061/lean/pure.lean",
+    "start": 145
+   }
+  },
+  {
+   "article": "L014061.A4",
+   "fixes": {
+    "auto_declared": 1,
+    "constant_arg": 1
+   },
+   "human": {
+    "end": 174,
+    "file": "laws/L014061/lean/human.lean",
+    "start": 164
+   },
+   "name": "Lawlean.Sym.L014061.A4.N1",
+   "norm_id": "A4.N1",
+   "pure": {
+    "end": 157,
+    "file": "laws/L014061/lean/pure.lean",
+    "start": 152
+   }
+  },
+  {
+   "article": "L014061.A5",
+   "human": {
+    "end": 186,
+    "file": "laws/L014061/lean/human.lean",
+    "start": 176
+   },
+   "name": "Lawlean.Sym.L014061.A5.N1",
+   "norm_id": "A5.N1",
+   "pure": {
+    "end": 164,
+    "file": "laws/L014061/lean/pure.lean",
+    "start": 159
+   }
+  },
+  {
+   "article": "L014061.A7",
+   "fixes": {
+    "arity_variant": 1,
+    "auto_declared": 1
+   },
+   "human": {
+    "end": 198,
+    "file": "laws/L014061/lean/human.lean",
+    "start": 188
+   },
+   "name": "Lawlean.Sym.L014061.A7.N1",
+   "norm_id": "A7.N1",
+   "pure": {
+    "end": 171,
+    "file": "laws/L014061/lean/pure.lean",
+    "start": 166
+   }
+  },
+  {
+   "article": "L014061.A7",
+   "fixes": {
+    "auto_declared": 4,
+    "constant_arg": 2,
+    "shadow": 1
+   },
+   "human": {
+    "end": 209,
+    "file": "laws/L014061/lean/human.lean",
+    "start": 200
+   },
+   "name": "Lawlean.Sym.L014061.A7.N2",
+   "norm_id": "A7.N2",
+   "pure": {
+    "end": 178,
+    "file": "laws/L014061/lean/pure.lean",
+    "start": 173
+   }
+  },
+  {
+   "article": "L014061.A7",
+   "fixes": {
+    "auto_declared": 1
+   },
+   "human": {
+    "end": 222,
+    "file": "laws/L014061/lean/human.lean",
+    "start": 211
+   },
+   "name": "Lawlean.Sym.L014061.A7.N3",
+   "norm_id": "A7.N3",
+   "pure": {
+    "end": 186,
+    "file": "laws/L014061/lean/pure.lean",
+    "start": 180
+   }
+  },
+  {
+   "article": "L014061.A8",
+   "fixes": {
+    "auto_declared": 4
+   },
+   "human": {
+    "end": 236,
+    "file": "laws/L014061/lean/human.lean",
+    "start": 224
+   },
+   "name": "Lawlean.Sym.L014061.A8.N1",
+   "norm_id": "A8.N1",
+   "pure": {
+    "end": 194,
+    "file": "laws/L014061/lean/pure.lean",
+    "start": 188
+   }
+  },
+  {
+   "article": "L014061.A8",
+   "fixes": {
+    "arity_variant": 2
+   },
+   "human": {
+    "end": 248,
+    "file": "laws/L014061/lean/human.lean",
+    "start": 238
+   },
+   "name": "Lawlean.Sym.L014061.A8.N4",
+   "norm_id": "A8.N4",
+   "pure": {
+    "end": 201,
+    "file": "laws/L014061/lean/pure.lean",
+    "start": 196
+   }
+  },
+  {
+   "article": "L014061.A9",
+   "fixes": {
+    "constant_arg": 1,
+    "implicit_exists": 1
+   },
+   "human": {
+    "end": 260,
+    "file": "laws/L014061/lean/human.lean",
+    "start": 250
+   },
+   "name": "Lawlean.Sym.L014061.A9.N1",
+   "norm_id": "A9.N1",
+   "pure": {
+    "end": 208,
+    "file": "laws/L014061/lean/pure.lean",
+    "start": 203
+   }
+  },
+  {
+   "article": "L014061.A9",
+   "fixes": {
+    "constant_arg": 2,
+    "implicit_exists": 1,
+    "shadow": 1
+   },
+   "human": {
+    "end": 272,
+    "file": "laws/L014061/lean/human.lean",
+    "start": 262
+   },
+   "name": "Lawlean.Sym.L014061.A9.N2",
+   "norm_id": "A9.N2",
+   "pure": {
+    "end": 215,
+    "file": "laws/L014061/lean/pure.lean",
+    "start": 210
+   }
+  },
+  {
+   "article": "L014061.A2",
+   "human": {
+    "end": 134,
+    "file": "laws/L014061/lean/human.lean",
+    "start": 132
+   },
+   "name": "Lawlean.Sym.L014061.상등병만기전역자",
+   "pure": {
+    "end": 133,
+    "file": "laws/L014061/lean/pure.lean",
+    "start": 132
+   }
+  },
+  {
+   "article": "L014061.A2",
+   "human": {
+    "end": 138,
+    "file": "laws/L014061/lean/human.lean",
+    "start": 136
+   },
+   "name": "Lawlean.Sym.L014061.특별진급",
+   "pure": {
+    "end": 136,
+    "file": "laws/L014061/lean/pure.lean",
+    "start": 135
+   }
+  }
+ ],
+ "schema": "lawlean.lean_index/v1"
+}

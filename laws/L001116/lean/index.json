@@ -1,0 +1,132 @@
+{
+ "decls": [
+  {
+   "article": "L001116.A1",
+   "human": {
+    "end": 116,
+    "file": "laws/L001116/lean/human.lean",
+    "start": 106
+   },
+   "name": "Lawlean.Sym.L001116.A1.N1",
+   "norm_id": "A1.N1",
+   "pure": {
+    "end": 109,
+    "file": "laws/L001116/lean/pure.lean",
+    "start": 104
+   }
+  },
+  {
+   "article": "L001116.A2",
+   "fixes": {
+    "auto_declared": 1
+   },
+   "human": {
+    "end": 128,
+    "file": "laws/L001116/lean/human.lean",
+    "start": 118
+   },
+   "name": "Lawlean.Sym.L001116.A2.N1",
+   "norm_id": "A2.N1",
+   "pure": {
+    "end": 116,
+    "file": "laws/L001116/lean/pure.lean",
+    "start": 111
+   }
+  },
+  {
+   "article": "L001116.A2",
+   "human": {
+    "end": 140,
+    "file": "laws/L001116/lean/human.lean",
+    "start": 130
+   },
+   "name": "Lawlean.Sym.L001116.A2.N2",
+   "norm_id": "A2.N2",
+   "pure": {
+    "end": 123,
+    "file": "laws/L001116/lean/pure.lean",
+    "start": 118
+   }
+  },
+  {
+   "article": "L001116.A3",
+   "fixes": {
+    "arity_variant": 1
+   },
+   "human": {
+    "end": 152,
+    "file": "laws/L001116/lean/human.lean",
+    "start": 142
+   },
+   "name": "Lawlean.Sym.L001116.A3.N1",
+   "norm_id": "A3.N1",
+   "pure": {
+    "end": 130,
+    "file": "laws/L001116/lean/pure.lean",
+    "start": 125
+   }
+  },
+  {
+   "article": "L001116.A4",
+   "human": {
+    "end": 164,
+    "file": "laws/L001116/lean/human.lean",
+    "start": 154
+   },
+   "name": "Lawlean.Sym.L001116.A4.N1",
+   "norm_id": "A4.N1",
+   "pure": {
+    "end": 137,
+    "file": "laws/L001116/lean/pure.lean",
+    "start": 132
+   }
+  },
+  {
+   "article": "L001116.A5",
+   "fixes": {
+    "shadow": 1
+   },
+   "human": {
+    "end": 176,
+    "file": "laws/L001116/lean/human.lean",
+    "start": 166
+   },
+   "name": "Lawlean.Sym.L001116.A5.N1",
+   "norm_id": "A5.N1",
+   "pure": {
+    "end": 144,
+    "file": "laws/L001116/lean/pure.lean",
+    "start": 139
+   }
+  },
+  {
+   "article": "L001116.A4",
+   "human": {
+    "end": 104,
+    "file": "laws/L001116/lean/human.lean",
+    "start": 102
+   },
+   "name": "Lawlean.Sym.L001116.합중국군대",
+   "pure": {
+    "end": 102,
+    "file": "laws/L001116/lean/pure.lean",
+    "start": 101
+   }
+  },
+  {
+   "article": "L001116.A2",
+   "human": {
+    "end": 100,
+    "file": "laws/L001116/lean/human.lean",
+    "start": 98
+   },
+   "name": "Lawlean.Sym.L001116.합중국군법회의",
+   "pure": {
+    "end": 99,
+    "file": "laws/L001116/lean/pure.lean",
+    "start": 98
+   }
+  }
+ ],
+ "schema": "lawlean.lean_index/v1"
+}

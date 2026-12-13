@@ -60,5 +60,5 @@ jobs:
             exit 0
           fi
           when=$(jq -r '.data_time[0:10]' assets/manifest.json)
-          gh release create "$tag" assets/* --target "$GITHUB_SHA" --title "Lean $when ($digest)" \
+          gh release create "$tag" assets/* --draft --target "$GITHUB_SHA" --title "Lean $when ($digest)" \
             --notes-file assets/NOTICE.txt
